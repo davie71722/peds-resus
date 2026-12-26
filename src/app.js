@@ -1,0 +1,231 @@
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ss={get(){try{return JSON.parse(sessionStorage.getItem('pedsresus')||'null')}catch{return null}},set(v){try{sessionStorage.setItem('pedsresus',JSON.stringify(v))}catch{}}};
+const S={in:{w:'',h:'',y:'',m:''},at:0,view:'home',q:'',tool:{pat:[0,0,0],gcs:[0,0,0],apgar:[-1,-1,-1,-1,-1],tbsa:'',inf:0,dose:'',mg:'',ml:''},cpr:{start:0,stop:0,cyc:0,log:[],beat:false}};
+let mode='all', P=makePatient({}), staleAsked=false;
+try{mode=localStorage.getItem('pedsresus-mode')||'all'}catch{}
+const save=()=>ss.set(S);
+const FIELDS={w:'w',h:'h',y:'ageY',m:'ageM'};
+const show=i=>(mode==='all'||!i.s||i.s===mode)&&(!i.when||i.when(P));
+const DARKTXT={red:'#fff',purple:'#fff',blue:'#fff',green:'#fff'};
+
+/* ---------- 急救尺 ---------- */
+const T0=46,T1=150,tx=h=>(h-T0)/(T1-T0)*1000;
+function tape(){
+  const b=ZONES.map((z,i)=>i?heightFromWeight(z.lo-.5):T0).concat(T1);
+  let s='';
+  ZONES.forEach((z,i)=>{const x=tx(b[i]),w=tx(b[i+1])-x;s+=`<rect x="${x}" y="0" width="${w}" height="74" fill="var(--${z.id})"/>`;});
+  let t='';
+  for(let h=50;h<=145;h+=5) t+=`<line x1="${tx(h)}" x2="${tx(h)}" y1="0" y2="${h%10?9:16}" stroke="#101418" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
+  $('tapeart').innerHTML=`<svg viewBox="0 0 1000 74" preserveAspectRatio="none" aria-hidden="true">${s}${t}</svg>`;
+  $('tapetx').innerHTML=[60,80,100,120,140].map(h=>`<span style="left:${tx(h)/10}%">${h}</span>`).join('')
+    +ZONES.map((z,i)=>`<b style="left:${(tx(b[i])+tx(b[i+1]))/20}%;color:${DARKTXT[z.id]||'#101418'}">${z.lo}</b>`).join('');
+}
+/* ---------- 列 ---------- */
+const cls=a=>/[\u4e00-\u9fff]/.test(a)||a.length>13?' class="tx"':'';
+function amount(i){
+  if(i.k==='dose'){
+    const d=dose(P,i), off=P.w==null?' off':'';
+    const big=d.vol||d.amt, small=d.vol?[d.amt]:d.vols;
+    return `<div class="am"><strong${off?' class="off tx"':cls(big)}>${big}</strong>${small.map(s=>`<span class="${off}">${s}</span>`).join('')}${d.capped?'<em>已達上限</em>':''}</div>`;
+  }
+  const v=i.f(P), off=P.w==null&&P.ageM==null;
+  return `<div class="am"><strong class="${off?'off tx':/[\u4e00-\u9fff]/.test(v.a)||v.a.length>13?'tx':''}">${v.a}</strong>${v.b?`<span>${v.b}</span>`:''}${v.cap?'<em>已達上限</em>':''}</div>`;
+}
+function rule(i){
+  const o=[];
+  if(i.k==='dose'){ let r=dose(P,i).rule; if(i.capT) r=r.replace(/單次上限 .*/,'不超過'+i.capT); o.push(r); const c=Array.isArray(i.conc)?null:i.cl; if(c) o.push(c); if(Array.isArray(i.conc)&&i.conc.length===1) o.push(i.conc[0][1]); }
+  else if(i.rule) o.push(i.rule);
+  return o.join('。');
+}
+function row(i,brief){
+  const est=i.est&&P.ageSrc==='est'?`依推估年齡 ${yearsText(P.ageM)}。`:'';
+  const r=rule(i), tag=i.s==='ed'?'<i>急診</i>':i.s==='ems'?'<i>院前</i>':'';
+  const how=[r,brief?'':i.note].filter(Boolean).join('。');
+  return `<article class="row" data-id="${i.id}"><div class="nm"><b>${i.n}</b><span>${i.r}</span></div>${amount(i)}`
+    +(i.prep?`<p class="pre">先稀釋：1 支 1 mg/1 mL 加 NS 9 mL，再抽 ${P.w==null?'0.1 mL/kg':dose(P,i).vol}</p>`:'')
+    +(how||est?`<p class="how">${est}${how}</p>`:'')+(i.warn&&!brief?`<p class="cf">${i.warn}</p>`:'')
+    +`<p class="src">${tag}${i.src}</p></article>`;
+}
+const note=i=>`<section class="note"><b>${i.n}</b><ul>${i.x.map(t=>`<li>${t}</li>`).join('')}</ul><p class="src">${i.s==='ed'?'<i>急診</i>':i.s==='ems'?'<i>院前</i>':''}${i.src}</p></section>`;
+function render(items){
+  const vis=items.filter(show), out=[];
+  vis.forEach((i,k)=>{ if(i.k==='h'){ if(vis[k+1]&&vis[k+1].k!=='h') out.push(`<h3>${i.t}</h3>`); }
+    else out.push(i.k==='note'?note(i):i.k==='tool'?TOOLS[i.tool]():row(i)); });
+  return out.join('');
+}
+/* ---------- 小工具 ---------- */
+const pick=(t,g,opts,c)=>`<div class="pick ${c||''}">${opts.map(([v,l])=>`<button data-pick="${t}" data-g="${g}" data-v="${v}" aria-pressed="${S.tool[t][g]===v}">${l}</button>`).join('')}</div>`;
+const pts=(t,g,opts,c)=>pick(t,g,opts.map(([v,l])=>[v,`<span class="n">${v}</span>${l}`]),c);
+function patOut(){
+  const [a,b,c]=S.tool.pat, k=`${a}${b}${c}`;
+  return {'000':['尚未點選異常','確認三項都正常後，仍要完成 ABCDE'],'100':['原發性腦功能或代謝問題','驗血糖。想到受虐性腦傷、敗血症、中毒'],'010':['呼吸窘迫','舒適姿勢、給氧、噴霧'],'110':['呼吸衰竭','立刻正壓通氣，準備氣道'],
+   '001':['代償性休克','給氧、建立 IV/IO、輸液'],'101':['失償性休克','立刻 IV/IO、20 mL/kg、找出血'],'011':['呼吸窘迫合併休克','同時處理呼吸與循環'],'111':['心肺衰竭','正壓通氣，摸脈搏，準備 CPR']}[k];
+}
+function burnOut(){
+  const t=parseFloat(S.tool.tbsa); if(P.w==null||!(t>0)) return '輸入體重與面積後計算'; if(t>100) return '面積請輸入 1–100';
+  const b=burn(P.w,t);
+  if(P.w>=30) return '30 kg 以上請用成人燒燙傷輸液策略';
+  return `${t<20?'<p>未滿 20%：通常不需要燒燙傷復甦輸液，以下供參考。</p>':''}<strong>${num(round(b.first8,0))} mL/h</strong> 前 8 小時（從受傷起算）<br><strong>${num(round(b.next16,0))} mL/h</strong> 後 16 小時<br>另加維持液 D5LR ${num(round(b.maint,0))} mL/h。24 小時總量 ${num(round(b.total,0))} mL，扣除已給的量。${P.w<10?'未滿 10 kg 用 D5LR。':'用 LR。'}`;
+}
+function infOut(){
+  const [n,d,lo,hi]=INFUS[S.tool.inf], ds=S.tool.dose===''?d:+S.tool.dose, mg=+S.tool.mg, ml=+S.tool.ml;
+  if(P.w==null) return '先輸入體重'; if(!(mg>0&&ml>0&&ds>0)) return '輸入藥量與總體積，例如 6 mg 加至 100 mL';
+  const c=mg*1000/ml, w=ds>hi?`<br><b>超過 ${n} 的最高劑量 ${hi} mcg/kg/min</b>`:ds<lo?`<br><b>低於常用範圍 ${lo} mcg/kg/min</b>`:'';
+  return `<strong>${num(round(infuse(ds,P.w,c),2))} mL/h</strong> = ${num(ds)} mcg/kg/min，濃度 ${num(c)} mcg/mL${w}`;
+}
+const TOOLS={
+ epidil(){const d=P.w==null?null:dose(P,item(S.view==='neo'?'epiN':'epi')),m=epiMix(P),v=d?d.vol:'0.1 mL/kg',small=m&&m.ml<1,n=m&&S.view!=='neo'?m.times:0;
+  return `<section class="tool mixbox" data-tool="epidil"><b>CPR 用 Epinephrine 稀釋</b><ol class="mix">
+  <li><span>拿 1 支原液，1 mg/1 mL（1:1000）</span><strong>1 mL</strong></li>
+  <li><span>加 NS 稀釋 10 倍，成 0.1 mg/mL（1:10,000）</span><strong>＋9 mL</strong></li>
+  <li><span>${small?'用 1 mL 空針抽取，':'抽取，'}IV/IO 快推${d?`，等於 ${d.amt}`:''}</span><strong class="go">${v}</strong></li>
+  <li><span>立刻用 NS 沖管，每 3–5 分鐘重複</span></li></ol>
+  <p class="how">${n>1?`這 10 mL 夠給 ${n} 次。`:n===1?'這 10 mL 剛好 1 次。':''}空針貼上「Epinephrine 0.1 mg/mL」。過敏性休克打肌肉用原液，不要拿這一筒。</p>
+  <p class="cf">沒稀釋就抽${d?` ${v}`:'同樣體積'}，劑量會變成 10 倍</p><p class="src">5B p95：原液稀釋 10 倍，每公斤 0.1 mL</p></section>`;},
+ vitals(){const me=P.ageM==null?null:vitalRow(P.ageM);return `<section class="tool"><b>正常生命徵象</b><div class="scroll"><table><tr><th>年齡<th>心跳<th>呼吸<th>收縮壓</tr>${VITALS.map(v=>`<tr${v===me?' class="me"':''}><td>${v[1]}<td>${v[2]}<td>${v[3]}<td>${v[4]}</tr>`).join('')}</table></div><p class="out">${P.ageM==null?'':`低血壓下限 ${sbpMin(P.ageM)} mmHg。${P.ageSrc==='est'?`依推估年齡 ${yearsText(P.ageM)}。`:''}`}</p><p class="src">5B p1</p></section>`;},
+ pat(){const o=patOut(),r=[['外觀','肌張力、互動、安撫、眼神、哭聲'],['呼吸','異常姿勢、凹陷、鼻翼、雜音'],['皮膚循環','蒼白、大理石斑、發紺']];
+  return `<section class="tool"><b>兒童評估三角，點選異常項目</b><div class="pick">${r.map((x,g)=>`<button data-tog="${g}" aria-pressed="${!!S.tool.pat[g]}"><b>${x[0]}${S.tool.pat[g]?' 異常':''}</b><br>${x[1]}</button>`).join('')}</div><p class="out" id="patout" aria-live="polite"><strong class="tx">${o[0]}</strong><br>${o[1]}</p><p class="src">小兒創傷 2026.08、APLS 評估</p></section>`;},
+ gcs(){const inf=P.ageM!=null&&P.ageM<24,g=S.tool.gcs,sum=g.every(Boolean)?g[0]+g[1]+g[2]:null;
+  return `<section class="tool"><b>兒童昏迷指數，${inf?'2 歲以下版':'2 歲以上版'}</b><div class="lg">睜眼 E</div>${pts('gcs',0,[[4,'自動睜眼'],[3,'對聲音'],[2,'對痛'],[1,'無']],'c2')}
+  <div class="lg">語言 V</div>${pts('gcs',1,inf?[[5,'咿呀、微笑'],[4,'哭鬧可安撫'],[3,'對痛才哭'],[2,'對痛呻吟'],[1,'無']]:[[5,'對答清楚'],[4,'答非所問'],[3,'用字不當'],[2,'只有聲音'],[1,'無']],'c2')}
+  <div class="lg">動作 M</div>${pts('gcs',2,inf?[[6,'自發動作正常'],[5,'碰觸會縮'],[4,'對痛會縮'],[3,'異常屈曲'],[2,'伸直'],[1,'無']]:[[6,'聽指令'],[5,'定位痛處'],[4,'對痛縮回'],[3,'異常屈曲'],[2,'伸直'],[1,'無']],'c2')}
+  <p class="out" aria-live="polite">${sum?`<strong>${sum} 分</strong> E${g[0]}V${g[1]}M${g[2]}，${sum<=8?'需要氣道支持':sum<=12?'非輕度腦傷':'持續觀察變化'}`:'三項都選後顯示總分'}</p><p class="src">APLS 創傷；分級 TECC 2025</p></section>`;},
+ jump(){return `<section class="tool"><b>JumpSTART 大量傷患檢傷，未滿 8 歲</b><ol class="st"><li>能走路：綠</li><li>沒有呼吸：打開呼吸道。恢復呼吸：紅</li><li>仍無呼吸：摸不到脈搏為黑；有脈搏給 5 口氣，恢復為紅，沒恢復為黑</li><li>呼吸低於 15、高於 45 或不規則：紅</li><li>摸不到周邊脈搏：紅</li><li>對痛反應異常或無反應：紅。清醒、對聲音或對痛反應適當：黃</li></ol><p class="src">JumpSTART 標準流程，竹縣 C4 附件 2 採用</p></section>`;},
+ burn(){return `<section class="tool"><b>燒燙傷輸液，未滿 30 kg</b><div class="fld"><label>二度以上面積 %TBSA<input id="tbsa" data-t="tbsa" inputmode="decimal" autocomplete="off" value="${esc(S.tool.tbsa)}" placeholder="例 25"></label></div><p class="out" id="burnout" aria-live="polite">${burnOut()}</p><p class="src">TECC 2025：3 mL × kg × %TBSA，一半在前 8 小時</p></section>`;},
+ infusion(){const f=INFUS[S.tool.inf];return `<section class="tool"><b>輸注換算，任何泡法</b><div class="fld"><label>藥物<select id="inf" data-t="inf">${INFUS.map((x,i)=>`<option value="${i}"${i===S.tool.inf?' selected':''}>${x[0]}</option>`).join('')}</select></label><label>mcg/kg/min<input id="infd" data-t="dose" inputmode="decimal" autocomplete="off" value="${esc(S.tool.dose)}" placeholder="${f[1]}"></label></div><div class="fld"><label>藥量 mg<input id="infmg" data-t="mg" inputmode="decimal" autocomplete="off" value="${esc(S.tool.mg)}"></label><label>總體積 mL<input id="infml" data-t="ml" inputmode="decimal" autocomplete="off" value="${esc(S.tool.ml)}"></label></div><p class="out" id="infout" aria-live="polite">${infOut()}</p><p class="src">劑量 × 體重 × 60 ÷ 濃度</p></section>`;},
+ neo(){const w=P.w,t=[[1,'2.5','5.5–6.5'],[2,'3.0','7.0–8.0'],[3,'3.5','8.0–8.5'],[99,'3.5–4.0','8.5–9.0']],me=w==null||w>6?null:t.find(r=>w<r[0]);
+  return `<section class="tool"><b>氣管內管與深度</b><div class="scroll"><table><tr><th>體重<th>管徑 mm<th>唇邊深度 cm</tr>${t.map((r,i)=>`<tr${r===me?' class="me"':''}><td>${['未滿 1 kg','1–2 kg','2–3 kg','3 kg 以上'][i]}<td>${r[1]}<td>${r[2]}</tr>`).join('')}</table></div>${me?`<p class="out">${num(w)} kg：唇邊 ${num(neoDepth(w))} cm</p>`:''}<p class="src">APLS 新生兒</p></section>
+  <section class="tool"><b>出生後目標 SpO₂，量右手</b><div class="scroll"><table><tr>${['2 分','3 分','4 分','5 分','10 分'].map(x=>`<th>${x}`).join('')}</tr><tr>${['65–70','70–75','75–80','80–85','85–95'].map(x=>`<td>${x}%`).join('')}</tr></table></div><p class="src">AHA 2025</p></section>`;},
+ apgar(){const q=[['膚色',['全身紫','四肢紫','粉紅']],['心跳',['無','低於 100','100 以上']],['反射',['無','皺眉','哭、咳']],['肌張力',['軟','稍彎曲','活動好']],['呼吸',['無','慢、不規則','哭聲大']]],a=S.tool.apgar,ok=a.every(x=>x>=0);
+  return `<section class="tool"><b>Apgar</b>${q.map((x,g)=>`<div class="lg">${x[0]}</div>${pts('apgar',g,x[1].map((l,v)=>[v,l]),'c3')}`).join('')}<p class="out" aria-live="polite">${ok?`<strong>${a.reduce((x,y)=>x+y)} 分</strong>`:'五項都選後顯示總分'}　出生 1 與 5 分鐘評估；5 分鐘低於 7，每 5 分鐘再評到 20 分鐘</p><p class="src">NRP 2026.07</p></section>`;},
+};
+/* ---------- 計時 ---------- */
+const C=S.cpr, mmss=t=>{t=Math.max(0,Math.floor(t/1000));return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;};
+const clock=t=>{const d=new Date(t);return [d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');};
+const last=k=>[...C.log].reverse().find(l=>l.k===k), cnt=k=>C.log.filter(l=>l.k===k).length;
+const item=id=>CATS.flatMap(c=>c.items).find(i=>i.id===id);
+const dtext=id=>{if(P.w==null)return '未輸入體重';const d=dose(P,item(id));return d.vol?`${d.vol}（${d.amt}）`:d.amt;};
+let ac=null,beatT=0,nextBeat=0,wl=null,warned=0;
+function tone(f,t,len,g){ if(!ac)return; const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len); }
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+function beat(on){C.beat=on;clearInterval(beatT);if(on){audio();if(!ac)return;nextBeat=ac.currentTime+.05;beatT=setInterval(()=>{while(nextBeat<ac.currentTime+.25){tone(880,nextBeat,.05,.5);nextBeat+=60/110;}},80);}}
+const add=(k,t)=>{C.log.push({k,t,at:Date.now()});save();};
+function shocks(){const n=cnt('shock')+1;return [n,n===1?'shock1':n===2?'shock2':'shock3'];}
+function acts(){
+  const run=C.start&&!C.stop, e=last('epi'), dt=e?Date.now()-e.at:0,[n,id]=shocks(),am=cnt('amio');
+  return [['epi','Epinephrine',dtext('epi'),e?`第 ${cnt('epi')} 劑，${mmss(dt)} 前${dt>=300000?'，該給了':dt>=180000?'，可再給':''}`:'先稀釋：1 支加 NS 9 mL',run&&(dt>=180000)],
+   ['shock',`第 ${n} 次去顫`,dtext(id),n>1?`上次 ${mmss(Date.now()-last('shock').at)} 前`:'可電擊心律才用'],
+   ['rhythm','換手、看心律','','重新計 2 分鐘',run&&Date.now()-C.cyc>=120000],
+   ['amio','Amiodarone',am<3?dtext(am?'amio2':'amio1'):'已給 3 劑',am?`已給 ${am} 劑`:'第 2 次電擊後'],
+   ['line','IV/IO 建立','',''],['air','氣道建立',P.w==null?'':`${lma(P.w)[1]} 號 LMA，或 ${ett(P).cuffed||ett(P).uncuffed} 管`,''],
+   ['sugar','驗血糖或給糖',P.w==null?'':(v=>`${v.b} ${v.a}`)(item('sugar').f(P)),''],['rosc','恢復循環 ROSC','','停止計時']];
+}
+function timerHTML(){
+  return `<h2>CPR 計時與紀錄</h2><p class="sub">每 2 分鐘提醒換手，Epinephrine 滿 3 分鐘提醒</p>
+  <div class="clk"><p><span>總時間</span><b id="tt">00:00</b></p><p><span>距離換手</span><b id="tc">02:00</b></p><div class="prog"><i id="tp"></i></div></div>
+  <div class="ctl"><button class="go" data-cpr="${C.start&&!C.stop?'stop':'start'}">${C.start&&!C.stop?'停止':C.start?'重新開始':'開始 CPR'}</button><button data-cpr="beat" aria-pressed="${C.beat}">${C.beat?'關節拍':'節拍 110'}</button><button data-cpr="undo">復原</button></div>
+  <div class="act" id="acts"></div><h3>紀錄</h3><ul class="log" id="log"></ul><div class="fld" style="margin-top:12px"><button data-cpr="copy">複製紀錄</button><button data-cpr="wipe">清除紀錄</button></div><p id="cpmsg" class="src" aria-live="polite"></p>`;
+}
+function drawActs(){ if($('acts')) $('acts').innerHTML=acts().map(a=>`<button data-act="${a[0]}"${a[4]?' class="due"':''}>${a[1]}${a[2]?`<br><span class="n">${a[2]}</span>`:''}<span>${a[3]}</span></button>`).join('');
+  if($('log')) $('log').innerHTML=C.log.length?[...C.log].reverse().map(l=>`<li><span class="n">${clock(l.at)}</span><span class="n">${mmss(l.at-C.start)}</span><span>${esc(l.t)}</span></li>`).join(''):'<li style="display:block">按「開始 CPR」後，每次按鍵都會記下時間</li>'; }
+function tick(){
+  const run=C.start&&!C.stop, el=C.start?(C.stop||Date.now())-C.start:0, left=run?120000-(Date.now()-C.cyc):120000;
+  if($('tt')){$('tt').textContent=mmss(el);$('tc').textContent=left>=0?mmss(left+999):'換手';$('tp').style.width=`${Math.min(100,(1-left/120000)*100)}%`;drawActs();}
+  $('run').hidden=!run; if(run)$('run').textContent=`CPR ${mmss(el)}`;
+  if(run&&left<=0&&warned!==C.cyc){warned=C.cyc;if(ac)for(let i=0;i<3;i++)tone(1400,ac.currentTime+i*.22,.16,.8);try{navigator.vibrate?.([250,120,250])}catch{}}
+  if(P.w!=null&&!staleAsked&&!run&&S.at&&Date.now()-S.at>1800000){staleAsked=true;stale();}
+}
+async function lock(on){try{if(on)wl=await navigator.wakeLock.request('screen');else{await wl?.release();wl=null}}catch{}}
+/* ---------- 畫面 ---------- */
+function stale(){ $('stale').innerHTML=`<div class="warn">這筆體重是 ${Math.floor((Date.now()-S.at)/60000)} 分鐘前輸入的，還是同一位病童嗎？<br><button data-stale="y">是，繼續</button><button data-stale="n">清除重填</button></div>`; }
+function patient(){
+  P=makePatient(S.in);
+  const src={weight:'實測體重',height:`由身高 ${P.h} cm 推估`,age:'由年齡推估，誤差大'}[P.wSrc], z=P.zone;
+  $('say').innerHTML=P.w==null?'輸入體重。不知道體重就量身高，或點下方色帶':`<b class="n">${num(P.w)} kg</b>　${src}${P.ageSrc==='est'?`，約 ${yearsText(P.ageM)}`:''}${z?`，${z.t}色區`:''}`;
+  $('msgs').innerHTML=[...P.err,...P.msgs].map(m=>`<p class="warn">${m}</p>`).join('');
+  const b=$('kg');b.style.setProperty('--z',z?`var(--${z.id})`:'var(--field)');b.style.setProperty('--zt',z?(DARKTXT[z.id]||'#101418'):'var(--ink)');
+  b.innerHTML=P.w==null?'未輸入體重':`<b>${num(P.w)} kg</b><span>${P.wSrc==='weight'?'實測':'推估'}${P.ageM!=null?`，${yearsText(P.ageM)}`:''}</span>`;
+  const h=P.wSrc==='height'?P.h:P.w!=null?heightFromWeight(P.w):null, mk=$('mk');
+  mk.style.display=h==null?'none':'';if(h!=null)mk.style.left=`${Math.max(0,Math.min(100,tx(h)/10))}%`;
+  const r=$('tapein');r.disabled=P.wSrc==='weight';if(h!=null)r.value=Math.round(h);
+}
+function view(){
+  const v=S.view, c=CATS.find(x=>x.id===v), m=$('view'); let h='';
+  document.body.classList.toggle('home',v==='home');
+  if(v==='home') h=`<h2>第一時間</h2><p class="sub">最先要抽的藥、要拿的管子。完整內容按上方分類</p><div class="cols">${FIRST.map(item).filter(show).map(i=>row(i,1)).join('')}</div>`;
+  else if(v==='timer') h=timerHTML();
+  else if(v==='find') h=`<h2>搜尋</h2><input class="find" id="find" type="search" placeholder="藥名、商品名或症狀，例如 Bosmin" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
+  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的一律照 5B，沒寫的急救內容用 2025 最新準則。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
+  else h=`<h2>${c.t}</h2>${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
+  m.innerHTML=h+'<footer>臨床輔助計算，不取代醫師判斷與線上醫療指導。給藥前請兩人核對藥名、濃度、劑量與途徑。體重與紀錄只留在這台裝置的這個分頁，關閉就消失。</footer>';
+  if(v==='timer'){drawActs();tick();} if(v==='find')hits();
+  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
+}
+function hits(){
+  const q=S.q.trim().toLowerCase(), o=$('hits'); if(!q){o.innerHTML='<p class="sub">輸入兩個字以上就會列出劑量</p>';return;}
+  const f=CATS.map(c=>[c,c.items.filter(i=>show(i)&&(i.k==='dose'||i.k==='val')&&[i.n,i.r,i.q,i.note,i.rule].join(' ').toLowerCase().includes(q))]).filter(x=>x[1].length);
+  o.innerHTML=f.length?f.map(([c,l])=>`<h3>${c.t}</h3>${l.map(i=>row(i)).join('')}`).join(''):'<p class="sub">找不到。試試學名、商品名或症狀</p>';
+}
+function go(v,push=true){
+  if(!['home','timer','find','source'].includes(v)&&!CATS.some(c=>c.id===v)) v='home';
+  S.view=v;save();view(); if(push)try{history.replaceState(null,'','#'+v)}catch{location.hash=v}
+  if(v==='home')scrollTo(0,0); else{const y=$('bar').parentElement===document.body?$('bar').offsetTop:0; if(innerWidth<960)scrollTo(0,$('side').offsetHeight); else scrollTo(0,0);}
+  const a=document.querySelector(`.strip [data-go="${v}"]`); if(a&&innerWidth<960){const s=a.parentElement;s.scrollLeft=a.offsetLeft-s.clientWidth/2+a.offsetWidth/2;}
+  if(v==='find')$('find').focus({preventScroll:true});
+}
+const seg=()=>document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+function setIn(k,v){S.in[k]=v;S.at=Date.now();staleAsked=false;$('stale').innerHTML='';patient();save();view();}
+function clearPt(){S.in={w:'',h:'',y:'',m:''};S.at=0;Object.assign(S.tool,{pat:[0,0,0],gcs:[0,0,0],apgar:[-1,-1,-1,-1,-1],tbsa:''});for(const k in FIELDS)$(FIELDS[k]).value='';$('stale').innerHTML='';patient();save();view();}
+/* ---------- 事件 ---------- */
+for(const k in FIELDS)$(FIELDS[k]).addEventListener('input',e=>{const v=e.target.value.replace(/[０-９．]/g,c=>c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-65248)).replace(',','.').replace(/[^\d.]/g,'');if(v!==e.target.value)e.target.value=v;setIn(k,v);});
+$('tapein').addEventListener('input',e=>{$('h').value=e.target.value;setIn('h',e.target.value);});
+document.addEventListener('input',e=>{
+  if(e.target.id==='find'){S.q=e.target.value;save();hits();return;}
+  const t=e.target.dataset?.t;if(!t)return;
+  if(t==='inf'){S.tool.inf=+e.target.value;S.tool.dose='';$('infd').value='';$('infd').placeholder=INFUS[S.tool.inf][1];}else S.tool[t]=e.target.value;
+  save();if(t==='tbsa')$('burnout').innerHTML=burnOut();else $('infout').innerHTML=infOut();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go)return go(d.go);
+  if(d.mode){mode=d.mode;try{localStorage.setItem('pedsresus-mode',mode)}catch{}seg();return view();}
+  if(b.id==='clear')return clearPt(),$('w').focus();
+  if(b.id==='kg'){scrollTo(0,0);return $('w').focus({preventScroll:true});}
+  if(d.stale){if(d.stale==='n'){clearPt();$('w').focus();}else{S.at=Date.now();staleAsked=false;$('stale').innerHTML='';save();}return;}
+  if(d.tog!=null){S.tool.pat[d.tog]^=1;save();return keep(b);}
+  if(d.pick){S.tool[d.pick][d.g]=+d.v;save();return keep(b);}
+  if(d.cpr){const c=d.cpr;
+    if(c==='start'){audio();if(C.start&&C.log.length&&C.stop){C.stop=0;add('go','繼續 CPR');}else{C.log=[];C.start=Date.now();C.stop=0;add('go',`開始 CPR，${P.w==null?'未輸入體重':`${num(P.w)} kg ${P.wSrc==='weight'?'實測':'推估'}`}`);}C.cyc=Date.now();lock(true);}
+    if(c==='stop'){C.stop=Date.now();add('stop','停止計時');beat(false);lock(false);}
+    if(c==='beat')beat(!C.beat);
+    if(c==='undo'){const l=C.log[C.log.length-1];if(l&&l.k!=='go'){C.log.pop();if(l.k==='stop'||l.k==='rosc')C.stop=0;}}
+    if(c==='wipe'){if(!d.sure){d.sure=1;b.textContent='再按一次確定清除';return;}Object.assign(C,{start:0,stop:0,cyc:0,log:[]});beat(false);lock(false);}
+    if(c==='copy'){const t=`兒科急救紀錄 ${new Date(C.start||Date.now()).toLocaleDateString('zh-TW')}\n體重 ${P.w==null?'未輸入':`${num(P.w)} kg（${P.wSrc==='weight'?'實測':'推估'}）`}\n`+C.log.map(l=>`${clock(l.at)}  ${mmss(l.at-C.start)}  ${l.t}`).join('\n');
+      const ok=()=>$('cpmsg').textContent='已複製，可貼到救護紀錄表或病歷',no=()=>$('cpmsg').textContent='這個瀏覽器不允許複製，請截圖保存';try{navigator.clipboard.writeText(t).then(ok,no)}catch{no()}return;}
+    save();view();return tick();}
+  if(d.act){if(!C.start||C.stop){audio();if(!C.start){C.log=[];C.start=Date.now();add('go','開始 CPR');}C.stop=0;C.cyc=C.cyc||Date.now();lock(true);}
+    const [n,id]=shocks(),am=cnt('amio');
+    ({epi:()=>add('epi',`Epinephrine 第 ${cnt('epi')+1} 劑 ${dtext('epi')}`),shock:()=>{add('shock',`第 ${n} 次去顫 ${dtext(id)}`);C.cyc=Date.now();},rhythm:()=>{add('rhythm','換手、檢查心律');C.cyc=Date.now();},
+      amio:()=>add('amio',`Amiodarone 第 ${am+1} 劑 ${dtext(am?'amio2':'amio1')}`),line:()=>add('line','建立 IV/IO'),air:()=>add('air','建立氣道'),sugar:()=>add('sugar','驗血糖或給葡萄糖'),
+      rosc:()=>{add('rosc','恢復自發性循環 ROSC');C.stop=Date.now();beat(false);lock(false);}})[d.act]();
+    save();view();return tick();}
+});
+function keep(b){const y=scrollY,s=b.dataset.tog!=null?`[data-tog="${b.dataset.tog}"]`:`[data-pick="${b.dataset.pick}"][data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`;view();scrollTo(0,y);document.querySelector(s)?.focus({preventScroll:true});}
+addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(C.start&&!C.stop)lock(true);}});
+/* ---------- 啟動 ---------- */
+$('keys').innerHTML=[...CATS.map(c=>[c.id,c.t]),['timer','CPR 計時'],['find','搜尋藥物'],['source','資料來源']].map(([i,t])=>`<button data-go="${i}"${i==='arrest'||i==='timer'?' class="hot"':''}>${t}</button>`).join('');
+$('strip').innerHTML=[['home','首頁'],...CATS.map(c=>[c.id,c.t]),['timer','CPR 計時'],['find','搜尋'],['source','來源']].map(([i,t])=>`<button data-go="${i}">${t}</button>`).join('');
+function boot(d){
+  const s=d&&d.in?d:ss.get();
+  if(s&&s.in){S.in=s.in;S.at=s.at||0;S.view=s.view||'home';S.q=s.q||'';Object.assign(S.tool,s.tool);Object.assign(C,s.cpr,{beat:false});}
+  for(const k in FIELDS)$(FIELDS[k]).value=S.in[k]||'';
+  tape();seg();patient();const h=location.hash.slice(1);if(h)S.view=h;
+  if(!['home','timer','find','source'].includes(S.view)&&!CATS.some(c=>c.id===S.view))S.view='home';
+  view();tick();setInterval(tick,500);
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+window.PED={S,makePatient,dose,get P(){return P}};
+if(document.querySelector('link[rel=manifest]'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}

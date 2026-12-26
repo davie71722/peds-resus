@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>兒科急救尺</title>
+<meta name="claude:search" content="兒科急救劑量與管徑速查工具。輸入體重，或在色帶尺上點選身高，立即算出急救藥物毫升數、電擊焦耳、氣管內管與輸液量，另有 CPR 計時紀錄、昏迷指數與燒燙傷輸液計算。白底黑字大數字，橫跨畫面的彩色身高尺。類似 Broselow tape、PALS 急救卡、火星渦蟲。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+%%HEAD%%
+<style>
+%%CSS%%
+.tape .t span,.tape .t b{position:absolute;transform:translateX(-50%);pointer-events:none;font-family:var(--num)}
+.tape .t span{top:15px;font-size:14px;font-weight:700;color:#101418;background:rgba(255,255,255,.82);border-radius:3px;padding:0 4px;line-height:1.25}
+.tape .t b{bottom:3px;font-size:25px;line-height:1;font-weight:700}
+.tape .mk{position:absolute;top:0;bottom:0;width:0;border-left:4px solid #101418;margin-left:-2px;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.tapecap{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);padding:4px 0 2px}
+</style>
+</head>
+<body class="home">
+<div class="side" id="side">
+<header class="pt">
+  <div class="top"><h1>兒科急救尺</h1>
+    <div class="seg" role="group" aria-label="顯示範圍"><button data-mode="all">全部</button><button data-mode="ed">急診</button><button data-mode="ems">院前</button></div></div>
+  <div id="stale"></div>
+  <div class="in">
+    <label class="w">體重 kg<input id="w" inputmode="decimal" autocomplete="off" placeholder="kg"></label>
+    <label>身高 cm<input id="h" inputmode="decimal" autocomplete="off" placeholder="cm"></label>
+    <label>歲<input id="ageY" inputmode="numeric" autocomplete="off" placeholder="歲"></label>
+    <label>月<input id="ageM" inputmode="numeric" autocomplete="off" placeholder="月"></label>
+  </div>
+  <div class="say"><p id="say" aria-live="polite"></p><button id="clear">清除</button></div>
+  <div id="msgs"></div>
+  <div class="tape"><div id="tapeart"></div><div class="t" id="tapetx"></div><i class="mk" id="mk" style="display:none"></i><input type="range" id="tapein" min="46" max="150" step="1" value="90" aria-label="身高尺，公分"></div>
+  <div class="tapecap"><span>上排身高 cm，點一下帶入</span><span>下排各色最低體重 kg</span></div>
+</header>
+<nav class="keys" id="keys" aria-label="分類"></nav>
+</div>
+<div id="right">
+<div class="bar" id="bar"><div class="l"><button class="kg" id="kg"></button><button class="run" id="run" data-go="timer" hidden></button></div><nav class="strip" id="strip" aria-label="分類"></nav></div>
+<main id="view"></main>
+</div>
+<script>
+%%JS%%
+</script>
+</body>
+</html>
