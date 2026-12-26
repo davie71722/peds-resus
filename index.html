@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>兒科急救尺</title>
-<meta name="claude:search" content="兒科急救劑量與管徑速查工具。輸入體重，或在色帶尺上點選身高，立即算出急救藥物毫升數、電擊焦耳、氣管內管與輸液量，另有 CPR 計時紀錄、昏迷指數與燒燙傷輸液計算。白底黑字大數字，橫跨畫面的彩色身高尺。類似 Broselow tape、PALS 急救卡、火星渦蟲。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="兒科急救劑量與管徑速查工具。輸入體重，或在色帶尺上點選身高，立即算出急救藥物毫升數、電擊焦耳、氣管內管與輸液量，另有 CPR 計時紀錄、昏迷指數與燒燙傷輸液計算。白底黑字大數字，橫跨畫面的彩色身高尺。類似 Broselow tape、兒科急救卡、火星渦蟲。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -29,35 +29,59 @@ h1,h2,h3,p,ul{margin:0}ul{padding-left:1.15em}
 .n{font-family:var(--num);font-variant-numeric:tabular-nums}
 
 /* 輸入區 */
-.pt{padding:14px 16px 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-h1{font-size:21px;font-weight:800;line-height:1.2}
+.pt{padding:10px 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+h1{font-size:18px;font-weight:800;line-height:1.2}
 .seg{display:flex;background:var(--field);border-radius:8px;padding:3px}
 .seg button{min-height:38px;padding:4px 12px;background:none;border-radius:6px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--inv);color:var(--invt);font-weight:700}
 .in{display:grid;grid-template-columns:1.5fr 1.1fr .8fr .8fr;gap:8px}
 .in label{display:block;font-size:14px;color:var(--mut)}
-.in input{display:block;width:100%;height:60px;margin-top:2px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);text-align:center;font:700 30px/1 var(--num);padding:0 4px;color:var(--ink)}
+.in input{display:block;width:100%;height:54px;margin-top:2px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);text-align:center;font:700 30px/1 var(--num);padding:0 4px;color:var(--ink)}
 .in input::placeholder{color:var(--mut);opacity:.7;font-weight:500;font-size:20px}
-.in .w input{height:60px;border-width:3px;font-size:38px}
-.say{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:4px 0}
+.in .w input{height:54px;border-width:3px;font-size:38px}
+.say{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:2px 0}
 .say p{font-size:16px;line-height:1.4}.say b{font-size:18px}
 .say button{flex:none;min-height:44px;padding:4px 16px}
 .warn{background:var(--inv);color:var(--invt);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-weight:600;font-size:15px}
 .warn button{background:var(--bg);color:var(--ink);min-height:44px;margin:8px 8px 0 0}
 
 /* 急救尺 */
-.tape{position:relative;height:74px;margin:0 -16px;border-block:2px solid var(--ink);background:var(--bg);overflow:hidden}
+.tape{position:relative;height:66px;margin:10px -16px 0;border-block:2px solid var(--ink);background:var(--bg);overflow:hidden}
 #tapeart{height:100%}.tape svg{display:block;width:100%;height:100%}
 .tape input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
 .tape input:disabled{pointer-events:none}
 .tape:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 
 /* 功能鍵 */
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 16px}
-.keys button{min-height:50px;padding:6px 2px;font-weight:700;font-size:16px;line-height:1.25}
-.keys .hot{background:var(--inv);color:var(--invt)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:4px 16px 12px}
+.keys button{grid-column:span 2;min-height:54px;padding:4px;font-weight:700;font-size:17.5px;line-height:1.2}
+.keys .hot,.keys .end{grid-column:span 3}.keys .full{grid-column:span 6}
+.keys .hot{background:var(--inv);color:var(--invt);font-size:19px}
 .keys button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.keys .hot[aria-current=true]{box-shadow:inset 0 0 0 3px var(--invt),0 0 0 3px var(--inv)}
+
+/* 首頁數字 */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tiles button{text-align:left;padding:7px 10px 8px;min-height:70px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;gap:0 8px}
+.tiles button>span{flex:1 0 100%;font-size:14px;line-height:1.3;color:var(--mut)}
+.tiles b{font-size:17px;font-weight:800;color:var(--ink);margin-right:6px}
+.tiles strong{font:700 30px/1.1 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.tiles strong.tx{font-size:20px;line-height:1.4}.tiles .off{font-weight:500}
+.tiles small{font:700 15.5px/1.25 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.vit{display:block;width:100%;padding:6px 4px;margin-bottom:7px;background:none;border:2px solid var(--line)}
+.cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin-top:8px}
+.cells>div{background:var(--field);border-radius:8px;padding:7px 9px 8px}
+.cells span,.cells small{display:block;font-size:14px;line-height:1.35;color:var(--mut)}
+.cells strong{display:block;font:700 27px/1.12 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.cells strong.tx{font-size:18px;line-height:1.35}
+.cells small{font-family:var(--num),"Noto Sans TC","PingFang TC",sans-serif;font-weight:700;font-size:15.5px;color:var(--ink)}
+.cells .go{background:var(--inv)}.cells .go *{color:var(--invt)}
+.cells.four{margin:0;gap:0}.cells.four>div{background:none;padding:2px 4px;text-align:center;border-radius:0}.cells.four>div+div{border-left:1px solid var(--line)}.cells.four strong{font-size:22px}
+.grp .cells{grid-column:1/-1;margin-top:5px}
+.tiles .lg{font-size:25px;line-height:1.3}.cells .lg{font-size:22px;line-height:1.35}
+em{display:inline-block;font-style:normal;font-size:13px;font-weight:700;background:var(--inv);color:var(--invt);border-radius:4px;padding:1px 7px;margin-top:3px}
+.tip{font-size:17px;font-weight:700;line-height:1.45;margin:2px 0 4px}
 
 /* 固定列 */
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
@@ -70,32 +94,27 @@ h1{font-size:21px;font-weight:800;line-height:1.2}
 .strip button[aria-current=true]{background:var(--inv);color:var(--invt)}
 
 /* 內容 */
-main{padding:14px 16px 96px}
+main{padding:12px 16px 26px}
 main>h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:4px}
 main>.sub{color:var(--mut);font-size:15px;margin-bottom:6px}
 h3{font-size:17px;font-weight:800;margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
-.row .nm b{display:block;font-size:17.5px;line-height:1.35}
-.row .nm span{color:var(--mut);font-size:15px;line-height:1.4;display:block}
-.row .am{text-align:right;max-width:52vw}
-.row .am strong{display:block;font:700 30px/1.08 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-.row .am strong.tx{font-size:21px;line-height:1.3}
-.row .am span{display:block;font:700 18px/1.35 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-.row .am em{display:inline-block;font-style:normal;font-size:13px;font-weight:700;background:var(--inv);color:var(--invt);border-radius:4px;padding:1px 7px;margin-top:3px}
-.row .am .off{color:var(--mut);font-weight:500}
-.row .how,.row .src,.row .cf{grid-column:1/-1}
+.row{border-bottom:1px solid var(--line)}
+.row summary,.row .flat{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:2px 12px;padding:12px 0;align-items:center;list-style:none}
+.row summary{cursor:pointer}.row summary::-webkit-details-marker{display:none}
+.row summary::after{content:"";grid-column:3;grid-row:1;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
+.row[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.row .nm{grid-column:1;grid-row:1}
+.row .nm b{display:block;font-size:18.5px;line-height:1.3}
+.row .nm span{color:var(--mut);font-size:14.5px;line-height:1.4;display:block}
+.row .nm i{font-style:normal;font-size:13px;font-weight:500;border:1px solid var(--mut);border-radius:4px;padding:0 6px;margin-left:8px}
+.row .am{grid-column:2;grid-row:1;text-align:right;max-width:50vw}
+.row .am strong{display:block;font:700 32px/1.08 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.row .am strong.tx{font-size:21px;line-height:1.3}.row .am strong.off{font-weight:500}
+.row .am span{display:block;font:700 17px/1.35 var(--num),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.row ul{margin:0;padding:0 0 13px 1.15em;font-size:15.5px;line-height:1.55}
+.row.note .nm b{font-size:16.5px;font-weight:600}
+.pre{grid-column:1/-1;font-size:15.5px;font-weight:700;line-height:1.45;margin-top:4px}
 .how{font-size:15px;line-height:1.5}
-.src{font-size:13.5px;color:var(--mut)}
-.src i{font-style:normal;color:var(--ink);border:1px solid var(--mut);border-radius:4px;padding:0 6px;margin-right:6px}
-.cf{font-size:14.5px;font-weight:600;border:2px solid var(--ink);border-radius:8px;padding:6px 10px;margin-top:4px}
-.pre{grid-column:1/-1;font-size:15.5px;font-weight:700;line-height:1.45}
-.mix{list-style:none;counter-reset:m;padding:0;margin:0 0 8px}
-.mix li{counter-increment:m;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
-.mix li::before{content:counter(m);font:700 20px/1 var(--num)}
-.mix strong{font:700 26px/1.1 var(--num),"Noto Sans TC","PingFang TC",sans-serif;white-space:nowrap}
-.mix .go{background:var(--inv);color:var(--invt);border-radius:8px;padding:7px 12px}
-.note{padding:13px 0;border-bottom:1px solid var(--line)}
-.note b{font-size:17px}.note li{font-size:15.5px;line-height:1.55}
 .tool{padding:14px 0;border-bottom:1px solid var(--line)}
 .tool>b{display:block;font-size:17.5px;margin-bottom:8px}
 .fld{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
@@ -130,34 +149,42 @@ ol.st{padding-left:1.4em;margin:0}ol.st li{padding:5px 0;font-size:15.5px}
 .act button{text-align:left;min-height:76px;padding:9px 12px;line-height:1.3;font-weight:700}
 .act button span{display:block;font-size:14.5px;font-weight:500;color:var(--mut)}
 .act button .n{font-size:22px;color:var(--ink);font-weight:700}
+.act small{font:700 16px var(--num),sans-serif}.act .due small{color:var(--invt)}
 .act .due{background:var(--inv);color:var(--invt)}.act .due span,.act .due .n{color:var(--invt)}
 .log{list-style:none;padding:0}.log li{display:grid;grid-template-columns:84px 54px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}
 .log .n{font-size:17px}
-footer{color:var(--mut);font-size:14px;padding-top:22px;line-height:1.6}
+#dock{display:none}
+#foot{color:var(--mut);font-size:13.5px;line-height:1.5;padding:6px 16px 28px}
 
 @media(min-width:960px){
  body{display:grid;grid-template-columns:420px minmax(0,1fr);align-items:start;max-width:1320px;margin-inline:auto}
  .side{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding-bottom:16px;border-right:2px solid var(--ink);min-height:100vh}
- .strip{display:none}.home .bar{display:none}main{padding:22px 32px 80px}
- .cols{columns:2;column-gap:40px}.cols>*{break-inside:avoid}.row .am{max-width:230px}
+ .strip{display:none}.home .bar{display:none}main{padding:20px 32px 30px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#foot{grid-column:2;padding:0 32px 30px}
+ .cols{columns:2;column-gap:40px}.cols>*{break-inside:avoid}.cols>h3{break-after:avoid}.row .am{max-width:230px}.keys{padding-top:12px}
  html{scroll-padding-top:70px}
 }
-@media(max-width:959px){.home .strip{display:none}body:not(.home) .keys{display:none}}
-@media(max-width:359px){.keys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:959px){
+ body{display:flex;flex-direction:column}.side{display:contents}.pt{order:1}#right{order:2}.keys{order:3}#foot{order:4}
+ #dock{display:grid;grid-template-columns:1fr 1.7fr 1.7fr 1fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--ink);padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
+ #dock button{min-height:50px;padding:4px;font-size:16px;font-weight:700}#dock .hot{background:var(--inv);color:var(--invt);font-size:18px}
+ #dock [aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}#dock .hot[aria-current=true]{box-shadow:inset 0 0 0 2px var(--inv),inset 0 0 0 4px var(--invt)}
+ .keys .hot,.keys [data-go=find]{display:none}.keys .end{grid-column:span 6}#foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .home .bar{display:none}.home.cpr .bar{display:block}.home .strip{display:none}body:not(.home) .keys{display:none}.home main{padding:4px 16px 10px}
+}
 @media(prefers-reduced-motion:no-preference){.tape .mk{transition:transform .25s ease-out}}
 
 .tape .t span,.tape .t b{position:absolute;transform:translateX(-50%);pointer-events:none;font-family:var(--num)}
-.tape .t span{top:15px;font-size:14px;font-weight:700;color:#101418;background:rgba(255,255,255,.82);border-radius:3px;padding:0 4px;line-height:1.25}
-.tape .t b{bottom:3px;font-size:25px;line-height:1;font-weight:700}
+.tape .t span{top:14px;white-space:nowrap;font-size:14px;font-weight:700;color:#101418;background:rgba(255,255,255,.82);border-radius:3px;padding:0 4px;line-height:1.25}
+.tape .t b{bottom:2px;font-size:23px;white-space:nowrap;line-height:1;font-weight:700}
 .tape .mk{position:absolute;top:0;bottom:0;width:0;border-left:4px solid #101418;margin-left:-2px;box-shadow:0 0 0 2px #fff;pointer-events:none}
-.tapecap{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);padding:4px 0 2px}
+.tape .t small{font-size:14px}
 </style>
 </head>
 <body class="home">
 <div class="side" id="side">
 <header class="pt">
   <div class="top"><h1>兒科急救尺</h1>
-    <div class="seg" role="group" aria-label="顯示範圍"><button data-mode="all">全部</button><button data-mode="ed">急診</button><button data-mode="ems">院前</button></div></div>
+    <div class="seg" role="group" aria-label="顯示範圍"><button data-mode="ems">院前</button><button data-mode="ed">急診</button></div></div>
   <div id="stale"></div>
   <div class="in">
     <label class="w">體重 kg<input id="w" inputmode="decimal" autocomplete="off" placeholder="kg"></label>
@@ -165,10 +192,9 @@ footer{color:var(--mut);font-size:14px;padding-top:22px;line-height:1.6}
     <label>歲<input id="ageY" inputmode="numeric" autocomplete="off" placeholder="歲"></label>
     <label>月<input id="ageM" inputmode="numeric" autocomplete="off" placeholder="月"></label>
   </div>
+  <div class="tape"><div id="tapeart"></div><div class="t" id="tapetx"></div><i class="mk" id="mk" style="display:none"></i><input type="range" id="tapein" min="46" max="150" step="1" value="90" aria-label="身高尺，公分"></div>
   <div class="say"><p id="say" aria-live="polite"></p><button id="clear">清除</button></div>
   <div id="msgs"></div>
-  <div class="tape"><div id="tapeart"></div><div class="t" id="tapetx"></div><i class="mk" id="mk" style="display:none"></i><input type="range" id="tapein" min="46" max="150" step="1" value="90" aria-label="身高尺，公分"></div>
-  <div class="tapecap"><span>上排身高 cm，點一下帶入</span><span>下排各色最低體重 kg</span></div>
 </header>
 <nav class="keys" id="keys" aria-label="分類"></nav>
 </div>
@@ -176,6 +202,8 @@ footer{color:var(--mut);font-size:14px;padding-top:22px;line-height:1.6}
 <div class="bar" id="bar"><div class="l"><button class="kg" id="kg"></button><button class="run" id="run" data-go="timer" hidden></button></div><nav class="strip" id="strip" aria-label="分類"></nav></div>
 <main id="view"></main>
 </div>
+<nav id="dock" aria-label="固定按鈕"><button data-go="home">首頁</button><button class="hot" data-go="arrest">心跳停止</button><button class="hot" data-go="timer">CPR 計時</button><button data-go="find">搜尋</button></nav>
+<footer id="foot">輔助計算，不取代醫師判斷與線上醫療指導。給藥前兩人核對藥名、濃度、劑量、途徑。</footer>
 <script>
 // 計算核心：只做數學與格式化，不含任何畫面。
 // 身高推估體重：45–110 cm 為 WHO weight-for-length 男女中位數平均；
@@ -255,7 +283,7 @@ function dose(p, o){
   return {rule, amt:`${r(raw)} ${o.u}`, vol:concs.length===1?`${v(concs[0][0])} mL`:null,
           vols:concs.length>1?concs.map(([c,l])=>`${l}：${v(c)} mL`):[], capped, raw};
 }
-const vol3 = v => String(round(v,3));
+const vol3 = v => String(+v.toPrecision(2));
 
 // 新生兒唇邊深度（APLS 新生兒，依體重），不可用管徑×3
 const NEOD=[[.65,5.5],[.85,6],[1.05,6.5],[1.45,7],[1.85,7.5],[2.45,8],[3.15,8.5],[99,9]];
@@ -300,22 +328,27 @@ const V=(id,n,r,f,o)=>({k:'val',id,n,r,f,...o});
 const N=(n,x,src,s)=>({k:'note',n,x:[].concat(x),src,s});
 const H=t=>({k:'h',t});
 const X=(tool,s)=>({k:'tool',tool,s});
+// 並排顯示：第 1 次、第 2 次…。成員仍列在同一分類，供搜尋與計時使用
+const G=(t,r,m,key)=>({k:'grp',t,r,m,key});
 const kg=(p,f,alt)=>p.w==null?{a:alt}:f(p.w);
 
 const CATS=[
-{id:'arrest',t:'心跳停止',q:'CPR 去顫 Epinephrine',items:[
-  V('cpr','壓胸','每分鐘 100–120 下，中斷少於 10 秒',p=>p.ageM==null?{a:'胸廓 1/3'}:isInfant(p)?{a:'約 4 cm',b:'雙拇指環抱或單手掌根'}:p.ageM<144?{a:'約 5 cm',b:'單手或雙手掌根'}:{a:'5–6 cm',b:'雙手掌根'},
-    {rule:'至少胸廓前後徑 1/3。單人 30:2，雙人 15:2；插管後每 2–3 秒通氣 1 次。嬰兒不用兩指按壓',src:'PALS 2025'}),
+{id:'arrest',t:'心跳停止',q:'CPR 去顫 Epinephrine',tip:'壓胸每分 100–120 下，深度 1/3 胸廓，雙人 15:2',items:[
   D('epi','Epinephrine','IV/IO，每 3–5 分鐘',{per:.01,u:'mg',max:1,conc:.1,cl:'0.1 mg/mL',prep:1,note:'不可電擊心律盡早給；可電擊心律在第 2 次電擊後給',src:'5B p95、PALS 2025',q:'腎上腺素 Bosmin Adrenaline 強心針'}),
   X('epidil'),
+  G('去顫','非同步',[['shock1','第 1 次'],['shock2','第 2 次'],['shock3','第 3 次起']],''),
   D('shock1','第 1 次去顫','非同步',{per:2,u:'J',max:200,note:'落在兩個刻度之間時選較高的刻度',src:'PALS 2025',q:'電擊 defibrillation VF pVT',capT:'成人能量，依機型'}),
   D('shock2','第 2 次去顫','非同步',{per:4,u:'J',max:200,note:'電完立刻壓胸 2 分鐘，不先摸脈搏',src:'PALS 2025',q:'電擊 defibrillation',capT:'成人能量，依機型'}),
   D('shock3','第 3 次以後','非同步',{per:[4,10],u:'J',max:200,note:'至少 4 J/kg，最高 10 J/kg 或成人能量',src:'PALS 2025',q:'電擊 defibrillation',capT:'成人能量，依機型'}),
-  V('aed','AED 貼片','未滿 8 歲或未滿 25 kg',p=>p.w==null?{a:'兒童模式'}:(p.ageM<96||p.w<25)?{a:'兒童貼片或模式',b:'前胸後背貼法'}:{a:'成人貼片'},
-    {rule:'手動去顫器優先；沒有兒童貼片時用成人貼片，兩片不可相碰。Zoll 兒童模式起始 50 J',src:'小兒非創 2026.08',q:'電擊器'}),
+  G('Amiodarone','VF 或 pVT，第 2 次電擊後，50 mg/mL',[['amio1','第 1 劑'],['amio2','第 2、3 劑']],''),
   D('amio1','Amiodarone 第 1 劑','IV/IO 推注',{per:5,u:'mg',max:300,conc:50,cl:'50 mg/mL',note:'VF 或 pVT，第 2 次電擊後。濃度請核對安瓿標示',src:'PALS 2025',q:'Cordarone 臟得樂'}),
   D('amio2','Amiodarone 第 2、3 劑','IV/IO 推注',{per:5,u:'mg',max:150,conc:50,cl:'50 mg/mL',note:'總共最多 3 劑',src:'PALS 2025',q:'Cordarone 臟得樂'}),
   D('lido','Lidocaine','IV/IO，可替代 Amiodarone',{per:1,u:'mg',max:100,conc:20,cl:'2%，20 mg/mL',note:'維持 20–50 mcg/kg/min',src:'5B p96',q:'Xylocaine'}),
+  V('cpr','壓胸','每分鐘 100–120 下，中斷少於 10 秒',p=>p.ageM==null?{a:'胸廓 1/3'}:isInfant(p)?{a:'約 4 cm',b:'雙拇指環抱或單手掌根'}:p.ageM<144?{a:'約 5 cm',b:'單手或雙手掌根'}:{a:'5–6 cm',b:'雙手掌根'},
+    {rule:'至少胸廓前後徑 1/3。單人 30:2，雙人 15:2；插管後每 2–3 秒通氣 1 次。嬰兒不用兩指按壓',src:'PALS 2025'}),
+  V('aed','AED 貼片','未滿 8 歲或未滿 25 kg',p=>p.w==null?{a:'兒童模式'}:(p.ageM<96||p.w<25)?{a:'兒童貼片或模式',b:'前胸後背貼法'}:{a:'成人貼片'},
+    {rule:'手動去顫器優先；沒有兒童貼片時用成人貼片，兩片不可相碰。Zoll 兒童模式起始 50 J',src:'小兒非創 2026.08',q:'電擊器'}),
+  N('6H5T 可逆原因',['低血容、低血氧、酸中毒、低或高血鉀、低血糖、低體溫','毒物、心包填塞、張力性氣胸、心肌梗塞、肺栓塞','院前優先找：低血氧、低血容、低血糖、低體溫、張力性氣胸'],'PALS 2025、APLS 心律'),
   H('依原因給'),
   D('bolus','輸液快速灌注','NS 或 LR',{per:20,u:'mL',max:1000,adult:1,note:'懷疑低血容時',src:'5B p47',q:'生理食鹽水 fluid challenge'}),
   D('mg','Magnesium sulfate','IV/IO',{per:[25,50],u:'mg',max:2000,note:'Torsades 無脈搏時推注；有脈搏滴注 10–20 分鐘',src:'APLS 休克用藥',q:'MgSO4 鎂 torsades'}),
@@ -323,108 +356,34 @@ const CATS=[
   D('cacl','Calcium chloride 10%','IV/IO，中央靜脈優先',{per:20,u:'mg',max:1000,conc:100,cl:'100 mg/mL',note:'適應症同上，二擇一',src:'APLS 休克用藥',q:'鈣'}),
   V('bicarb','NaHCO₃ 7%','IV 慢推，1:1 稀釋',p=>kg(p,w=>({a:`${num(w)} mEq`,b:`約 ${vol(w)} mL 原液`}),'1 mEq/kg'),{rule:'1 mEq/kg，約 1 mL/kg。非常規用藥，需先有足夠通氣；不與其他急救藥混合',src:'5B p96',q:'Jusomin 碳酸氫鈉 bicarbonate'}),
   D('epiett','Epinephrine 氣管內給藥','只在沒有 IV/IO 時',{per:.1,u:'mg',max:2.5,conc:1,cl:'1 mg/mL 原液',note:'每 3–5 分鐘。打得到 IO 就不用這條路',src:'5B p95',s:'ed',q:'腎上腺素 Bosmin'}),
-  N('6H5T 可逆原因',['低血容、低血氧、酸中毒、低或高血鉀、低血糖、低體溫','毒物、心包填塞、張力性氣胸、心肌梗塞、肺栓塞','院前優先找：低血氧、低血容、低血糖、低體溫、張力性氣胸'],'PALS 2025、APLS 心律'),
-  N('急救品質監測',['ETCO₂ 至少 20 mmHg，但不可只憑這個數值停止急救','有動脈導管時舒張壓：嬰兒至少 25、1 歲以上至少 30 mmHg','院前 BVM 優先於 SGA 或插管'],'PALS 2025、PBLS 2026.08'),
-  H('恢復循環之後'),
+  H('恢復循環後'),
   V('rosc','收縮壓目標','避免低血壓',p=>p.ageM==null?{a:'高於 70＋2×年齡'}:{a:`高於 ${sbpMin(p.ageM)} mmHg`},{rule:'1–10 歲：70＋2×年齡是最低限，目標要高於這個數字，用輸液或升壓劑維持',src:'5B p1、PALS 2025'}),
   N('ROSC 照護',['SpO₂ 維持 94–99%，PaCO₂ 35–45 mmHg','昏迷者體溫不可超過 37.5°C，積極退燒','驗血糖避免低血糖，處理抽搐，安排腦波','至少 72 小時後才評估神經預後'],'PALS 2025'),
+  N('急救品質監測',['ETCO₂ 至少 20 mmHg，但不可只憑這個數值停止急救','有動脈導管時舒張壓：嬰兒至少 25、1 歲以上至少 30 mmHg','院前 BVM 優先於 SGA 或插管'],'PALS 2025、PBLS 2026.08'),
 ]},
-{id:'airway',t:'呼吸道插管',q:'ETT LMA i-gel RSI',items:[
-  V('ett','氣管內管','有囊優先，新生兒用無囊',p=>{const e=ett(p);return !e?{a:'3.5＋年齡/4'}:e.neo?{a:`${e.uncuffed} mm`,b:`無囊，唇邊 ${e.depth} cm`}:{a:`${e.cuffed} mm`,b:`有囊，固定 ${e.depth} cm`};},{rule:'滿 1 歲有囊 3.5＋年齡/4，深度為管徑 × 3。新生兒依體重查表。上下各備半號',src:'5B p2、APLS 新生兒',est:1,q:'ETT endo tube 內管'}),
-  V('ettu','氣管內管，無囊','備用',p=>{const e=ett(p);return e?{a:`${e.uncuffed} mm`}:{a:'4＋年齡/4'};},{rule:'滿 1 歲：4＋年齡/4。目前建議優先用有囊',src:'5B p2',est:1,q:'ETT endo tube 內管'}),
-  V('lma','喉罩 LMA','依體重',p=>kg(p,w=>{const l=lma(w);return {a:`${l[1]} 號`,b:`充氣 ${l[2]} mL`};},'依體重'),{src:'APLS 呼吸道',q:'SGA 聲門上'}),
-  V('igel','i-gel','依體重，不充氣',p=>kg(p,w=>{const g=igel(w);return {a:g.length?`${g.join(' 或 ')} 號`:'不適用'};},'依體重'),{rule:'體重落在兩號之間時兩號都備。未滿 20 kg 注意會厭反折',src:'原廠標示、小兒創傷 2026.08',q:'SGA 聲門上'}),
-  V('tubes','喉頭鏡葉片、NG、抽吸','依年齡',p=>{if(p.ageM==null)return{a:'依年齡'};const t=tubeRow(p.ageM);return{a:`葉片 ${t[3]} 號`,b:`NG ${t[5]} Fr，導尿管 ${t[6]} Fr`};},{rule:'5B 管徑表。嬰幼兒用直葉片',src:'5B p2',est:1,q:'blade foley 導尿管 鼻胃管'}),
-  V('vent','有脈搏時正壓通氣','每 2–3 秒 1 口',()=>({a:'20–30 次/分'}),{rule:'每口約 1 秒，看到胸部起伏就好。頭部外傷：兒童 20、嬰兒 25 次/分',src:'PBLS 2026.08、竹縣 T1',q:'BVM ambu'}),
-  N('胸部沒有起伏：MRSOPA',['面罩重新貼緊、重新擺位、抽吸口鼻','嘴巴打開、加大壓力、改用替代氣道'],'PBLS 2026.08'),
-  N('口鼻咽呼吸道',['口咽：嘴角到耳垂。壓舌直接放入，不可反轉 180 度','鼻咽：鼻尖到耳垂。疑似顱底骨折不放','3 歲以下肩下墊 2–3 cm'],'小兒創傷 2026.08、APLS 呼吸道'),
-  H('快速順序插管用藥'),
-  N('先評估',['LEMON 與備案：Plan A 插管、B 聲門上氣道、C 面罩維持氧合','深昏迷或心跳停止不需要用藥','給氧 3 分鐘；兒童儲備少，掉氧快','插管前先打氣，確認氣囊沒有破。不必常規壓環狀軟骨'],'APLS 呼吸道','ed'),
-  D('lidR','Lidocaine 前置','IV，插管前 3 分鐘',{per:1.5,u:'mg',max:100,conc:20,cl:'2%，20 mg/mL',note:'氣喘與頭部外傷建議用，不是常規',src:'APLS 呼吸道',s:'ed',q:'Xylocaine pretreatment'}),
-  D('ketR','Ketamine','IV 誘導',{per:[1,2],u:'mg',conc:50,cl:'50 mg/mL',note:'3–5 分鐘後可追加 0.5–1 mg/kg。氣管擴張、少抑制呼吸循環。小心腦壓高，分泌物會變多',src:'5B p93、APLS 呼吸道',s:'ed',q:'Ketalar K他命'}),
-  D('midR','Midazolam','IV 誘導',{per:.2,u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],note:'會降血壓、抑制呼吸',src:'APLS 呼吸道',s:'ed',q:'Dormicum Midatin'}),
-  V('fenR','Fentanyl','IV 慢推',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。50 mcg/mL',src:'5B p93',s:'ed',est:1,q:'吩坦尼'}),
-  D('rocR','Rocuronium','IV',{per:1,u:'mg',conc:10,cl:'10 mg/mL',note:'約 60 秒起效，維持約 45 分鐘。重症肌無力效果會增強。濃度請核對標示',src:'APLS 呼吸道',s:'ed',q:'Esmeron 肌肉鬆弛'}),
-  N('插管後變差：DOPE',['管子移位、管子阻塞、氣胸、儀器失效','聽診加 ETCO₂ 確認位置'],'APLS 新生兒'),
-  H('無法插管也無法通氣'),
-  V('fona','緊急頸前氣道','須線上醫療指導同意',p=>p.ageM==null?{a:'12 歲以下針刺'}:p.ageM<156?{a:'針刺環甲膜',b:'14G 或 16G 留置針'}:{a:'外科環甲膜切開'},
-    {rule:'針刺：30–45 度朝腳側，邊進邊抽到氣泡；接 3 mL 空針筒與 7.0 管轉接頭。吸吐比 1:4–1:5，完全阻塞時大於 1:8',src:'竹縣 A3',est:1,q:'eFONA CICO 環甲膜'}),
-]},
-{id:'rhythm',t:'心律不整',q:'SVT VT 心搏過緩',items:[
-  H('頻脈有脈搏'),
-  V('svt','疑似 SVT 的心率','窄 QRS（0.09 秒以內），沒有正常 P 波',p=>p.ageM==null?{a:'180 以上，嬰兒 220 以上'}:{a:isInfant(p)?'220 次/分以上':'180 次/分以上'},{rule:'RR 間隔固定、突然發作。先排除發燒、脫水、疼痛造成的竇性頻脈',src:'APLS 2025 心搏過速',est:1}),
-  N('穩定時先做迷走神經刺激',['嬰幼兒冰袋敷臉；大孩子吹針筒或憋氣。不壓眼球','同時做 12 導程心電圖'],'APLS 2025 心搏過速'),
-  N('不穩定：意識改變、休克、低血壓',['窄 QRS：有 IV/IO 先給 Adenosine；沒有管路或無效就同步整流','寬 QRS（超過 0.09 秒）：直接同步整流','可先鎮靜，但不可延誤電擊'],'APLS 2025 心搏過速'),
-  D('ade1','Adenosine 第 1 劑','近心端靜脈 1–2 秒推完',{per:.1,u:'mg',max:6,conc:3,cl:'6 mg/2 mL',note:'旁邊接好一支 NS，藥推完立刻快推。氣喘病童小心，備電擊器',src:'5B p94、APLS 2025 心搏過速',q:'Adenocor SVT PSVT'}),
-  D('ade2','Adenosine 第 2 劑','同上',{per:.2,u:'mg',max:12,conc:3,cl:'6 mg/2 mL',src:'5B p94、APLS 2025 心搏過速',q:'Adenocor SVT PSVT'}),
-  D('sync1','同步整流第 1 次','不穩定：意識改變、休克、低血壓',{per:[.5,1],u:'J',max:100,note:'按下 SYNC',src:'APLS 2025 心搏過速',q:'cardioversion 電擊',capT:'成人能量，依機型'}),
-  D('sync2','同步整流第 2 次','按下 SYNC',{per:2,u:'J',max:200,src:'APLS 2025 心搏過速',q:'cardioversion 電擊',capT:'成人能量，依機型'}),
-  D('amioP','Amiodarone','IV 滴注 20–60 分鐘',{per:5,u:'mg',max:300,conc:50,cl:'50 mg/mL',note:'寬 QRS 且穩定時。規則又單形性可先試 Adenosine。先諮詢專科',src:'APLS 2025 心搏過速',s:'ed',q:'Cordarone VT'}),
-  N('縣府頻脈流程 P1a',['內容為成人劑量，且排除嬰兒與新生兒','兒童使用 Adenosine 或整流前請聯絡線上醫療指導'],'竹縣 P1a','ems'),
-  H('緩脈'),
-  N('先處理缺氧',['最常見原因是低血氧：先打開呼吸道、正壓給氧','給氧後心率仍低於 60 且灌流不良，立刻壓胸，每 2 分鐘摸一次脈搏'],'APLS 2025 心搏過緩'),
-  D('epiB','Epinephrine','IV/IO，每 3–5 分鐘',{per:.01,u:'mg',max:1,conc:.1,cl:'0.1 mg/mL',prep:1,src:'5B p95、APLS 2025 心搏過緩',q:'腎上腺素 Bosmin'}),
-  D('atrB','Atropine','IV/IO，每 3–5 分鐘',{per:.02,u:'mg',max:.5,conc:1,cl:'1 mg/mL',note:'迷走神經張力過高或房室傳導阻滯時。累積上限 1 mg',src:'5B p94',q:'阿托平'}),
-  N('傳導阻斷',['二度二型、三度阻斷考慮經皮或經靜脈節律器'],'APLS 2025 心搏過緩','ed'),
-]},
-{id:'shock',t:'休克輸液',q:'低血壓 升壓劑 敗血症',items:[
-  V('sbp','低血壓下限','收縮壓低於此值即失償性休克',p=>p.ageM==null?{a:'70＋2×年齡'}:{a:`${sbpMin(p.ageM)} mmHg`},{rule:'1–10 歲：70＋2×年齡。新生兒 60、嬰兒 70、10 歲以上 90',src:'5B p1、APLS 技術',est:1,q:'血壓 BP hypotension'}),
-  D('bolS','輸液快速灌注','NS 或 LR，10–15 分鐘',{per:20,u:'mL',max:1000,adult:1,note:'每次給完重新評估肝大、濕囉音、呼吸。第 1 小時最多 40–60 mL/kg。懷疑心因性時不要快灌',src:'5B p47',q:'生理食鹽水 fluid challenge'}),
-  N('打不到 IV 就打骨內針（IO）',['嬰兒：髕骨下緣往下 1 橫指','兒童：髕骨下緣往下 2 橫指，再往內側 2 橫指。90 度進針','先推 NS 2–5 mL，確認順暢且周圍沒有腫脹','骨折、感染、燒傷、48 小時內打過的同一處不打。12 歲以下只有 EMT-P 可執行'],'竹縣 C5'),
-  D('bolS10','保守灌注量','心臟或腎臟疑慮時',{per:10,u:'mL',max:500,adult:1,src:'小兒非創 2026.08',q:'fluid'}),
-  D('prbc','紅血球濃厚液','加溫',{per:10,u:'mL',note:'出血性休克輸液後仍不穩定。院前不輸血',src:'小兒創傷 2026.08',q:'輸血 PRBC 血'}),
-  V('maint','維持輸液','4-2-1 法',p=>kg(p,w=>({a:`${num(maint(w))} mL/h`}),'4-2-1'),{rule:'前 10 kg 每公斤 4、次 10 kg 每公斤 2、其餘每公斤 1 mL/h。IICP 疑慮時給 80%',src:'TECC 2025、5B p17',s:'ed',q:'maintenance'}),
-  H('升壓劑持續輸注'),
-  N('選藥',['敗血性休克輸液無效：先用 Epinephrine 或 Norepinephrine，沒有時才用 Dopamine','冷休克偏 Epinephrine，暖休克偏 Norepinephrine','周邊靜脈可短期使用，小心外滲'],'APLS 休克用藥','ed'),
-  V('epiI','Epinephrine','0.1–1 mcg/kg/min',p=>drip(p,.6,'0.1'),{rule:'0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min。最高 5 mcg/kg/min',src:'劑量 5B p95，泡法 APLS、臺大兒急',s:'ed',q:'腎上腺素 Bosmin 升壓'}),
-  V('neI','Norepinephrine','0.05–0.1 mcg/kg/min 起',p=>drip(p,.6,'0.1'),{rule:'0.6 × 體重 mg 加至 100 mL（D5W），1 mL/h = 0.1 mcg/kg/min。最高 2 mcg/kg/min',src:'APLS 休克用藥',s:'ed',q:'Levophed 正腎上腺素 升壓'}),
-  V('dopI','Dopamine 預混液','400 mg/250 mL',p=>kg(p,w=>({a:`${num(round(infuse(5,w,1600),1))} mL/h`,b:'= 5 mcg/kg/min'}),'1–20 mcg/kg/min'),{rule:'1–20 mcg/kg/min，中劑量 5–15。最高 50',src:'5B p95',s:'ed',q:'升壓'}),
-  V('dobI','Dobutamine','2.5–15 mcg/kg/min',p=>drip(p,6,'1'),{rule:'6 × 體重 mg 加至 100 mL，1 mL/h = 1 mcg/kg/min。最高 40 mcg/kg/min',src:'劑量 5B p95，泡法 APLS',s:'ed',q:'Butamine 強心'}),
-  X('infusion','ed'),
-  H('特殊情況'),
-  V('hc','Hydrocortisone','懷疑腎上腺不足',p=>p.ageM==null?{a:'50 或 100 mg'}:{a:p.ageM<48?'50 mg':'100 mg'},{rule:'未滿 4 歲 50 mg，4 歲以上 100 mg，IV 或 IM',src:'APLS 代謝',s:'ed',est:1,q:'Solu-Cortef Solucortef 類固醇'}),
-  V('pge','PGE1','0.05–0.1 mcg/kg/min',p=>kg(p,w=>({a:`${num(round(infuse(.05,w,10),2))}–${num(round(infuse(.1,w,10),2))} mL/h`,b:'以 10 mcg/mL 計'}),'0.05–0.1 mcg/kg/min'),{rule:'新生兒休克或發紺、懷疑動脈導管依賴性心臟病。約一成會呼吸中止，備好氣道',src:'5B p101',s:'ed',q:'Alprostadil Prostaglandin 動脈導管'}),
-  N('休克類型線索',['低血容：腹瀉、出血、燒傷','敗血性：發燒、暖或冷休克，盡早抗生素','阻塞性：單側呼吸音消失、頸靜脈怒張','心因性：肝大、奔馬律、輸液後更喘'],'APLS 休克用藥'),
-]},
-{id:'anaph',t:'過敏性休克',q:'anaphylaxis 蕁麻疹',items:[
-  D('epiIM','Epinephrine 肌肉注射','大腿前外側，5–15 分鐘可重複',{per:.01,u:'mg',max:.3,conc:1,cl:'1 mg/mL 原液',note:'青春期後單次上限 0.5 mg。垂直進針，不需回抽。這是第一線，不可用抗組織胺取代',src:'5B p95',q:'腎上腺素 Bosmin EpiPen 過敏'}),
-  D('bolA','輸液快速灌注','NS，10–15 分鐘',{per:20,u:'mL',max:1000,adult:1,note:'可重複，最多 60 mL/kg',src:'5B p47',q:'fluid'}),
-  N('同時處理',['平躺抬腳，呼吸困難可坐起；高濃度氧氣','喘鳴或聲音沙啞：及早準備插管，備小半號','哮鳴：加支氣管擴張劑噴霧'],'APLS 休克用藥、小兒非創 2026.08'),
-  D('vena','Diphenhydramine','IV 或 IM',{per:1.25,u:'mg',max:30,note:'1 支 30 mg，5B 上限為 1 支。第二線用藥',src:'5B p36、p85',s:'ed',q:'Vena 抗組織胺'}),
-  D('hcA','Hydrocortisone','IV',{per:7,u:'mg',max:500,note:'第二線用藥',src:'5B p36',s:'ed',q:'Solucortef Solu-Cortef 類固醇'}),
-  V('epiIA','Epinephrine 持續輸注','對 IM 與輸液無效',p=>drip(p,.6,'0.1'),{rule:'0.1–1 mcg/kg/min。0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min',src:'劑量 5B p95，泡法 APLS',s:'ed',q:'腎上腺素 升壓'}),
-]},
-{id:'seizure',t:'抽搐',q:'癲癇重積 熱痙攣',items:[
-  N('先做這三件事',['側躺、暢通呼吸道、給氧','驗血糖，低血糖先矯正','記下開始時間：全身性滿 5 分鐘就當癲癇重積治療'],'5B p14–16'),
-  H('第一階段：5–10 分鐘'),
-  V('midEms','Midazolam IM（院前）','大腿外側優先，5 mg/mL',p=>kg(p,w=>{const d=midEms(w);return d?{a:`${vol(d/5)} mL`,b:`${d} mg`}:{a:'未滿 13 kg 不可給',b:'維持氣道，快送'};},'依體重級距'),
+{id:'seizure',t:'抽搐',q:'癲癇重積 熱痙攣',tip:'側躺給氧，驗血糖，記時間',items:[
+  V('midEms','Midazolam IM','院前。大腿外側，5 mg/mL',p=>kg(p,w=>{const d=midEms(w);return d?{a:`${vol(d/5)} mL`,b:`${d} mg`}:{a:'未滿 13 kg 不可給',b:'維持氣道，快送'};},'2.5 或 5 mg'),
     {rule:'13 至未滿 40 kg 2.5 mg，40 kg 以上 5 mg。滿 5 分鐘未停可同劑量再給 1 次，累積最多 10 mg',src:'竹縣手冊 M7',s:'ems',q:'Dormicum Midatin IM 肌肉注射'}),
-  D('midIM','Midazolam IM（院內）','沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',s:'ed',q:'Dormicum Midatin IM 肌肉注射'}),
+  D('midIM','Midazolam IM','院內。沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',s:'ed',q:'Dormicum Midatin IM 肌肉注射'}),
   D('lor','Lorazepam','IV，2–5 分鐘慢推',{per:.1,u:'mg',max:4,conc:2,cl:'2 mg/mL',note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16、p90',s:'ed',q:'Ativan Anxicam'}),
   D('midIV','Midazolam','IV',{per:[.1,.2],u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],src:'5B p16、p90',s:'ed',q:'Dormicum Midatin'}),
-  D('dzr','Diazepam 肛門給藥','沒有 IV 時',{per:.5,u:'mg',max:10,src:'臺大兒急 2008',s:'ed',q:'Valium stesolid'}),
   D('pbn','Phenobarbital 新生兒首選','IM，院內針劑不可 IV',{per:[10,20],u:'mg',conc:100,cl:'100 mg/mL',src:'5B p16、p91',s:'ed',when:p=>p.ageM==null||p.ageM<2,q:'Luminal 新生兒抽搐'}),
-  H('第二階段：10–30 分鐘'),
+  N('單純型熱痙攣',['6 個月到 5 歲、全身性、少於 15 分鐘、24 小時內 1 次','抽搐已停不需抗癲癇藥，找發燒原因'],'5B p13'),
+  H('滿 10 分鐘還沒停'),
   D('kep','Levetiracetam','IV 10 分鐘',{per:[30,60],u:'mg',max:2500,conc:100,cl:'500 mg/5 mL',src:'5B p16、p93',s:'ed',q:'Keppra'}),
   D('dep','Valproic acid','IV，3–6 mg/kg/min',{per:[15,30],u:'mg',note:'2 歲以下、肝衰竭、尿素循環或粒線體疾病、懷孕不用',src:'5B p16',s:'ed',q:'Depakine'}),
   D('vim','Lacosamide','IV 3–5 分鐘',{per:[5,10],u:'mg',note:'注意 PR 延長，監測心律',src:'5B p16',s:'ed',q:'Vimpat'}),
-  D('phe','Phenytoin','IV，不快於 1 mg/kg/min',{per:[15,18],u:'mg',max:1000,note:'只能用 NS 稀釋，監測心律血壓',src:'5B p91',s:'ed',q:'Dilantin Aleviatin'}),
+  D('phe','Phenytoin','IV，不快於 1 mg/kg/min',{per:[15,18],u:'mg',max:1000,key:'只能用 NS 稀釋',note:'監測心律血壓',src:'5B p91',s:'ed',q:'Dilantin Aleviatin'}),
   D('pb','Phenobarbital','IM',{per:[15,20],u:'mg',max:1000,conc:100,cl:'100 mg/mL',note:'注意呼吸抑制',src:'5B p91',s:'ed',q:'Luminal'}),
-  H('第三階段：30–60 分鐘'),
+  D('dzr','Diazepam 肛門給藥','沒有 IV 時',{per:.5,u:'mg',max:10,src:'臺大兒急 2008',s:'ed',q:'Valium stesolid'}),
+  H('滿 30 分鐘還沒停'),
   D('midL','Midazolam 負荷量','IV，插管並進 PICU',{per:.2,u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],note:'接續 0.2–0.6 mg/kg/h（3–10 mcg/kg/min）。兒童不建議 Propofol 持續輸注',src:'5B p16',s:'ed',q:'Dormicum'}),
-  H('熱痙攣'),
-  N('單純型',['6 個月到 5 歲、全身性、少於 15 分鐘、24 小時內 1 次','抽搐已停不需抗癲癇藥，找發燒原因'],'5B p13'),
+  H('提醒'),
+  N('先做這三件事',['側躺、暢通呼吸道、給氧','驗血糖，低血糖先矯正','記下開始時間：全身性滿 5 分鐘就當癲癇重積治療'],'5B p14–16'),
   N('考慮腰椎穿刺',['未滿 1 歲、首次複雜型、囟門突起或頸部僵硬','意識一直沒恢復、已用過抗生素'],'5B p13','ed'),
 ]},
-{id:'breath',t:'喘與哽塞',q:'氣喘 哮吼 異物',items:[
-  H('異物哽塞'),
-  V('fbao','完全阻塞、意識清楚','循環到排出或失去反應',p=>p.ageM==null?{a:'拍背 5 下起'}:isInfant(p)?{a:'拍背 5＋推胸 5',b:'未滿 1 歲不推腹部'}:{a:'拍背 5＋推腹 5'},{rule:'還能咳嗽或說話時鼓勵咳嗽。失去反應立刻 CPR，吹氣前看口中，不盲挖。院前 4 回合仍未排出且意識清楚，可考慮 LifeVac',src:'PALS 2025、竹縣 M3',est:1,q:'哈姆立克 噎到 choking'}),
-  H('哮吼與上呼吸道水腫'),
-  V('croup','Epinephrine 噴霧','1 mg/mL 原液，加 NS 3 mL',p=>kg(p,w=>{const m=p.ageM<48?2.5:5;return{a:`${vol(Math.min(.5*w,m))} mL`,b:`${vol(Math.min(.5*w,m))} mg`,cap:.5*w>m};},'0.5 mL/kg'),
-    {rule:'0.5 mL/kg，未滿 4 歲上限 2.5 mL，4 歲以上 5 mL。每 20 分鐘可重複，共 3 次',src:'5B p88',est:1,q:'腎上腺素 Bosmin croup stridor'}),
-  D('dexC','Dexamethasone','PO、IM 或 IV',{per:.6,u:'mg',max:16,conc:5,cl:'5 mg/mL',note:'哮吼或氣喘急性發作',src:'5B p87',s:'ed',q:'Decadron 類固醇 croup'}),
-  N('哮吼分數大於 4 分為重度',['發紺、吸氣聲、喘鳴、咳嗽、凹陷，各 0–2 分','大於 7 分且低血氧：準備插管，選小半號','噴霧後觀察：有給類固醇 2 小時，沒給 4 小時'],'APLS 呼吸急症、臺大兒急 2008','ed'),
-  H('氣喘與哮鳴'),
+{id:'breath',t:'喘、噎到',q:'氣喘 哮吼 異物',tip:'坐著給氧。喘鳴聲消失、心跳變慢最危險',items:[
+  H('氣喘'),
   V('comb','Combivent 噴霧','每 20 分鐘，共 3 次',()=>({a:'半支',b:'加 NS 至 4 mL'}),{rule:'氧氣驅動。目標 SpO₂ 高於 92%',src:'5B p88、p28',q:'ipratropium salbutamol albuterol Ventolin'}),
   V('mdi','Ventolin 或 Berotec 吸入器','每 20 分鐘，共 3 次',()=>({a:'2 puff'}),{rule:'6 歲以下加吸藥輔助艙。院前可協助用病童自備藥，間隔 1 分鐘',src:'5B p88',q:'MDI salbutamol fenoterol'}),
   D('mp','Methylprednisolone','IV，每 12 小時',{per:.8,u:'mg',max:24,note:'等於 1.6 mg/kg/day',src:'5B p28',s:'ed',q:'Solu-Medrol Medason 類固醇'}),
@@ -432,99 +391,175 @@ const CATS=[
   D('epiAs','Epinephrine','IM，瀕臨呼吸衰竭',{per:.01,u:'mg',max:.3,conc:1,cl:'1 mg/mL 原液',note:'院前需聯絡醫療指導',src:'5B p95',q:'腎上腺素 Bosmin'}),
   D('amin','Aminophylline 負荷量','IV 20 分鐘以上',{per:6,u:'mg',conc:25,cl:'250 mg/10 mL',note:'後線用藥。太快會低血壓',src:'5B p87',s:'ed'}),
   N('危險徵象',['喘鳴聲反而聽不到、心跳變慢、嗜睡','只說得出單字、休息也喘','插管鎮靜首選 Ketamine'],'5B p29'),
+  H('哮吼'),
+  V('croup','Epinephrine 噴霧','1 mg/mL 原液，加 NS 3 mL',p=>kg(p,w=>{const m=p.ageM<48?2.5:5;return{a:`${vol(Math.min(.5*w,m))} mL`,b:`${vol(Math.min(.5*w,m))} mg`,cap:.5*w>m};},'0.5 mL/kg'),
+    {rule:'0.5 mL/kg，未滿 4 歲上限 2.5 mL，4 歲以上 5 mL。每 20 分鐘可重複，共 3 次',src:'5B p88',est:1,q:'腎上腺素 Bosmin croup stridor'}),
+  D('dexC','Dexamethasone','PO、IM 或 IV',{per:.6,u:'mg',max:16,conc:5,cl:'5 mg/mL',note:'哮吼或氣喘急性發作',src:'5B p87',s:'ed',q:'Decadron 類固醇 croup'}),
+  N('哮吼分數大於 4 分為重度',['發紺、吸氣聲、喘鳴、咳嗽、凹陷，各 0–2 分','大於 7 分且低血氧：準備插管，選小半號','噴霧後觀察：有給類固醇 2 小時，沒給 4 小時'],'APLS 呼吸急症、臺大兒急 2008','ed'),
+  H('噎到'),
+  V('fbao','完全阻塞、意識清楚','循環到排出或失去反應',p=>p.ageM==null?{a:'拍背 5 下起'}:isInfant(p)?{a:'拍背 5＋推胸 5',b:'未滿 1 歲不推腹部'}:{a:'拍背 5＋推腹 5'},{rule:'還能咳嗽或說話時鼓勵咳嗽。失去反應立刻 CPR，吹氣前看口中，不盲挖。院前 4 回合仍未排出且意識清楚，可考慮 LifeVac',src:'PALS 2025、竹縣 M3',est:1,q:'哈姆立克 噎到 choking'}),
 ]},
-{id:'metab',t:'血糖代謝',q:'低血糖 DKA 高血鉀 IICP',items:[
+{id:'trauma',t:'創傷燒燙',q:'出血 止痛 頭部外傷',tip:'先止大出血，保護頸椎，保溫',items:[
+  D('bolT','輸液灌注','溫的 NS 或 LR',{per:20,u:'mL',max:1000,adult:1,note:'院前只給 1 次。院內 1–2 次後仍不穩定就輸血',src:'5B p47、竹縣 T0',q:'fluid IV'}),
+  V('fenT','Fentanyl','IV 慢推或 IM，50 mcg/mL',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。30–60 分鐘可重複。備 Naloxone',src:'5B p93',s:'ed',est:1,q:'止痛 吩坦尼'}),
+  D('morT','Morphine','IV 慢推或 IM',{per:.1,u:'mg',max:20,conc:10,cl:'10 mg/mL',key:'體積小，先稀釋再抽',note:'低血壓不用。濃度請核對標示',src:'TECC 2025',s:'ed',q:'嗎啡 止痛'}),
+  D('ketT','Ketamine 止痛','IV 慢推，3 個月以上',{per:[.1,.2],u:'mg',conc:50,cl:'50 mg/mL',key:'體積很小，先稀釋再抽',note:'IM 0.2–0.5 mg/kg',src:'TECC 2025',s:'ed',q:'Ketalar 止痛'}),
+  H('頭部外傷'),
+  N('SpO₂ 90% 以上，ETCO₂ 35–40，別低血壓',['SpO₂ 90% 以上，ETCO₂ 35–40 mmHg','通氣：兒童 20、嬰兒 25 次/分','兒童 GCS 8 分以下需要氣道支持','低血壓死亡率加倍，先救休克'],'竹縣 T1、TECC 2025'),
+  D('manT','Mannitol 20%','有腦疝脫且沒有休克',{per:[.5,1],u:'g',conc:.2,cl:'20%',src:'5B p94',s:'ed',q:'IICP'}),
+  H('燒燙傷'),
+  X('burn'),
+  N('燒燙傷重點',['用病童手掌（含手指）約 1% 估面積','臉部燒傷、鼻毛焦、沙啞：及早插管','積極保溫，監測血糖'],'TECC 2025、小兒創傷 2026.08'),
+  H('大出血'),
+  D('prbcT','紅血球濃厚液','加溫，並給等量血漿',{per:10,u:'mL',src:'小兒創傷 2026.08、TECC 2025',s:'ed',q:'輸血 PRBC MTP'}),
+  D('txa','Tranexamic acid 負荷量','IV 10 分鐘，傷後 3 小時內',{per:15,u:'mg',max:1000,adult:1,note:'接續 2 mg/kg/h 共 8 小時。院前兒童不給',src:'TECC 2025',s:'ed',q:'Transamin TXA 止血'}),
+  V('blood','估計總血量','失血 30% 以上仍可能血壓正常',p=>kg(p,w=>{const t=w*bloodPerKg(p);return{a:`${num(round(t,0))} mL`,b:`15% ${num(round(t*.15,0))}、30% ${num(round(t*.3,0))}、45% ${num(round(t*.45,0))} mL`};},'70–80 mL/kg'),{rule:'嬰兒 80、1–3 歲 75、3 歲以上 70 mL/kg。失血約 45% 才低血壓',src:'小兒創傷 2026.08、PED Trauma',est:1,q:'血量'}),
+  H('胸部'),
+  V('ndl','針刺減壓','張力性氣胸',()=>({a:'14 或 16G，3.8 cm',b:'嬰幼兒 18–20G'}),{rule:'首選第 5 肋間腋前線，次選第 2 肋間鎖骨中線。針長不超過 5 cm',src:'TECC 2025、小兒創傷 2026.08',q:'needle thoracostomy 氣胸'}),
+  V('ct','胸管','依年齡',p=>p.ageM==null?{a:'依年齡'}:{a:`${tubeRow(p.ageM)[4]} Fr`},{rule:'血胸選大號',src:'5B p2',s:'ed',est:1,q:'chest tube'}),
+  H('其他'),
+  D('cef','Cefazolin','IV，開放性骨折或胸部穿刺傷',{per:30,u:'mg',max:2000,src:'TECC 2025',s:'ed',q:'抗生素'}),
+  N('XABCDE',['先止大出血：直接加壓，無效上止血帶（臂圍 13 cm 以上可用商用旋棒式）','保護頸椎，3 歲以下肩下墊高','兒童血壓下降已是晚期，看心跳與灌流'],'小兒創傷 2026.08、TECC 2025'),
+  N('疑似兒虐，何時通報',['第 1–4 項符合兩項，或第 5、6 項任一就通報','1. 一年 3 次以上急診外傷','2. 病史不一致','3. 病史與檢查不符','4. 延遲就醫：一般 72 小時、嚴重 24 小時','5. 1 歲以下任何骨折或頭部外傷','6. 約 150 cm 以下跌落卻有顱內損傷或骨折','TEN-4：4 歲以下軀幹、耳、頸瘀青，或 4 個月以下任何瘀青'],'小兒創傷 2026.08'),
+]},
+{id:'fever',t:'發燒嘔吐',q:'退燒 止吐',tip:'',items:[
+  D('act','Acetaminophen','口服，每 4–6 小時',{per:[10,15],u:'mg',max:1000,adult:1,conc:24,cl:'安佳熱 24 mg/mL',note:'速算：體重除以 2 mL。單次超過 10 mL 改錠劑',src:'5B p83',q:'安佳熱 普拿疼 Anti-phen 退燒'}),
+  D('ibu','Ibuprofen','口服，每 6–8 小時',{per:[5,10],u:'mg',max:140,conc:20,cl:'Idofen 20 mg/mL',note:'單次不超過 7 mL，每日 40 mg/kg。脫水時不用',src:'5B p83',q:'Idofen 依普芬 退燒'}),
+  V('vor','Diclofenac 塞劑 12.5 mg','體溫 38.5°C 以上，每 6 小時',p=>kg(p,w=>w<=6?{a:'不建議'}:{a:w<=12?'半顆':`${num(round(Math.min(w/12.5,4)*2,0)/2)} 顆`},'每 12.5 kg 1 顆'),{rule:'6–12 kg 半顆，之後每 12.5 kg 1 顆。腹瀉不適合。放入後夾緊 10–15 秒',src:'5B p83',q:'Voren 退燒'}),
+  V('ond','Ondansetron','IV 或 IM',p=>kg(p,w=>p.ageM<=24?{a:'2 歲以下禁用'}:{a:`${num(Math.min(.1*w,4))} mg`,b:'單次上限 4 mg',cap:.1*w>4},'0.1 mg/kg'),{rule:'0.1 mg/kg，單次上限 4 mg。QT 延長、心臟病史小心',src:'竹縣 P4、TECC 2025',est:1,q:'Zofran 止吐'}),
+]},
+{id:'anaph',t:'過敏',q:'anaphylaxis 蕁麻疹 過敏性休克',tip:'先打大腿 Epinephrine，平躺抬腳，給氧',items:[
+  D('epiIM','Epinephrine 肌肉注射','大腿前外側，5–15 分鐘可重複',{per:.01,u:'mg',max:.3,conc:1,cl:'1 mg/mL 原液',note:'青春期後單次上限 0.5 mg。垂直進針，不需回抽。這是第一線，不可用抗組織胺取代',src:'5B p95',q:'腎上腺素 Bosmin EpiPen 過敏'}),
+  D('bolA','輸液快速灌注','NS，10–15 分鐘',{per:20,u:'mL',max:1000,adult:1,note:'可重複，最多 60 mL/kg',src:'5B p47',q:'fluid'}),
+  D('vena','Diphenhydramine','IV 或 IM',{per:1.25,u:'mg',max:30,note:'1 支 30 mg，最多 1 支。第二線用藥',src:'5B p36、p85',s:'ed',q:'Vena 抗組織胺'}),
+  D('hcA','Hydrocortisone','IV',{per:7,u:'mg',max:500,note:'第二線用藥',src:'5B p36',s:'ed',q:'Solucortef Solu-Cortef 類固醇'}),
+  V('epiIA','Epinephrine 持續輸注','對 IM 與輸液無效',p=>drip(p,.6,'0.1'),{rule:'0.1–1 mcg/kg/min。0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min',src:'劑量 5B p95，泡法 APLS',s:'ed',q:'腎上腺素 升壓'}),
+  N('同時處理',['平躺抬腳，呼吸困難可坐起；高濃度氧氣','喘鳴或聲音沙啞：及早準備插管，備小半號','哮鳴：加支氣管擴張劑噴霧'],'APLS 休克用藥、小兒非創 2026.08'),
+]},
+{id:'metab',t:'低血糖代謝',q:'低血糖 DKA 高血鉀 IICP',tip:'意識不好先驗血糖',items:[
   H('低血糖'),
   V('sugar','葡萄糖','IV/IO 慢推',p=>p.w==null?{a:'0.5 g/kg'}:(([n,k])=>({a:`${vol(k*p.w)} mL`,b:n}))(glucose(p)),
     {rule:'新生兒 D10W 2 mL/kg；嬰兒 D10W 5；1 歲以上 D25W 2；青少年 D50W 1 mL/kg',src:'5B p75、小兒非創 2026.08',est:1,q:'glucose dextrose D50 D10 D25'}),
   V('sugT','處置門檻','嬰兒與兒童不同',p=>p.ageM==null?{a:'<60 mg/dL'}:p.ageM<1?{a:'<40 mg/dL',b:'出生 24 小時後 <50'}:{a:isInfant(p)?'<45 mg/dL':'<60 mg/dL'},{rule:'出生 4 小時內 40、4–24 小時 45、滿 24 小時 50；嬰兒 45、其餘 60',src:'5B p75、小兒非創 2026.08',est:1}),
   V('gluc','Glucagon','IM，打不到 IV 時',p=>kg(p,w=>({a:w<20?'0.5 mg':'1 mg'}),'0.5 或 1 mg'),{rule:'未滿 20 kg 0.5 mg，20 kg 以上 1 mg',src:'APLS 神經',s:'ed',q:'昇糖素'}),
   N('換算',['D25W：D50W 加等量無菌水或 NS','D10W：D50W 1 份加 4 份無菌水','清醒能吞者口服糖水'],'APLS 休克用藥'),
-  H('糖尿病酮酸中毒'),
-  D('dkaF','第 1 小時輸液','NS，30–60 分鐘',{per:[10,20],u:'mL',max:1000,adult:1,note:'明顯脫水或休克才積極補。其餘缺失量分 48 小時補',src:'APLS 代謝',s:'ed',q:'DKA'}),
-  D('dkaI','胰島素持續輸注','輸液開始後才給',{per:.1,u:'U',note:'每小時劑量，不給負荷量。血糖每小時降幅少於 100；降到 250–300 時加葡萄糖。有尿且血鉀不高就補鉀',src:'APLS 代謝',s:'ed',q:'insulin RI DKA'}),
-  N('腦水腫警訊',['頭痛、意識變差、心跳慢血壓高、瞳孔不等大','立刻給 Mannitol，不必等影像','避免 NaHCO₃'],'APLS 代謝','ed'),
+  H('腦壓高'),
+  D('man','Mannitol 20%','IV 20–30 分鐘',{per:[.5,1],u:'g',conc:.2,cl:'20%',note:'頭抬高 30 度、置中。休克時先補液。滲透壓維持 320 以下',src:'5B p94、p18',s:'ed',q:'IICP 甘露醇'}),
+  N('庫欣三徵',['血壓高、心跳慢、呼吸不規則','有腦疝脫徵象才短暫過度換氣，ETCO₂ 30–35 mmHg'],'5B p17、竹縣 T1'),
   H('高血鉀'),
   D('cagK','Calcium gluconate 10%','IV 慢推，心電圖有變化時',{per:[60,100],u:'mg',max:3000,conc:100,cl:'100 mg/mL',src:'APLS 休克用藥',s:'ed',q:'鈣 hyperkalemia'}),
   V('insK','胰島素加葡萄糖','30 分鐘以上',p=>kg(p,w=>({a:`RI ${num(.1*w)} U`,b:`加入 D25W ${vol(2*w)} mL`}),'RI 0.1 U/kg'),{rule:'RI 0.1 U/kg 加入 D25W 2 mL/kg，可重複或接 0.1 U/kg/h',src:'5B p95',s:'ed',q:'insulin hyperkalemia'}),
   V('bicK','NaHCO₃ 7%','IV 慢推，1:1 稀釋',p=>kg(p,w=>({a:`${num(w)} mEq`,b:`約 ${vol(w)} mL 原液`}),'1 mEq/kg'),{rule:'1 mEq/kg，約 1 mL/kg',src:'5B p96',s:'ed',q:'Jusomin bicarbonate'}),
-  H('腦壓升高'),
-  D('man','Mannitol 20%','IV 20–30 分鐘',{per:[.5,1],u:'g',conc:.2,cl:'20%',note:'頭抬高 30 度、置中。休克時先補液。滲透壓維持 320 以下',src:'5B p94、p18',s:'ed',q:'IICP 甘露醇'}),
-  N('庫欣三徵',['血壓高、心跳慢、呼吸不規則','有腦疝脫徵象才短暫過度換氣，ETCO₂ 30–35 mmHg'],'5B p17、竹縣 T1'),
+  H('糖尿病酮酸中毒'),
+  D('dkaF','第 1 小時輸液','NS，30–60 分鐘',{per:[10,20],u:'mL',max:1000,adult:1,note:'明顯脫水或休克才積極補。其餘缺失量分 48 小時補',src:'APLS 代謝',s:'ed',q:'DKA'}),
+  D('dkaI','胰島素持續輸注','輸液開始後才給',{per:.1,u:'U',note:'每小時劑量，不給負荷量。血糖每小時降幅少於 100；降到 250–300 時加葡萄糖。有尿且血鉀不高就補鉀',src:'APLS 代謝',s:'ed',q:'insulin RI DKA'}),
+  N('腦水腫警訊',['頭痛、意識變差、心跳慢血壓高、瞳孔不等大','立刻給 Mannitol，不必等影像','避免 NaHCO₃'],'APLS 代謝','ed'),
   H('其他'),
   V('hcM','Hydrocortisone','腎上腺危象，IV 或 IM',p=>p.ageM==null?{a:'50 或 100 mg'}:{a:p.ageM<48?'50 mg':'100 mg'},{rule:'未滿 4 歲 50 mg，4 歲以上 100 mg。同時 NS 20 mL/kg 並補糖',src:'APLS 代謝',s:'ed',est:1,q:'Solu-Cortef 類固醇 CAH adrenal'}),
   V('na3','3% NaCl','低血鈉抽搐或昏迷，1 小時',p=>kg(p,w=>({a:`${vol(1.2*w)} mL`,b:'約升血鈉 1 mEq/L'}),'1.2 mL/kg'),{rule:'12 mL/kg 約升 10 mEq/L。目標到 125 或症狀改善就停',src:'APLS 代謝',s:'ed',q:'hyponatremia 低血鈉'}),
 ]},
-{id:'trauma',t:'創傷燒燙傷',q:'出血 止痛 頭部外傷',items:[
-  N('XABCDE',['先止大出血：直接加壓，無效上止血帶（臂圍 13 cm 以上可用商用旋棒式）','保護頸椎，3 歲以下肩下墊高','兒童血壓下降已是晚期，看心跳與灌流'],'小兒創傷 2026.08、TECC 2025'),
-  V('blood','估計總血量','失血 30% 以上仍可能血壓正常',p=>kg(p,w=>{const t=w*bloodPerKg(p);return{a:`${num(round(t,0))} mL`,b:`15% ${num(round(t*.15,0))}、30% ${num(round(t*.3,0))}、45% ${num(round(t*.45,0))} mL`};},'70–80 mL/kg'),{rule:'嬰兒 80、1–3 歲 75、3 歲以上 70 mL/kg。失血約 45% 才低血壓',src:'小兒創傷 2026.08、PED Trauma',est:1,q:'血量'}),
-  D('bolT','輸液灌注','溫的 NS 或 LR',{per:20,u:'mL',max:1000,adult:1,note:'院前只給 1 次。院內 1–2 次後仍不穩定就輸血',src:'5B p47、竹縣 T0',q:'fluid IV'}),
-  D('prbcT','紅血球濃厚液','加溫，並給等量血漿',{per:10,u:'mL',src:'小兒創傷 2026.08、TECC 2025',s:'ed',q:'輸血 PRBC MTP'}),
-  D('txa','Tranexamic acid 負荷量','IV 10 分鐘，傷後 3 小時內',{per:15,u:'mg',max:1000,adult:1,note:'接續 2 mg/kg/h 共 8 小時。院前兒童不給',src:'TECC 2025',s:'ed',q:'Transamin TXA 止血'}),
-  V('ndl','針刺減壓','張力性氣胸',()=>({a:'14 或 16G，3.8 cm',b:'嬰幼兒 18–20G'}),{rule:'首選第 5 肋間腋前線，次選第 2 肋間鎖骨中線。針長不超過 5 cm',src:'TECC 2025、小兒創傷 2026.08',q:'needle thoracostomy 氣胸'}),
-  V('ct','胸管','依年齡',p=>p.ageM==null?{a:'依年齡'}:{a:`${tubeRow(p.ageM)[4]} Fr`},{rule:'5B 管徑表。血胸選大號',src:'5B p2',s:'ed',est:1,q:'chest tube'}),
-  H('頭部外傷'),
-  N('避免二次傷害',['SpO₂ 90% 以上，ETCO₂ 35–40 mmHg','通氣：兒童 20、嬰兒 25 次/分','兒童 GCS 8 分以下需要氣道支持','低血壓死亡率加倍，先救休克'],'竹縣 T1、TECC 2025'),
-  D('manT','Mannitol 20%','有腦疝脫且沒有休克',{per:[.5,1],u:'g',conc:.2,cl:'20%',src:'5B p94',s:'ed',q:'IICP'}),
-  H('燒燙傷'),
-  X('burn'),
-  N('燒燙傷重點',['用病童手掌（含手指）約 1% 估面積','臉部燒傷、鼻毛焦、沙啞：及早插管','積極保溫，監測血糖'],'TECC 2025、小兒創傷 2026.08'),
-  H('止痛'),
-  V('fenT','Fentanyl','IV 慢推或 IM，30–60 分鐘可重複',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。50 mcg/mL。備 Naloxone',src:'5B p93',s:'ed',est:1,q:'止痛 吩坦尼'}),
-  D('ketT','Ketamine 止痛','IV 慢推，3 個月以上',{per:[.1,.2],u:'mg',conc:50,cl:'50 mg/mL',note:'體積很小，先稀釋再抽。IM 0.2–0.5 mg/kg',src:'TECC 2025',s:'ed',q:'Ketalar 止痛'}),
-  D('morT','Morphine','IV 慢推或 IM',{per:.1,u:'mg',max:20,conc:10,cl:'10 mg/mL',note:'低血壓不用。體積小，先稀釋再抽。濃度請核對標示',src:'TECC 2025',s:'ed',q:'嗎啡 止痛'}),
-  H('傷口與感染'),
-  D('cef','Cefazolin','IV，開放性骨折或胸部穿刺傷',{per:30,u:'mg',max:2000,src:'TECC 2025',s:'ed',q:'抗生素'}),
-  H('疑似兒虐'),
-  N('符合 1–4 任兩項，或第 5、6 項任一就通報',['1. 一年 3 次以上急診外傷','2. 病史不一致','3. 病史與檢查不符','4. 延遲就醫：一般 72 小時、嚴重 24 小時','5. 1 歲以下任何骨折或頭部外傷','6. 約 150 cm 以下跌落卻有顱內損傷或骨折','TEN-4：4 歲以下軀幹、耳、頸瘀青，或 4 個月以下任何瘀青'],'小兒創傷 2026.08'),
+{id:'shock',t:'休克輸液',q:'低血壓 升壓劑 敗血症',tip:'血壓掉已是晚期，先看心跳與灌流',items:[
+  D('bolS','輸液快速灌注','NS 或 LR，10–15 分鐘',{per:20,u:'mL',max:1000,adult:1,note:'每次給完重新評估肝大、濕囉音、呼吸。第 1 小時最多 40–60 mL/kg。懷疑心因性時不要快灌',src:'5B p47',q:'生理食鹽水 fluid challenge'}),
+  V('sbp','低血壓下限','收縮壓低於此值即失償性休克',p=>p.ageM==null?{a:'70＋2×年齡'}:{a:`${sbpMin(p.ageM)} mmHg`},{rule:'1–10 歲：70＋2×年齡。新生兒 60、嬰兒 70、10 歲以上 90',src:'5B p1、APLS 技術',est:1,q:'血壓 BP hypotension'}),
+  D('bolS10','保守灌注量','心臟或腎臟疑慮時',{per:10,u:'mL',max:500,adult:1,src:'小兒非創 2026.08',q:'fluid'}),
+  V('maint','維持輸液','4-2-1 法',p=>kg(p,w=>({a:`${num(maint(w))} mL/h`}),'4-2-1'),{rule:'前 10 kg 每公斤 4、次 10 kg 每公斤 2、其餘每公斤 1 mL/h。IICP 疑慮時給 80%',src:'TECC 2025、5B p17',s:'ed',q:'maintenance'}),
+  D('prbc','紅血球濃厚液','加溫',{per:10,u:'mL',note:'出血性休克輸液後仍不穩定。院前不輸血',src:'小兒創傷 2026.08',q:'輸血 PRBC 血'}),
+  N('打不到 IV 就打骨內針（IO）',['嬰兒：髕骨下緣往下 1 橫指','兒童：髕骨下緣往下 2 橫指，再往內側 2 橫指。90 度進針','先推 NS 2–5 mL，確認順暢且周圍沒有腫脹','骨折、感染、燒傷、48 小時內打過的同一處不打。12 歲以下只有 EMT-P 可執行'],'竹縣 C5'),
+  H('升壓劑'),
+  V('epiI','Epinephrine','0.1–1 mcg/kg/min',p=>drip(p,.6,'0.1'),{rule:'0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min。最高 5 mcg/kg/min',src:'劑量 5B p95，泡法 APLS、臺大兒急',s:'ed',q:'腎上腺素 Bosmin 升壓'}),
+  V('neI','Norepinephrine','0.05–0.1 mcg/kg/min 起',p=>drip(p,.6,'0.1'),{rule:'0.6 × 體重 mg 加至 100 mL（D5W），1 mL/h = 0.1 mcg/kg/min。最高 2 mcg/kg/min',src:'APLS 休克用藥',s:'ed',q:'Levophed 正腎上腺素 升壓'}),
+  V('dopI','Dopamine 預混液','400 mg/250 mL',p=>kg(p,w=>({a:`${num(round(infuse(5,w,1600),1))} mL/h`,b:'= 5 mcg/kg/min'}),'1–20 mcg/kg/min'),{rule:'1–20 mcg/kg/min，中劑量 5–15。最高 50',src:'5B p95',s:'ed',q:'升壓'}),
+  V('dobI','Dobutamine','2.5–15 mcg/kg/min',p=>drip(p,6,'1'),{rule:'6 × 體重 mg 加至 100 mL，1 mL/h = 1 mcg/kg/min。最高 40 mcg/kg/min',src:'劑量 5B p95，泡法 APLS',s:'ed',q:'Butamine 強心'}),
+  X('infusion','ed'),
+  N('選藥',['敗血性休克輸液無效：先用 Epinephrine 或 Norepinephrine，沒有時才用 Dopamine','冷休克偏 Epinephrine，暖休克偏 Norepinephrine','周邊靜脈可短期使用，小心外滲'],'APLS 休克用藥','ed'),
+  H('特殊情況'),
+  V('hc','Hydrocortisone','懷疑腎上腺不足',p=>p.ageM==null?{a:'50 或 100 mg'}:{a:p.ageM<48?'50 mg':'100 mg'},{rule:'未滿 4 歲 50 mg，4 歲以上 100 mg，IV 或 IM',src:'APLS 代謝',s:'ed',est:1,q:'Solu-Cortef Solucortef 類固醇'}),
+  V('pge','PGE1','0.05–0.1 mcg/kg/min',p=>kg(p,w=>({a:`${num(round(infuse(.05,w,10),2))}–${num(round(infuse(.1,w,10),2))} mL/h`,b:'以 10 mcg/mL 計'}),'0.05–0.1 mcg/kg/min'),{rule:'新生兒休克或發紺、懷疑動脈導管依賴性心臟病。約一成會呼吸中止，備好氣道',src:'5B p101',s:'ed',q:'Alprostadil Prostaglandin 動脈導管'}),
+  N('休克類型線索',['低血容：腹瀉、出血、燒傷','敗血性：發燒、暖或冷休克，盡早抗生素','阻塞性：單側呼吸音消失、頸靜脈怒張','心因性：肝大、奔馬律、輸液後更喘'],'APLS 休克用藥'),
 ]},
-{id:'neo',t:'新生兒',q:'NRP 接生 復甦',items:[
-  N('出生先問三件事',['足月嗎？肌張力好嗎？有呼吸或哭嗎？','任一為否：保暖、擦乾、擺位、必要時先口後鼻抽吸、刺激','早產兒不擦乾，直接套保溫袋。不需急救者延遲斷臍至少 60 秒'],'NRP 2025'),
+{id:'airway',t:'插管',q:'ETT LMA i-gel RSI 呼吸道',tip:'先 BVM，看到胸部起伏就好',items:[
+  V('ett','氣管內管','有囊優先，新生兒用無囊',p=>{const e=ett(p);return !e?{a:'3.5＋年齡/4'}:e.neo?{a:`${e.uncuffed} mm`,b:`無囊，唇邊 ${e.depth} cm`}:{a:`${e.cuffed} mm`,b:`有囊，固定 ${e.depth} cm`};},{rule:'滿 1 歲有囊 3.5＋年齡/4，深度為管徑 × 3。新生兒依體重查表。上下各備半號',src:'5B p2、APLS 新生兒',est:1,q:'ETT endo tube 內管'}),
+  V('lma','喉罩 LMA','依體重',p=>kg(p,w=>{const l=lma(w);return {a:`${l[1]} 號`,b:`充氣 ${l[2]} mL`};},'依體重'),{src:'APLS 呼吸道',q:'SGA 聲門上'}),
+  V('igel','i-gel','依體重，不充氣',p=>kg(p,w=>{const g=igel(w);return {a:g.length?`${g.join(' 或 ')} 號`:'不適用'};},'依體重'),{rule:'體重落在兩號之間時兩號都備。未滿 20 kg 注意會厭反折',src:'原廠標示、小兒創傷 2026.08',q:'SGA 聲門上'}),
+  V('tubes','喉頭鏡葉片、NG、抽吸','依年齡',p=>{if(p.ageM==null)return{a:'依年齡'};const t=tubeRow(p.ageM);return{a:`葉片 ${t[3]} 號`,b:`NG ${t[5]} Fr，導尿管 ${t[6]} Fr`};},{rule:'嬰幼兒用直葉片',src:'5B p2',est:1,q:'blade foley 導尿管 鼻胃管'}),
+  V('vent','有脈搏時正壓通氣','每 2–3 秒 1 口',()=>({a:'20–30 次/分'}),{rule:'每口約 1 秒，看到胸部起伏就好。頭部外傷：兒童 20、嬰兒 25 次/分',src:'PBLS 2026.08、竹縣 T1',q:'BVM ambu'}),
+  V('ettu','氣管內管，無囊','備用',p=>{const e=ett(p);return e?{a:`${e.uncuffed} mm`}:{a:'4＋年齡/4'};},{rule:'滿 1 歲：4＋年齡/4。目前建議優先用有囊',src:'5B p2',est:1,q:'ETT endo tube 內管'}),
+  N('胸部沒有起伏：MRSOPA',['面罩重新貼緊、重新擺位、抽吸口鼻','嘴巴打開、加大壓力、改用替代氣道'],'PBLS 2026.08'),
+  N('口鼻咽呼吸道',['口咽：嘴角到耳垂。壓舌直接放入，不可反轉 180 度','鼻咽：鼻尖到耳垂。疑似顱底骨折不放','3 歲以下肩下墊 2–3 cm'],'小兒創傷 2026.08、APLS 呼吸道'),
+  H('插管用藥'),
+  D('ketR','Ketamine','IV 誘導',{per:[1,2],u:'mg',conc:50,cl:'50 mg/mL',note:'3–5 分鐘後可追加 0.5–1 mg/kg。氣管擴張、少抑制呼吸循環。小心腦壓高，分泌物會變多',src:'5B p93、APLS 呼吸道',s:'ed',q:'Ketalar K他命'}),
+  D('midR','Midazolam','IV 誘導',{per:.2,u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],note:'會降血壓、抑制呼吸',src:'APLS 呼吸道',s:'ed',q:'Dormicum Midatin'}),
+  D('rocR','Rocuronium','IV',{per:1,u:'mg',conc:10,cl:'10 mg/mL',note:'約 60 秒起效，維持約 45 分鐘。重症肌無力效果會增強。濃度請核對標示',src:'APLS 呼吸道',s:'ed',q:'Esmeron 肌肉鬆弛'}),
+  V('fenR','Fentanyl','IV 慢推，50 mcg/mL',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。30–60 分鐘可重複',src:'5B p93',s:'ed',est:1,q:'吩坦尼'}),
+  D('lidR','Lidocaine 前置','IV，插管前 3 分鐘',{per:1.5,u:'mg',max:100,conc:20,cl:'2%，20 mg/mL',note:'氣喘與頭部外傷建議用，不是常規',src:'APLS 呼吸道',s:'ed',q:'Xylocaine pretreatment'}),
+  N('先評估',['LEMON 與備案：Plan A 插管、B 聲門上氣道、C 面罩維持氧合','深昏迷或心跳停止不需要用藥','給氧 3 分鐘；兒童儲備少，掉氧快','插管前先打氣，確認氣囊沒有破。不必常規壓環狀軟骨'],'APLS 呼吸道','ed'),
+  N('插管後變差：DOPE',['管子移位、管子阻塞、氣胸、儀器失效','聽診加 ETCO₂ 確認位置'],'APLS 新生兒'),
+  H('插不進也吹不進'),
+  V('fona','緊急頸前氣道','須線上醫療指導同意',p=>p.ageM==null?{a:'12 歲以下針刺'}:p.ageM<156?{a:'針刺環甲膜',b:'14G 或 16G 留置針'}:{a:'外科環甲膜切開'},
+    {rule:'針刺：30–45 度朝腳側，邊進邊抽到氣泡；接 3 mL 空針筒與 7.0 管轉接頭。吸吐比 1:4–1:5，完全阻塞時大於 1:8',src:'竹縣 A3',est:1,q:'eFONA CICO 環甲膜'}),
+]},
+{id:'rhythm',t:'心律不整',q:'SVT VT 心搏過緩',tip:'不穩定：寬 QRS 立刻整流；窄 QRS 有管路先 Adenosine',items:[
+  H('太快'),
+  V('svt','疑似 SVT 的心率','窄 QRS（0.09 秒以內），沒有正常 P 波',p=>p.ageM==null?{a:'180 以上，嬰兒 220 以上'}:{a:isInfant(p)?'220 次/分以上':'180 次/分以上'},{rule:'RR 間隔固定、突然發作。先排除發燒、脫水、疼痛造成的竇性頻脈',src:'APLS 2025 心搏過速',est:1}),
+  G('Adenosine','近心端靜脈 1–2 秒推完，6 mg/2 mL',[['ade1','第 1 劑'],['ade2','第 2 劑']],'推完立刻快推 NS'),
+  D('ade1','Adenosine 第 1 劑','近心端靜脈 1–2 秒推完',{per:.1,u:'mg',max:6,conc:3,cl:'6 mg/2 mL',note:'旁邊接好一支 NS，藥推完立刻快推。氣喘病童小心，備電擊器',src:'5B p94、APLS 2025 心搏過速',q:'Adenocor SVT PSVT'}),
+  D('ade2','Adenosine 第 2 劑','同上',{per:.2,u:'mg',max:12,conc:3,cl:'6 mg/2 mL',src:'5B p94、APLS 2025 心搏過速',q:'Adenocor SVT PSVT'}),
+  G('同步整流','按 SYNC',[['sync1','第 1 次'],['sync2','第 2 次']],''),
+  D('sync1','同步整流第 1 次','不穩定：意識改變、休克、低血壓',{per:[.5,1],u:'J',max:100,note:'按下 SYNC',src:'APLS 2025 心搏過速',q:'cardioversion 電擊',capT:'成人能量，依機型'}),
+  D('sync2','同步整流第 2 次','按下 SYNC',{per:2,u:'J',max:200,src:'APLS 2025 心搏過速',q:'cardioversion 電擊',capT:'成人能量，依機型'}),
+  N('怎樣算不穩定、怎麼選',['意識改變、休克、低血壓就是不穩定','窄 QRS：有 IV/IO 先給 Adenosine；沒有管路或無效就同步整流','寬 QRS（超過 0.09 秒）：直接同步整流','可先鎮靜，但不可延誤電擊'],'APLS 2025 心搏過速'),
+  N('穩定時先做迷走神經刺激',['嬰幼兒冰袋敷臉；大孩子吹針筒或憋氣。不壓眼球','同時做 12 導程心電圖'],'APLS 2025 心搏過速'),
+  D('amioP','Amiodarone','IV 滴注 20–60 分鐘',{per:5,u:'mg',max:300,conc:50,cl:'50 mg/mL',note:'寬 QRS 且穩定時。規則又單形性可先試 Adenosine。先諮詢專科',src:'APLS 2025 心搏過速',s:'ed',q:'Cordarone VT'}),
+  N('院前提醒',['兒童用 Adenosine 或整流前，先聯絡線上醫療指導'],'竹縣 P1a','ems'),
+  H('太慢'),
+  D('epiB','Epinephrine','IV/IO，每 3–5 分鐘',{per:.01,u:'mg',max:1,conc:.1,cl:'0.1 mg/mL',prep:1,src:'5B p95、APLS 2025 心搏過緩',q:'腎上腺素 Bosmin'}),
+  D('atrB','Atropine','IV/IO，每 3–5 分鐘',{per:.02,u:'mg',max:.5,conc:1,cl:'1 mg/mL',note:'迷走神經張力過高或房室傳導阻滯時。累積上限 1 mg',src:'5B p94',q:'阿托平'}),
+  N('先給氧通氣，心率仍低於 60 就壓胸',['最常見原因是低血氧：先打開呼吸道、正壓給氧','給氧後心率仍低於 60 且灌流不良，立刻壓胸，每 2 分鐘摸一次脈搏'],'APLS 2025 心搏過緩'),
+  N('傳導阻斷',['二度二型、三度阻斷考慮經皮或經靜脈節律器'],'APLS 2025 心搏過緩','ed'),
+]},
+{id:'sedate',t:'止痛鎮靜',q:'處置鎮靜 躁動',tip:'先備好抽吸、BVM，全程看 SpO₂',items:[
+  D('ketS','Ketamine','IV',{per:1,u:'mg',conc:50,cl:'50 mg/mL',note:'速算 0.02 mL/kg，可用 0.5–2 mg/kg。分泌物多，備抽吸。IM 3–7 mg/kg',src:'5B p19、p93',s:'ed',q:'Ketalar'}),
+  V('midS','Midazolam','IV 2–3 分鐘',p=>{const [a,b,m]=p.ageM==null||p.ageM<72?[.05,.1,6]:[.025,.05,10];return kg(p,w=>({a:`${num(Math.min(a*w,m))}–${num(Math.min(b*w,m))} mg`,b:`累積上限 ${m} mg`}),'0.05–0.1 mg/kg');},{rule:'6 個月–5 歲 0.05–0.1；6–12 歲 0.025–0.05 mg/kg。2 mg/2 mL 即 1 mg/mL，抽藥前看濃度',src:'5B p90–91',s:'ed',est:1,q:'Dormicum'}),
+  V('fenS','Fentanyl','IV 慢推，50 mcg/mL',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。30–60 分鐘可重複',src:'5B p93',s:'ed',est:1,q:'吩坦尼'}),
+  D('eps','Diphenhydramine 治療 EPS','IV 或 IM',{per:[1,1.25],u:'mg',max:30,src:'5B p90、p36',s:'ed',q:'Vena 錐體外'}),
+  D('halo','Haloperidol','IM，躁動',{per:[.025,.075],u:'mg',max:5,note:'注意 QT 延長與肌張力不全',src:'APLS 休克用藥',s:'ed',q:'Haldol'}),
+  D('chl','Chloral hydrate 10%','口服或灌腸，30–60 分鐘前',{per:50,u:'mg',max:1000,conc:100,cl:'100 mg/mL',note:'50–75 mg/kg。總量嬰兒 1 g、兒童 2 g',src:'5B p93',s:'ed',q:'水合氯醛'}),
+]},
+{id:'tox',t:'中毒',q:'誤食 解毒劑',tip:'先防護除汙，驗血糖，不催吐',items:[
+  D('nal','Naloxone','IV/IO/IM，2 分鐘可重複',{per:.1,u:'mg',max:2,note:'鴉片類：意識差、呼吸慢、針尖瞳孔。心跳停止時不可延誤 CPR',src:'APLS 休克用藥',q:'Narcan opioid 嗎啡 海洛因'}),
+  D('char','活性碳','口服或鼻胃管，1 小時內',{per:1,u:'g',max:50,note:'未滿 6 歲 1–2 g/kg。農藥、碳氫化合物、酸鹼、酒精、鐵、鋰無效。意識差不給',src:'APLS 毒物',s:'ed',q:'charcoal'}),
+  D('nac','N-acetylcysteine 首劑','口服',{per:140,u:'mg',note:'普拿疼超過 150 mg/kg，8 小時內給。之後 70 mg/kg 每 4 小時共 17 次',src:'5B p84',s:'ed',q:'Actein acetaminophen 普拿疼'}),
+  D('nacI','N-acetylcysteine 靜脈首劑','60 分鐘',{per:150,u:'mg',note:'接 50 mg/kg 4 小時，再 100 mg/kg 16 小時',src:'APLS 毒物',s:'ed',q:'acetaminophen 普拿疼'}),
+  D('flu','Flumazenil','IV 15 秒',{per:.01,u:'mg',max:.2,note:'總量 0.05 mg/kg 或 1 mg。癲癇、長期服用 BZD、合併三環抗鬱劑不用',src:'APLS 休克用藥',s:'ed',q:'Anexate BZD 安眠藥'}),
+  D('atrO','Atropine 有機磷中毒','IV/IO，每 5–10 分鐘',{per:[.05,.1],u:'mg',conc:1,cl:'1 mg/mL',note:'給到呼吸道分泌物變少，不看瞳孔。青少年 1–3 mg',src:'APLS 休克用藥',q:'農藥 巴拉松 organophosphate'}),
+  D('pam','Pralidoxime','IV 30 分鐘',{per:25,u:'mg',note:'接 10 mg/kg/h。氨基甲酸鹽不用',src:'APLS 毒物',s:'ed',q:'PAM 有機磷 農藥'}),
+  D('tca','NaHCO₃ 三環抗鬱劑','IV 推注',{per:[1,2],u:'mEq',note:'QRS 超過 0.1 秒、心律不整或低血壓。目標 pH 7.45–7.55。抽搐用 BZD，不用 Phenytoin',src:'APLS 毒物',s:'ed',q:'TCA Jusomin'}),
+  D('hyd','Hydroxocobalamin','IV 15 分鐘',{per:70,u:'mg',max:5000,note:'火場救出合併昏迷、低血壓或心跳停止。尿液與皮膚變紅',src:'TECC 2025',q:'Cyanokit 氰化物 火災'}),
+  D('ggB','Glucagon 乙型阻斷劑過量','IV 超過 1 分鐘',{per:[.05,.1],u:'mg',max:5,note:'維持 0.07 mg/kg/h',src:'APLS 毒物',s:'ed',q:'beta blocker'}),
+  D('insC','胰島素 鈣離子阻斷劑過量','IV，同時給葡萄糖與鈣',{per:1,u:'U',note:'維持 0.2–0.5 U/kg/h，每小時驗血糖',src:'APLS 毒物',s:'ed',q:'CCB insulin'}),
+  D('mb','Methylene blue 1%','IV 5 分鐘以上',{per:[1,2],u:'mg',conc:10,cl:'10 mg/mL',note:'變性血紅素超過 30%。G6PD 缺乏不用',src:'APLS 毒物',s:'ed',q:'甲基藍'}),
+  N('通則',['先除汙、穿防護、ABC、驗血糖、做心電圖','不催吐。把藥袋或毒物帶到醫院'],'APLS 毒物'),
+  N('一氧化碳',['100% 氧氣，SpO₂ 會假性正常','昏迷、抽搐、COHb 超過 25%：高壓氧'],'APLS 毒物'),
+  N('毒性症候群',['鴉片：縮瞳、昏迷、呼吸慢','膽鹼：縮瞳、流口水、腹瀉、心跳慢','抗膽鹼：散瞳、皮膚乾熱、譫妄、心跳快','擬交感：散瞳、流汗、高血壓、高熱'],'APLS 毒物'),
+]},
+{id:'neo',t:'新生兒',q:'NRP 接生 復甦',tip:'保暖擦乾、擺位、刺激，60 秒內開始通氣',items:[
   V('ppv','正壓通氣','60 秒內開始：無呼吸、喘息或心率低於 100',()=>({a:'30–60 次/分',b:'壓力 20–30 cmH₂O'}),{rule:'35 週以上從室內空氣開始。心率上升才算有效，無效做 MRSOPA',src:'NRP 2025、APLS 新生兒',q:'PPV BVM'}),
   V('cc','壓胸','有效通氣 30 秒後心率仍低於 60',()=>({a:'3:1',b:'每分鐘 90 壓、30 吹'}),{rule:'雙拇指環抱，胸骨下 1/3，深度胸廓 1/3，100% 氧氣。60 秒後看心率',src:'NRP 2025、APLS 新生兒',q:'CPR'}),
   D('epiN','Epinephrine','臍靜脈或 IO，每 3–5 分鐘',{per:[.01,.03],u:'mg',conc:.1,cl:'0.1 mg/mL',note:'壓胸加通氣 60 秒後心率仍低於 60。推後沖 NS',prep:1,src:'APLS 新生兒',q:'腎上腺素 Bosmin'}),
   X('epidil'),
-  D('epiNt','Epinephrine 氣管內給藥','臍靜脈準備好之前',{per:[.05,.1],u:'mg',conc:.1,cl:'0.1 mg/mL',src:'APLS 新生兒',s:'ed',q:'腎上腺素 Bosmin'}),
   D('bolN','輸液灌注','NS，疑似失血',{per:10,u:'mL',src:'APLS 新生兒',q:'fluid'}),
   D('sugN','D10W','IV 2–3 分鐘',{per:2,u:'mL',note:'血糖低於 25，或低於 40 且有症狀。接續 D10W 3 mL/kg/h，30 分鐘後再驗',src:'5B p75',q:'glucose 低血糖'}),
   X('neo'),
   X('apgar'),
+  D('epiNt','Epinephrine 氣管內給藥','臍靜脈準備好之前',{per:[.05,.1],u:'mg',conc:.1,cl:'0.1 mg/mL',src:'APLS 新生兒',s:'ed',q:'腎上腺素 Bosmin'}),
+  N('出生先問三件事',['足月嗎？肌張力好嗎？有呼吸或哭嗎？','任一為否：保暖、擦乾、擺位、必要時先口後鼻抽吸、刺激','早產兒不擦乾，直接套保溫袋。不需急救者延遲斷臍至少 60 秒'],'NRP 2025'),
   N('孕產婦重點',['幾胞胎、幾週、羊水顏色、有無危險因子','孕婦轉送優於新生兒轉送','20 分鐘積極復甦仍無心率，與家屬討論停止'],'NRP 2026.07、APLS 新生兒'),
 ]},
-{id:'tox',t:'中毒解毒',q:'誤食 解毒劑',items:[
-  N('通則',['先除汙、穿防護、ABC、驗血糖、做心電圖','不催吐。把藥袋或毒物帶到醫院'],'APLS 毒物'),
-  D('nal','Naloxone','IV/IO/IM，2 分鐘可重複',{per:.1,u:'mg',max:2,note:'鴉片類：意識差、呼吸慢、針尖瞳孔。心跳停止時不可延誤 CPR',src:'APLS 休克用藥',q:'Narcan opioid 嗎啡 海洛因'}),
-  D('flu','Flumazenil','IV 15 秒',{per:.01,u:'mg',max:.2,note:'總量 0.05 mg/kg 或 1 mg。癲癇、長期服用 BZD、合併三環抗鬱劑不用',src:'APLS 休克用藥',s:'ed',q:'Anexate BZD 安眠藥'}),
-  D('char','活性碳','口服或鼻胃管，1 小時內',{per:1,u:'g',max:50,note:'未滿 6 歲 1–2 g/kg。農藥、碳氫化合物、酸鹼、酒精、鐵、鋰無效。意識差不給',src:'APLS 毒物',s:'ed',q:'charcoal'}),
-  D('nac','N-acetylcysteine 首劑','口服',{per:140,u:'mg',note:'普拿疼超過 150 mg/kg，8 小時內給。之後 70 mg/kg 每 4 小時共 17 次',src:'5B p84',s:'ed',q:'Actein acetaminophen 普拿疼'}),
-  D('nacI','N-acetylcysteine 靜脈首劑','60 分鐘',{per:150,u:'mg',note:'接 50 mg/kg 4 小時，再 100 mg/kg 16 小時',src:'APLS 毒物',s:'ed',q:'acetaminophen 普拿疼'}),
-  D('atrO','Atropine 有機磷中毒','IV/IO，每 5–10 分鐘',{per:[.05,.1],u:'mg',conc:1,cl:'1 mg/mL',note:'給到呼吸道分泌物變少，不看瞳孔。青少年 1–3 mg',src:'APLS 休克用藥',q:'農藥 巴拉松 organophosphate'}),
-  D('pam','Pralidoxime','IV 30 分鐘',{per:25,u:'mg',note:'接 10 mg/kg/h。氨基甲酸鹽不用',src:'APLS 毒物',s:'ed',q:'PAM 有機磷 農藥'}),
-  D('tca','NaHCO₃ 三環抗鬱劑','IV 推注',{per:[1,2],u:'mEq',note:'QRS 超過 0.1 秒、心律不整或低血壓。目標 pH 7.45–7.55。抽搐用 BZD，不用 Phenytoin',src:'APLS 毒物',s:'ed',q:'TCA Jusomin'}),
-  D('ggB','Glucagon 乙型阻斷劑過量','IV 超過 1 分鐘',{per:[.05,.1],u:'mg',max:5,note:'維持 0.07 mg/kg/h',src:'APLS 毒物',s:'ed',q:'beta blocker'}),
-  D('insC','胰島素 鈣離子阻斷劑過量','IV，同時給葡萄糖與鈣',{per:1,u:'U',note:'維持 0.2–0.5 U/kg/h，每小時驗血糖',src:'APLS 毒物',s:'ed',q:'CCB insulin'}),
-  D('hyd','Hydroxocobalamin','IV 15 分鐘',{per:70,u:'mg',max:5000,note:'火場救出合併昏迷、低血壓或心跳停止。尿液與皮膚變紅',src:'TECC 2025',q:'Cyanokit 氰化物 火災'}),
-  D('mb','Methylene blue 1%','IV 5 分鐘以上',{per:[1,2],u:'mg',conc:10,cl:'10 mg/mL',note:'變性血紅素超過 30%。G6PD 缺乏不用',src:'APLS 毒物',s:'ed',q:'甲基藍'}),
-  N('一氧化碳',['100% 氧氣，SpO₂ 會假性正常','昏迷、抽搐、COHb 超過 25%：高壓氧'],'APLS 毒物'),
-  N('毒性症候群',['鴉片：縮瞳、昏迷、呼吸慢','膽鹼：縮瞳、流口水、腹瀉、心跳慢','抗膽鹼：散瞳、皮膚乾熱、譫妄、心跳快','擬交感：散瞳、流汗、高血壓、高熱'],'APLS 毒物'),
-]},
-{id:'sedate',t:'退燒鎮靜',q:'止吐 止痛 鎮靜',items:[
-  H('退燒'),
-  D('act','Acetaminophen','口服，每 4–6 小時',{per:[10,15],u:'mg',max:1000,adult:1,conc:24,cl:'安佳熱 24 mg/mL',note:'速算：體重除以 2 mL。單次超過 10 mL 改錠劑',src:'5B p83',q:'安佳熱 普拿疼 Anti-phen 退燒'}),
-  D('ibu','Ibuprofen','口服，每 6–8 小時',{per:[5,10],u:'mg',max:140,conc:20,cl:'Idofen 20 mg/mL',note:'單次不超過 7 mL，每日 40 mg/kg。脫水時不用',src:'5B p83',q:'Idofen 依普芬 退燒'}),
-  V('vor','Diclofenac 塞劑 12.5 mg','體溫 38.5°C 以上，每 6 小時',p=>kg(p,w=>w<=6?{a:'不建議'}:{a:w<=12?'半顆':`${num(round(Math.min(w/12.5,4)*2,0)/2)} 顆`},'每 12.5 kg 1 顆'),{rule:'6–12 kg 半顆，之後每 12.5 kg 1 顆。腹瀉不適合。放入後夾緊 10–15 秒',src:'5B p83',q:'Voren 退燒'}),
-  H('止吐'),
-  V('ond','Ondansetron','IV 或 IM',p=>kg(p,w=>p.ageM<=24?{a:'2 歲以下禁用'}:{a:`${num(Math.min(.1*w,4))} mg`,b:'單次上限 4 mg',cap:.1*w>4},'0.1 mg/kg'),{rule:'0.1 mg/kg，單次上限 4 mg。QT 延長、心臟病史小心',src:'竹縣 P4、TECC 2025',est:1,q:'Zofran 止吐'}),
-  H('處置鎮靜'),
-  D('ketS','Ketamine','IV',{per:1,u:'mg',conc:50,cl:'50 mg/mL',note:'速算 0.02 mL/kg，可用 0.5–2 mg/kg。分泌物多，備抽吸。IM 3–7 mg/kg',src:'5B p19、p93',s:'ed',q:'Ketalar'}),
-  V('midS','Midazolam','IV 2–3 分鐘',p=>{const [a,b,m]=p.ageM==null||p.ageM<72?[.05,.1,6]:[.025,.05,10];return kg(p,w=>({a:`${num(Math.min(a*w,m))}–${num(Math.min(b*w,m))} mg`,b:`累積上限 ${m} mg`}),'0.05–0.1 mg/kg');},{rule:'6 個月–5 歲 0.05–0.1；6–12 歲 0.025–0.05 mg/kg。2 mg/2 mL 即 1 mg/mL，抽藥前看濃度',src:'5B p90–91',s:'ed',est:1,q:'Dormicum'}),
-  V('fenS','Fentanyl','IV 慢推，30–60 分鐘可重複',p=>fent(p),{rule:'1–12 歲 1–2 mcg/kg。12 歲以上 0.5–1 mcg/kg，單次不超過 50 mcg。50 mcg/mL',src:'5B p93',s:'ed',est:1,q:'吩坦尼'}),
-  D('chl','Chloral hydrate 10%','口服或灌腸，30–60 分鐘前',{per:50,u:'mg',max:1000,conc:100,cl:'100 mg/mL',note:'50–75 mg/kg。總量嬰兒 1 g、兒童 2 g',src:'5B p93',s:'ed',q:'水合氯醛'}),
-  D('halo','Haloperidol','IM，躁動',{per:[.025,.075],u:'mg',max:5,note:'注意 QT 延長與肌張力不全',src:'APLS 休克用藥',s:'ed',q:'Haldol'}),
-  D('eps','Diphenhydramine 治療 EPS','IV 或 IM',{per:[1,1.25],u:'mg',max:30,src:'5B p90、p36',s:'ed',q:'Vena 錐體外'}),
-]},
-{id:'assess',t:'評估檢傷',q:'PAT GCS 生命徵象',items:[
-  X('vitals'), X('pat'), X('gcs'), X('jump'),
+{id:'assess',t:'評估檢傷',q:'PAT GCS 生命徵象',tip:'',items:[
+  X('vitals'),
+  X('gcs'),
+  X('pat'),
+  X('jump'),
   N('SAMPLE 病史',['症狀、過敏、用藥、過去病史、最後進食、事件經過'],'APLS 評估'),
   N('脫水與灌流',['微血管回填超過 2–3 秒、黏膜乾、眼窩或囟門凹陷、尿少','心搏過速是早期徵象，低血壓是晚期'],'APLS 評估、臺大兒急 2008'),
 ]},
@@ -538,8 +573,9 @@ function fent(p){ if(p.w==null) return {a:'1–2 mcg/kg'}; const big=p.ageM>144,
 // CPR 用 Epinephrine 稀釋（5B p95：原液稀釋 10 倍成 0.1 mg/mL，每公斤 0.1 mL）
 function epiMix(p){ if(p.w==null) return null; const neo=p.ageM!=null&&p.ageM<1&&p.w<=6, ml=Math.min(.1*p.w,10); return {neo,ml,mg:ml/10,hi:neo?.3*p.w:null,times:Math.floor(10/ml+1e-9),small:ml<1}; }
 
-// 首頁「第一時間」順序
-const FIRST=['epi','shock1','shock2','ett','lma','bolus','epiIM','sugar','midEms','midIM','ade1','sbp'];
+// 首頁常用數字，依兒科急診與救護常見程度排列：[項目, 標題, 說明, 分類]
+const TILES=[['midEms','抽搐','Midazolam IM','seizure'],['midIM','抽搐','Midazolam IM','seizure'],['act','退燒','安佳熱 24 mg/mL','fever'],['croup','哮吼','Bosmin 噴霧原液','breath'],['epiIM','過敏','Bosmin IM 原液','anaph'],
+  ['sugar','低血糖','葡萄糖 IV','metab'],['bolS','輸液','NS 快灌','shock'],['epi','CPR','Bosmin IV 先稀釋','arrest'],['shock1','去顫','第 1 次','arrest'],['ett','內管','','airway'],['lma','喉罩','LMA','airway']];
 const INFUS=[['Epinephrine',.1,0,5],['Norepinephrine',.05,0,2],['Dopamine',5,1,20],['Dobutamine',5,2.5,40],['Midazolam',1,.4,10],['PGE1',.05,.005,.1],['其他',1,0,1000]];
 
 const SOURCES=[
@@ -559,11 +595,11 @@ const SOURCES=[
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ss={get(){try{return JSON.parse(sessionStorage.getItem('pedsresus')||'null')}catch{return null}},set(v){try{sessionStorage.setItem('pedsresus',JSON.stringify(v))}catch{}}};
 const S={in:{w:'',h:'',y:'',m:''},at:0,view:'home',q:'',tool:{pat:[0,0,0],gcs:[0,0,0],apgar:[-1,-1,-1,-1,-1],tbsa:'',inf:0,dose:'',mg:'',ml:''},cpr:{start:0,stop:0,cyc:0,log:[],beat:false}};
-let mode='all', P=makePatient({}), staleAsked=false;
-try{mode=localStorage.getItem('pedsresus-mode')||'all'}catch{}
+let mode='ems', P=makePatient({}), staleAsked=false;
+try{if(localStorage.getItem('pedsresus-mode')==='ed')mode='ed'}catch{}
 const save=()=>ss.set(S);
 const FIELDS={w:'w',h:'h',y:'ageY',m:'ageM'};
-const show=i=>(mode==='all'||!i.s||i.s===mode)&&(!i.when||i.when(P));
+const show=i=>(!i.s||i.s===mode)&&(!i.when||i.when(P));
 const DARKTXT={red:'#fff',purple:'#fff',blue:'#fff',green:'#fff'};
 
 /* ---------- 急救尺 ---------- */
@@ -575,41 +611,50 @@ function tape(){
   let t='';
   for(let h=50;h<=145;h+=5) t+=`<line x1="${tx(h)}" x2="${tx(h)}" y1="0" y2="${h%10?9:16}" stroke="#101418" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
   $('tapeart').innerHTML=`<svg viewBox="0 0 1000 74" preserveAspectRatio="none" aria-hidden="true">${s}${t}</svg>`;
-  $('tapetx').innerHTML=[60,80,100,120,140].map(h=>`<span style="left:${tx(h)/10}%">${h}</span>`).join('')
-    +ZONES.map((z,i)=>`<b style="left:${(tx(b[i])+tx(b[i+1]))/20}%;color:${DARKTXT[z.id]||'#101418'}">${z.lo}</b>`).join('');
+  $('tapetx').innerHTML=[60,80,100,120,140].map((h,i)=>`<span style="left:${tx(h)/10}%">${h}${i?'':' cm'}</span>`).join('')
+    +ZONES.map((z,i)=>`<b style="left:${(tx(b[i])+tx(b[i+1]))/20}%;color:${DARKTXT[z.id]||'#101418'}">${z.lo}${i?'':'<small> kg</small>'}</b>`).join('');
 }
 /* ---------- 列 ---------- */
-const cls=a=>/[\u4e00-\u9fff]/.test(a)||a.length>13?' class="tx"':'';
-function amount(i){
-  if(i.k==='dose'){
-    const d=dose(P,i), off=P.w==null?' off':'';
-    const big=d.vol||d.amt, small=d.vol?[d.amt]:d.vols;
-    return `<div class="am"><strong${off?' class="off tx"':cls(big)}>${big}</strong>${small.map(s=>`<span class="${off}">${s}</span>`).join('')}${d.capped?'<em>已達上限</em>':''}</div>`;
-  }
-  const v=i.f(P), off=P.w==null&&P.ageM==null;
-  return `<div class="am"><strong class="${off?'off tx':/[\u4e00-\u9fff]/.test(v.a)||v.a.length>13?'tx':''}">${v.a}</strong>${v.b?`<span>${v.b}</span>`:''}${v.cap?'<em>已達上限</em>':''}</div>`;
+// big：要抽或要設定的數字；sub：劑量或其他濃度；cap：已達上限
+function val(i){
+  if(i.k==='dose'){ const d=dose(P,i); return {big:d.vol||d.amt,sub:d.vol?[d.amt]:d.vols,cap:d.capped,off:P.w==null}; }
+  const v=i.f(P); return {big:v.a,sub:v.b?[v.b]:[],cap:v.cap,off:P.w==null&&P.ageM==null};
 }
-function rule(i){
-  const o=[];
-  if(i.k==='dose'){ let r=dose(P,i).rule; if(i.capT) r=r.replace(/單次上限 .*/,'不超過'+i.capT); o.push(r); const c=Array.isArray(i.conc)?null:i.cl; if(c) o.push(c); if(Array.isArray(i.conc)&&i.conc.length===1) o.push(i.conc[0][1]); }
-  else if(i.rule) o.push(i.rule);
-  return o.join('。');
+const cls=v=>[v.off&&'off',!/[\u4e00-\u9fff]/.test(v.big)&&v.big.length>10&&'lg',(/[\u4e00-\u9fff]/.test(v.big)||v.big.length>13)&&'tx'].filter(Boolean).join(' ');
+const perkg=i=>i.k==='dose'?[dose(P,i).rule.split('，單次上限')[0],Array.isArray(i.conc)?'':i.cl].filter(Boolean).join('，'):'';
+function more(i){
+  const o=[]; if(i.est&&P.ageSrc==='est') o.push(`依推估年齡 ${yearsText(P.ageM)}`);
+  if(i.k==='dose'){ const c=dose(P,i).rule.split('，單次上限 ')[1]; if(c) o.push(i.capT?`不超過${i.capT}`:`單次上限 ${c}`); } else if(i.rule) o.push(i.rule);
+  if(i.note) o.push(i.note); return o;
 }
-function row(i,brief){
-  const est=i.est&&P.ageSrc==='est'?`依推估年齡 ${yearsText(P.ageM)}。`:'';
-  const r=rule(i), tag=i.s==='ed'?'<i>急診</i>':i.s==='ems'?'<i>院前</i>':'';
-  const how=[r,brief?'':i.note].filter(Boolean).join('。');
-  return `<article class="row" data-id="${i.id}"><div class="nm"><b>${i.n}</b><span>${i.r}</span></div>${amount(i)}`
-    +(i.prep?`<p class="pre">先稀釋：1 支 1 mg/1 mL 加 NS 9 mL，再抽 ${P.w==null?'0.1 mL/kg':dose(P,i).vol}</p>`:'')
-    +(how||est?`<p class="how">${est}${how}</p>`:'')+(i.warn&&!brief?`<p class="cf">${i.warn}</p>`:'')
-    +`<p class="src">${tag}${i.src}</p></article>`;
+function row(i,find,mix){
+  const v=val(i), m=more(i), pk=perkg(i), tag=find&&i.s?`<i>${i.s==='ed'?'急診':'院前'}</i>`:'';
+  const h=`<div class="nm"><b>${i.n}${tag}</b><span>${i.r}</span>${pk?`<span>${pk}</span>`:''}</div><div class="am"><strong class="${cls(v)}">${v.big}</strong>${v.sub.map(x=>`<span>${x}</span>`).join('')}${v.cap?'<em>已達上限</em>':''}</div>`
+    +(i.key?`<p class="pre">${i.key}</p>`:'')+(i.prep&&!mix?`<p class="pre">先稀釋：1 支加 NS 9 mL，再抽</p>`:'');
+  return m.length?`<details class="row" data-id="${i.id}"><summary>${h}</summary><ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:`<div class="row" data-id="${i.id}"><div class="flat">${h}</div></div>`;
 }
-const note=i=>`<section class="note"><b>${i.n}</b><ul>${i.x.map(t=>`<li>${t}</li>`).join('')}</ul><p class="src">${i.s==='ed'?'<i>急診</i>':i.s==='ems'?'<i>院前</i>':''}${i.src}</p></section>`;
+const note=i=>`<details class="row note" data-id="n-${esc(i.n)}"><summary><div class="nm"><b>${i.n}</b></div></summary><ul>${i.x.map(t=>`<li>${t}</li>`).join('')}</ul></details>`;
+const cells=(a,c='')=>`<div class="cells ${c}">${a.join('')}</div>`;
+// 可展開的一列：上半部永遠看得到，細節點了才展開
+const fold=(id,h,m,c='')=>m.length?`<details class="row ${c}" data-id="${id}"><summary>${h}</summary><ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:`<div class="row ${c}"><div class="flat">${h}</div></div>`;
+function group(g){
+  const it=g.m.map(([id,l])=>[item(id),l]), n=[...new Set(it.flatMap(([i])=>i.note?[i.note]:[]))];
+  return fold('g-'+g.t,`<div class="nm"><b>${g.t}</b><span>${g.r}</span></div>${cells(it.map(([i,l])=>{const v=val(i);return `<div data-id="${i.id}"><span>${l}</span><strong class="${cls(v)}">${v.big}</strong>${v.sub.map(x=>`<small>${x}</small>`).join('')}${v.cap?'<em>已達上限</em>':''}</div>`;}))}${g.key?`<p class="pre">${g.key}</p>`:''}`,n,'grp');
+}
 function render(items){
-  const vis=items.filter(show), out=[];
+  const mix=items.some(i=>i.tool==='epidil'), inG=new Set(items.filter(i=>i.k==='grp').flatMap(i=>i.m.map(x=>x[0]))), vis=items.filter(i=>show(i)&&!inG.has(i.id)), out=[];
   vis.forEach((i,k)=>{ if(i.k==='h'){ if(vis[k+1]&&vis[k+1].k!=='h') out.push(`<h3>${i.t}</h3>`); }
-    else out.push(i.k==='note'?note(i):i.k==='tool'?TOOLS[i.tool]():row(i)); });
+    else out.push(i.k==='note'?note(i):i.k==='tool'?TOOLS[i.tool]():i.k==='grp'?group(i):row(i,0,mix)); });
   return out.join('');
+}
+/* ---------- 首頁數字 ---------- */
+function tiles(){
+  const vr=P.ageM==null?null:vitalRow(P.ageM);
+  return (vr?`<button class="vit" data-go="assess">${cells([['心跳',vr[2]],['呼吸',vr[3]],['收縮壓',vr[4]],['低血壓',`<${sbpMin(P.ageM)}`]].map(([a,b])=>`<div><span>${a}</span><strong>${esc(b)}</strong></div>`),'four')}</button>`:'')
+    +`<div class="tiles">${TILES.map(([id,t,d,c])=>[item(id),t,d,c]).filter(x=>show(x[0])).map(([i,t,d,c])=>{const v=val(i); let sub=v.sub;
+      if(i.id==='shock1'){const n=val(item('shock2'));sub=[`第 2 次 ${n.big}`];}
+      if(i.id==='ett'&&!v.off) sub=[v.sub[0].replace('有囊，固定','深').replace('無囊，唇邊','深')], d=v.sub[0].startsWith('無囊')?'無囊':'有囊';
+      return `<button data-go="${c}" data-id="${i.id}"><span><b>${t}</b>${d}</span><strong class="${cls(v)}">${v.big}</strong>${sub.slice(0,2).map(x=>`<small>${x.replace('：',' ')}</small>`).join('')}${v.cap?'<em>已達上限</em>':''}</button>`;}).join('')}</div>`;
 }
 /* ---------- 小工具 ---------- */
 const pick=(t,g,opts,c)=>`<div class="pick ${c||''}">${opts.map(([v,l])=>`<button data-pick="${t}" data-g="${g}" data-v="${v}" aria-pressed="${S.tool[t][g]===v}">${l}</button>`).join('')}</div>`;
@@ -632,30 +677,25 @@ function infOut(){
   return `<strong>${num(round(infuse(ds,P.w,c),2))} mL/h</strong> = ${num(ds)} mcg/kg/min，濃度 ${num(c)} mcg/mL${w}`;
 }
 const TOOLS={
- epidil(){const d=P.w==null?null:dose(P,item(S.view==='neo'?'epiN':'epi')),m=epiMix(P),v=d?d.vol:'0.1 mL/kg',small=m&&m.ml<1,n=m&&S.view!=='neo'?m.times:0;
-  return `<section class="tool mixbox" data-tool="epidil"><b>CPR 用 Epinephrine 稀釋</b><ol class="mix">
-  <li><span>拿 1 支原液，1 mg/1 mL（1:1000）</span><strong>1 mL</strong></li>
-  <li><span>加 NS 稀釋 10 倍，成 0.1 mg/mL（1:10,000）</span><strong>＋9 mL</strong></li>
-  <li><span>${small?'用 1 mL 空針抽取，':'抽取，'}IV/IO 快推${d?`，等於 ${d.amt}`:''}</span><strong class="go">${v}</strong></li>
-  <li><span>立刻用 NS 沖管，每 3–5 分鐘重複</span></li></ol>
-  <p class="how">${n>1?`這 10 mL 夠給 ${n} 次。`:n===1?'這 10 mL 剛好 1 次。':''}空針貼上「Epinephrine 0.1 mg/mL」。過敏性休克打肌肉用原液，不要拿這一筒。</p>
-  <p class="cf">沒稀釋就抽${d?` ${v}`:'同樣體積'}，劑量會變成 10 倍</p><p class="src">5B p95：原液稀釋 10 倍，每公斤 0.1 mL</p></section>`;},
- vitals(){const me=P.ageM==null?null:vitalRow(P.ageM);return `<section class="tool"><b>正常生命徵象</b><div class="scroll"><table><tr><th>年齡<th>心跳<th>呼吸<th>收縮壓</tr>${VITALS.map(v=>`<tr${v===me?' class="me"':''}><td>${v[1]}<td>${v[2]}<td>${v[3]}<td>${v[4]}</tr>`).join('')}</table></div><p class="out">${P.ageM==null?'':`低血壓下限 ${sbpMin(P.ageM)} mmHg。${P.ageSrc==='est'?`依推估年齡 ${yearsText(P.ageM)}。`:''}`}</p><p class="src">5B p1</p></section>`;},
+ epidil(){const d=P.w==null?null:dose(P,item(S.view==='neo'?'epiN':'epi')),m=epiMix(P),v=d?d.vol:'0.1 mL/kg',n=m&&S.view!=='neo'?m.times:0;
+  const c=cells([`<div><span>原液 1 支</span><strong>1 mL</strong><small>1 mg</small></div>`,`<div><span>加 NS</span><strong>＋9 mL</strong><small>共 10 mL</small></div>`,`<div class="go"><span>抽</span><strong${v.length>8?' class="lg"':''}>${v}</strong><small>${d?d.amt:'0.01 mg/kg'}</small></div>`]);
+  return `<div data-tool="epidil">${fold('g-mix',`<div class="nm"><b>稀釋 10 倍</b><span>變成 0.1 mg/mL，再抽</span></div>${c}<p class="pre">推完用 NS 沖管。沒稀釋就抽，劑量是 10 倍</p>`,[`每 3–5 分鐘重複${n>1?`，這 10 mL 夠給 ${n} 次`:n===1?'，這 10 mL 剛好 1 次':''}`,...(m&&m.ml<1?['用 1 mL 空針抽，刻度才準']:[]),'空針貼上「Epinephrine 0.1 mg/mL」','過敏性休克打肌肉用原液，不要拿這一筒'],'grp')}</div>`;},
+ vitals(){const me=P.ageM==null?null:vitalRow(P.ageM);return `<section class="tool"><b>正常生命徵象</b><div class="scroll"><table><tr><th>年齡<th>心跳<th>呼吸<th>收縮壓</tr>${VITALS.map(v=>`<tr${v===me?' class="me"':''}><td>${v[1]}<td>${v[2]}<td>${v[3]}<td>${v[4]}</tr>`).join('')}</table></div><p class="out">${P.ageM==null?'':`低血壓下限 ${sbpMin(P.ageM)} mmHg。${P.ageSrc==='est'?`依推估年齡 ${yearsText(P.ageM)}。`:''}`}</p></section>`;},
  pat(){const o=patOut(),r=[['外觀','肌張力、互動、安撫、眼神、哭聲'],['呼吸','異常姿勢、凹陷、鼻翼、雜音'],['皮膚循環','蒼白、大理石斑、發紺']];
-  return `<section class="tool"><b>兒童評估三角，點選異常項目</b><div class="pick">${r.map((x,g)=>`<button data-tog="${g}" aria-pressed="${!!S.tool.pat[g]}"><b>${x[0]}${S.tool.pat[g]?' 異常':''}</b><br>${x[1]}</button>`).join('')}</div><p class="out" id="patout" aria-live="polite"><strong class="tx">${o[0]}</strong><br>${o[1]}</p><p class="src">小兒創傷 2026.08、APLS 評估</p></section>`;},
+  return `<section class="tool"><b>兒童評估三角，點選異常項目</b><div class="pick">${r.map((x,g)=>`<button data-tog="${g}" aria-pressed="${!!S.tool.pat[g]}"><b>${x[0]}${S.tool.pat[g]?' 異常':''}</b><br>${x[1]}</button>`).join('')}</div><p class="out" id="patout" aria-live="polite"><strong class="tx">${o[0]}</strong><br>${o[1]}</p></section>`;},
  gcs(){const inf=P.ageM!=null&&P.ageM<24,g=S.tool.gcs,sum=g.every(Boolean)?g[0]+g[1]+g[2]:null;
   return `<section class="tool"><b>兒童昏迷指數，${inf?'2 歲以下版':'2 歲以上版'}</b><div class="lg">睜眼 E</div>${pts('gcs',0,[[4,'自動睜眼'],[3,'對聲音'],[2,'對痛'],[1,'無']],'c2')}
   <div class="lg">語言 V</div>${pts('gcs',1,inf?[[5,'咿呀、微笑'],[4,'哭鬧可安撫'],[3,'對痛才哭'],[2,'對痛呻吟'],[1,'無']]:[[5,'對答清楚'],[4,'答非所問'],[3,'用字不當'],[2,'只有聲音'],[1,'無']],'c2')}
   <div class="lg">動作 M</div>${pts('gcs',2,inf?[[6,'自發動作正常'],[5,'碰觸會縮'],[4,'對痛會縮'],[3,'異常屈曲'],[2,'伸直'],[1,'無']]:[[6,'聽指令'],[5,'定位痛處'],[4,'對痛縮回'],[3,'異常屈曲'],[2,'伸直'],[1,'無']],'c2')}
-  <p class="out" aria-live="polite">${sum?`<strong>${sum} 分</strong> E${g[0]}V${g[1]}M${g[2]}，${sum<=8?'需要氣道支持':sum<=12?'非輕度腦傷':'持續觀察變化'}`:'三項都選後顯示總分'}</p><p class="src">APLS 創傷；分級 TECC 2025</p></section>`;},
- jump(){return `<section class="tool"><b>JumpSTART 大量傷患檢傷，未滿 8 歲</b><ol class="st"><li>能走路：綠</li><li>沒有呼吸：打開呼吸道。恢復呼吸：紅</li><li>仍無呼吸：摸不到脈搏為黑；有脈搏給 5 口氣，恢復為紅，沒恢復為黑</li><li>呼吸低於 15、高於 45 或不規則：紅</li><li>摸不到周邊脈搏：紅</li><li>對痛反應異常或無反應：紅。清醒、對聲音或對痛反應適當：黃</li></ol><p class="src">JumpSTART 標準流程，竹縣 C4 附件 2 採用</p></section>`;},
- burn(){return `<section class="tool"><b>燒燙傷輸液，未滿 30 kg</b><div class="fld"><label>二度以上面積 %TBSA<input id="tbsa" data-t="tbsa" inputmode="decimal" autocomplete="off" value="${esc(S.tool.tbsa)}" placeholder="例 25"></label></div><p class="out" id="burnout" aria-live="polite">${burnOut()}</p><p class="src">TECC 2025：3 mL × kg × %TBSA，一半在前 8 小時</p></section>`;},
- infusion(){const f=INFUS[S.tool.inf];return `<section class="tool"><b>輸注換算，任何泡法</b><div class="fld"><label>藥物<select id="inf" data-t="inf">${INFUS.map((x,i)=>`<option value="${i}"${i===S.tool.inf?' selected':''}>${x[0]}</option>`).join('')}</select></label><label>mcg/kg/min<input id="infd" data-t="dose" inputmode="decimal" autocomplete="off" value="${esc(S.tool.dose)}" placeholder="${f[1]}"></label></div><div class="fld"><label>藥量 mg<input id="infmg" data-t="mg" inputmode="decimal" autocomplete="off" value="${esc(S.tool.mg)}"></label><label>總體積 mL<input id="infml" data-t="ml" inputmode="decimal" autocomplete="off" value="${esc(S.tool.ml)}"></label></div><p class="out" id="infout" aria-live="polite">${infOut()}</p><p class="src">劑量 × 體重 × 60 ÷ 濃度</p></section>`;},
+  <p class="out" aria-live="polite">${sum?`<strong>${sum} 分</strong> E${g[0]}V${g[1]}M${g[2]}，${sum<=8?'需要氣道支持':sum<=12?'非輕度腦傷':'持續觀察變化'}`:'三項都選後顯示總分'}</p></section>`;},
+ jump(){return `<section class="tool"><b>JumpSTART 大量傷患檢傷，未滿 8 歲</b><ol class="st"><li>能走路：綠</li><li>沒有呼吸：打開呼吸道。恢復呼吸：紅</li><li>仍無呼吸：摸不到脈搏為黑；有脈搏給 5 口氣，恢復為紅，沒恢復為黑</li><li>呼吸低於 15、高於 45 或不規則：紅</li><li>摸不到周邊脈搏：紅</li><li>對痛反應異常或無反應：紅。清醒、對聲音或對痛反應適當：黃</li></ol></section>`;},
+ burn(){return `<section class="tool"><b>燒燙傷輸液，未滿 30 kg</b><div class="fld"><label>二度以上面積 %TBSA<input id="tbsa" data-t="tbsa" inputmode="decimal" autocomplete="off" value="${esc(S.tool.tbsa)}" placeholder="例 25"></label></div><p class="out" id="burnout" aria-live="polite">${burnOut()}</p><p class="how">3 mL × kg × %TBSA，一半在前 8 小時</p></section>`;},
+ infusion(){const f=INFUS[S.tool.inf];return `<section class="tool"><b>輸注換算，任何泡法</b><div class="fld"><label>藥物<select id="inf" data-t="inf">${INFUS.map((x,i)=>`<option value="${i}"${i===S.tool.inf?' selected':''}>${x[0]}</option>`).join('')}</select></label><label>mcg/kg/min<input id="infd" data-t="dose" inputmode="decimal" autocomplete="off" value="${esc(S.tool.dose)}" placeholder="${f[1]}"></label></div><div class="fld"><label>藥量 mg<input id="infmg" data-t="mg" inputmode="decimal" autocomplete="off" value="${esc(S.tool.mg)}"></label><label>總體積 mL<input id="infml" data-t="ml" inputmode="decimal" autocomplete="off" value="${esc(S.tool.ml)}"></label></div><p class="out" id="infout" aria-live="polite">${infOut()}</p></section>`;},
  neo(){const w=P.w,t=[[1,'2.5','5.5–6.5'],[2,'3.0','7.0–8.0'],[3,'3.5','8.0–8.5'],[99,'3.5–4.0','8.5–9.0']],me=w==null||w>6?null:t.find(r=>w<r[0]);
-  return `<section class="tool"><b>氣管內管與深度</b><div class="scroll"><table><tr><th>體重<th>管徑 mm<th>唇邊深度 cm</tr>${t.map((r,i)=>`<tr${r===me?' class="me"':''}><td>${['未滿 1 kg','1–2 kg','2–3 kg','3 kg 以上'][i]}<td>${r[1]}<td>${r[2]}</tr>`).join('')}</table></div>${me?`<p class="out">${num(w)} kg：唇邊 ${num(neoDepth(w))} cm</p>`:''}<p class="src">APLS 新生兒</p></section>
-  <section class="tool"><b>出生後目標 SpO₂，量右手</b><div class="scroll"><table><tr>${['2 分','3 分','4 分','5 分','10 分'].map(x=>`<th>${x}`).join('')}</tr><tr>${['65–70','70–75','75–80','80–85','85–95'].map(x=>`<td>${x}%`).join('')}</tr></table></div><p class="src">AHA 2025</p></section>`;},
+  return `<section class="tool"><b>氣管內管與深度</b><div class="scroll"><table><tr><th>體重<th>管徑 mm<th>唇邊深度 cm</tr>${t.map((r,i)=>`<tr${r===me?' class="me"':''}><td>${['未滿 1 kg','1–2 kg','2–3 kg','3 kg 以上'][i]}<td>${r[1]}<td>${r[2]}</tr>`).join('')}</table></div>${me?`<p class="out">${num(w)} kg：唇邊 ${num(neoDepth(w))} cm</p>`:''}</section>
+  <section class="tool"><b>出生後目標 SpO₂，量右手</b><div class="scroll"><table><tr>${['2 分','3 分','4 分','5 分','10 分'].map(x=>`<th>${x}`).join('')}</tr><tr>${['65–70','70–75','75–80','80–85','85–95'].map(x=>`<td>${x}%`).join('')}</tr></table></div></section>`;},
  apgar(){const q=[['膚色',['全身紫','四肢紫','粉紅']],['心跳',['無','低於 100','100 以上']],['反射',['無','皺眉','哭、咳']],['肌張力',['軟','稍彎曲','活動好']],['呼吸',['無','慢、不規則','哭聲大']]],a=S.tool.apgar,ok=a.every(x=>x>=0);
-  return `<section class="tool"><b>Apgar</b>${q.map((x,g)=>`<div class="lg">${x[0]}</div>${pts('apgar',g,x[1].map((l,v)=>[v,l]),'c3')}`).join('')}<p class="out" aria-live="polite">${ok?`<strong>${a.reduce((x,y)=>x+y)} 分</strong>`:'五項都選後顯示總分'}　出生 1 與 5 分鐘評估；5 分鐘低於 7，每 5 分鐘再評到 20 分鐘</p><p class="src">NRP 2026.07</p></section>`;},
+  return `<section class="tool"><b>Apgar</b>${q.map((x,g)=>`<div class="lg">${x[0]}</div>${pts('apgar',g,x[1].map((l,v)=>[v,l]),'c3')}`).join('')}<p class="out" aria-live="polite">${ok?`<strong>${a.reduce((x,y)=>x+y)} 分</strong>`:'五項都選後顯示總分'}　出生 1 與 5 分鐘評估；5 分鐘低於 7，每 5 分鐘再評到 20 分鐘</p></section>`;},
 };
 /* ---------- 計時 ---------- */
 const C=S.cpr, mmss=t=>{t=Math.max(0,Math.floor(t/1000));return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;};
@@ -671,25 +711,26 @@ const add=(k,t)=>{C.log.push({k,t,at:Date.now()});save();};
 function shocks(){const n=cnt('shock')+1;return [n,n===1?'shock1':n===2?'shock2':'shock3'];}
 function acts(){
   const run=C.start&&!C.stop, e=last('epi'), dt=e?Date.now()-e.at:0,[n,id]=shocks(),am=cnt('amio');
-  return [['epi','Epinephrine',dtext('epi'),e?`第 ${cnt('epi')} 劑，${mmss(dt)} 前${dt>=300000?'，該給了':dt>=180000?'，可再給':''}`:'先稀釋：1 支加 NS 9 mL',run&&(dt>=180000)],
-   ['shock',`第 ${n} 次去顫`,dtext(id),n>1?`上次 ${mmss(Date.now()-last('shock').at)} 前`:'可電擊心律才用'],
+  const ds=id=>{if(P.w==null)return '未輸入體重';const d=dose(P,item(id));return d.vol?`${d.vol} <small>${d.amt}</small>`:d.amt;};
+  return [['epi','Epinephrine',ds('epi'),e?`第 ${cnt('epi')} 劑，${mmss(dt)} 前${dt>=300000?'，該給了':dt>=180000?'，可再給':''}`:'先稀釋，1 支加 NS 9 mL',run&&(dt>=180000)],
+   ['shock',`第 ${n} 次去顫`,ds(id),n>1?`上次 ${mmss(Date.now()-last('shock').at)} 前`:'可電擊心律才用'],
    ['rhythm','換手、看心律','','重新計 2 分鐘',run&&Date.now()-C.cyc>=120000],
-   ['amio','Amiodarone',am<3?dtext(am?'amio2':'amio1'):'已給 3 劑',am?`已給 ${am} 劑`:'第 2 次電擊後'],
-   ['line','IV/IO 建立','',''],['air','氣道建立',P.w==null?'':`${lma(P.w)[1]} 號 LMA，或 ${ett(P).cuffed||ett(P).uncuffed} 管`,''],
+   ['amio','Amiodarone',am<3?ds(am?'amio2':'amio1'):'已給 3 劑',am?`已給 ${am} 劑`:'第 2 次電擊後'],
+   ['line','IV/IO 建立','',''],['air','氣道建立',P.w==null?'':`內管 ${ett(P).cuffed||ett(P).uncuffed} <small>喉罩 ${lma(P.w)[1]} 號</small>`,''],
    ['sugar','驗血糖或給糖',P.w==null?'':(v=>`${v.b} ${v.a}`)(item('sugar').f(P)),''],['rosc','恢復循環 ROSC','','停止計時']];
 }
 function timerHTML(){
-  return `<h2>CPR 計時與紀錄</h2><p class="sub">每 2 分鐘提醒換手，Epinephrine 滿 3 分鐘提醒</p>
+  return `<h2>CPR 計時與紀錄</h2>
   <div class="clk"><p><span>總時間</span><b id="tt">00:00</b></p><p><span>距離換手</span><b id="tc">02:00</b></p><div class="prog"><i id="tp"></i></div></div>
   <div class="ctl"><button class="go" data-cpr="${C.start&&!C.stop?'stop':'start'}">${C.start&&!C.stop?'停止':C.start?'重新開始':'開始 CPR'}</button><button data-cpr="beat" aria-pressed="${C.beat}">${C.beat?'關節拍':'節拍 110'}</button><button data-cpr="undo">復原</button></div>
-  <div class="act" id="acts"></div><h3>紀錄</h3><ul class="log" id="log"></ul><div class="fld" style="margin-top:12px"><button data-cpr="copy">複製紀錄</button><button data-cpr="wipe">清除紀錄</button></div><p id="cpmsg" class="src" aria-live="polite"></p>`;
+  <div class="act" id="acts"></div><h3>紀錄</h3><ul class="log" id="log"></ul><div class="fld" style="margin-top:12px"><button data-cpr="copy">複製紀錄</button><button data-cpr="wipe">清除紀錄</button></div><p id="cpmsg" class="how" aria-live="polite"></p>`;
 }
 function drawActs(){ if($('acts')) $('acts').innerHTML=acts().map(a=>`<button data-act="${a[0]}"${a[4]?' class="due"':''}>${a[1]}${a[2]?`<br><span class="n">${a[2]}</span>`:''}<span>${a[3]}</span></button>`).join('');
   if($('log')) $('log').innerHTML=C.log.length?[...C.log].reverse().map(l=>`<li><span class="n">${clock(l.at)}</span><span class="n">${mmss(l.at-C.start)}</span><span>${esc(l.t)}</span></li>`).join(''):'<li style="display:block">按「開始 CPR」後，每次按鍵都會記下時間</li>'; }
 function tick(){
   const run=C.start&&!C.stop, el=C.start?(C.stop||Date.now())-C.start:0, left=run?120000-(Date.now()-C.cyc):120000;
   if($('tt')){$('tt').textContent=mmss(el);$('tc').textContent=left>=0?mmss(left+999):'換手';$('tp').style.width=`${Math.min(100,(1-left/120000)*100)}%`;drawActs();}
-  $('run').hidden=!run; if(run)$('run').textContent=`CPR ${mmss(el)}`;
+  $('run').hidden=!run;document.body.classList.toggle('cpr',!!run); if(run)$('run').textContent=`CPR ${mmss(el)}`;
   if(run&&left<=0&&warned!==C.cyc){warned=C.cyc;if(ac)for(let i=0;i<3;i++)tone(1400,ac.currentTime+i*.22,.16,.8);try{navigator.vibrate?.([250,120,250])}catch{}}
   if(P.w!=null&&!staleAsked&&!run&&S.at&&Date.now()-S.at>1800000){staleAsked=true;stale();}
 }
@@ -698,8 +739,8 @@ async function lock(on){try{if(on)wl=await navigator.wakeLock.request('screen');
 function stale(){ $('stale').innerHTML=`<div class="warn">這筆體重是 ${Math.floor((Date.now()-S.at)/60000)} 分鐘前輸入的，還是同一位病童嗎？<br><button data-stale="y">是，繼續</button><button data-stale="n">清除重填</button></div>`; }
 function patient(){
   P=makePatient(S.in);
-  const src={weight:'實測體重',height:`由身高 ${P.h} cm 推估`,age:'由年齡推估，誤差大'}[P.wSrc], z=P.zone;
-  $('say').innerHTML=P.w==null?'輸入體重。不知道體重就量身高，或點下方色帶':`<b class="n">${num(P.w)} kg</b>　${src}${P.ageSrc==='est'?`，約 ${yearsText(P.ageM)}`:''}${z?`，${z.t}色區`:''}`;
+  const src={weight:'實測體重',height:'身高推估',age:'年齡推估，誤差大'}[P.wSrc], z=P.zone;
+  $('say').innerHTML=P.w==null?'不知道體重：量身高，或點色帶':`<b class="n">${num(P.w)} kg</b>　${src}${P.ageSrc==='est'?`，約 ${yearsText(P.ageM)}`:''}`;
   $('msgs').innerHTML=[...P.err,...P.msgs].map(m=>`<p class="warn">${m}</p>`).join('');
   const b=$('kg');b.style.setProperty('--z',z?`var(--${z.id})`:'var(--field)');b.style.setProperty('--zt',z?(DARKTXT[z.id]||'#101418'):'var(--ink)');
   b.innerHTML=P.w==null?'未輸入體重':`<b>${num(P.w)} kg</b><span>${P.wSrc==='weight'?'實測':'推估'}${P.ageM!=null?`，${yearsText(P.ageM)}`:''}</span>`;
@@ -707,31 +748,32 @@ function patient(){
   mk.style.display=h==null?'none':'';if(h!=null)mk.style.left=`${Math.max(0,Math.min(100,tx(h)/10))}%`;
   const r=$('tapein');r.disabled=P.wSrc==='weight';if(h!=null)r.value=Math.round(h);
 }
+let lastV='';
 function view(){
   const v=S.view, c=CATS.find(x=>x.id===v), m=$('view'); let h='';
   document.body.classList.toggle('home',v==='home');
-  if(v==='home') h=`<h2>第一時間</h2><p class="sub">最先要抽的藥、要拿的管子。完整內容按上方分類</p><div class="cols">${FIRST.map(item).filter(show).map(i=>row(i,1)).join('')}</div>`;
+  const op=v===lastV?[...m.querySelectorAll('details[open]')].map(d=>d.dataset.id):[]; lastV=v;
+  if(v==='home') h=tiles();
   else if(v==='timer') h=timerHTML();
-  else if(v==='find') h=`<h2>搜尋</h2><input class="find" id="find" type="search" placeholder="藥名、商品名或症狀，例如 Bosmin" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
-  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的照 5B，沒寫的急救內容用 2025 最新準則。院前 Midazolam 肌肉注射照新竹縣手冊。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
-  else h=`<h2>${c.t}</h2>${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
-  m.innerHTML=h+'<footer>臨床輔助計算，不取代醫師判斷與線上醫療指導。給藥前請兩人核對藥名、濃度、劑量與途徑。體重與紀錄只留在這台裝置的這個分頁，關閉就消失。</footer>';
+  else if(v==='find') h=`<input class="find" id="find" type="search" placeholder="藥名、商品名或症狀" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
+  else h=`<h2>${c.t}</h2>${c.tip?`<p class="tip">${c.tip}</p>`:''}${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
+  m.innerHTML=h; op.forEach(id=>{const d=m.querySelector(`details[data-id="${CSS.escape(id)}"]`);if(d)d.open=true;});
   if(v==='timer'){drawActs();tick();} if(v==='find')hits();
   document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
 }
 function hits(){
-  const q=S.q.trim().toLowerCase(), o=$('hits'); if(!q){o.innerHTML='<p class="sub">輸入兩個字以上就會列出劑量</p>';return;}
-  const f=CATS.map(c=>[c,c.items.filter(i=>show(i)&&(i.k==='dose'||i.k==='val')&&[i.n,i.r,i.q,i.note,i.rule].join(' ').toLowerCase().includes(q))]).filter(x=>x[1].length);
-  o.innerHTML=f.length?f.map(([c,l])=>`<h3>${c.t}</h3>${l.map(i=>row(i)).join('')}`).join(''):'<p class="sub">找不到。試試學名、商品名或症狀</p>';
+  const q=S.q.trim().toLowerCase(), o=$('hits'); if(!q){o.innerHTML='<p class="sub">例如 Bosmin、Keppra、哮吼</p>';return;}
+  const f=CATS.map(c=>[c,c.items.filter(i=>(!i.when||i.when(P))&&(i.k==='dose'||i.k==='val')&&[i.n,i.r,i.q,i.note,i.rule].join(' ').toLowerCase().includes(q))]).filter(x=>x[1].length);
+  o.innerHTML=f.length?f.map(([c,l])=>`<h3>${c.t}</h3>${l.map(i=>row(i,1)).join('')}`).join(''):'<p class="sub">找不到。試試學名、商品名或症狀</p>';
 }
 function go(v,push=true){
-  if(!['home','timer','find','source'].includes(v)&&!CATS.some(c=>c.id===v)) v='home';
+  if(!['home','timer','find'].includes(v)&&!CATS.some(c=>c.id===v)) v='home';
   S.view=v;save();view(); if(push)try{history.replaceState(null,'','#'+v)}catch{location.hash=v}
-  if(v==='home')scrollTo(0,0); else{const y=$('bar').parentElement===document.body?$('bar').offsetTop:0; if(innerWidth<960)scrollTo(0,$('side').offsetHeight); else scrollTo(0,0);}
+  if(v==='home')scrollTo(0,0); else{scrollTo(0,innerWidth<960?$('right').offsetTop:0);}
   const a=document.querySelector(`.strip [data-go="${v}"]`); if(a&&innerWidth<960){const s=a.parentElement;s.scrollLeft=a.offsetLeft-s.clientWidth/2+a.offsetWidth/2;}
   if(v==='find')$('find').focus({preventScroll:true});
 }
-const seg=()=>document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+const seg=()=>{document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));menu();};
 function setIn(k,v){S.in[k]=v;S.at=Date.now();staleAsked=false;$('stale').innerHTML='';patient();save();view();}
 function clearPt(){S.in={w:'',h:'',y:'',m:''};S.at=0;Object.assign(S.tool,{pat:[0,0,0],gcs:[0,0,0],apgar:[-1,-1,-1,-1,-1],tbsa:''});for(const k in FIELDS)$(FIELDS[k]).value='';$('stale').innerHTML='';patient();save();view();}
 /* ---------- 事件 ---------- */
@@ -746,7 +788,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.go)return go(d.go);
-  if(d.mode){mode=d.mode;try{localStorage.setItem('pedsresus-mode',mode)}catch{}seg();return view();}
+  if(d.mode){mode=d.mode;try{localStorage.setItem('pedsresus-mode',mode)}catch{}seg();const c=CATS.find(x=>x.id===S.view);if(c&&!c.items.some(i=>i.k!=='h'&&show(i)))return go('home');return view();}
   if(b.id==='clear')return clearPt(),$('w').focus();
   if(b.id==='kg'){scrollTo(0,0);return $('w').focus({preventScroll:true});}
   if(d.stale){if(d.stale==='n'){clearPt();$('w').focus();}else{S.at=Date.now();staleAsked=false;$('stale').innerHTML='';save();}return;}
@@ -772,14 +814,19 @@ function keep(b){const y=scrollY,s=b.dataset.tog!=null?`[data-tog="${b.dataset.t
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(C.start&&!C.stop)lock(true);}});
 /* ---------- 啟動 ---------- */
-$('keys').innerHTML=[...CATS.map(c=>[c.id,c.t]),['timer','CPR 計時'],['find','搜尋藥物'],['source','資料來源']].map(([i,t])=>`<button data-go="${i}"${i==='arrest'||i==='timer'?' class="hot"':''}>${t}</button>`).join('');
-$('strip').innerHTML=[['home','首頁'],...CATS.map(c=>[c.id,c.t]),['timer','CPR 計時'],['find','搜尋'],['source','來源']].map(([i,t])=>`<button data-go="${i}">${t}</button>`).join('');
+const HOT=[['arrest','心跳停止'],['timer','CPR 計時']];
+function menu(){ // 這個模式下沒有內容的分類不列
+  const mid=CATS.filter(c=>c.id!=='arrest'&&c.id!=='assess'&&c.items.some(i=>i.k!=='h'&&show(i))).map(c=>[c.id,c.t]), even=mid.length%3===0;
+  const key=c=>([i,t])=>`<button class="${c}" data-go="${i}">${t}</button>`;
+  $('keys').innerHTML=HOT.map(key('hot')).join('')+mid.map(key('')).join('')+key(even?'end':'')(['assess','評估檢傷'])+key(even?'end':'full')(['find','搜尋藥物']);
+  $('strip').innerHTML=[...mid,['assess','評估檢傷']].map(key('')).join('');
+}
 function boot(d){
   const s=d&&d.in?d:ss.get();
   if(s&&s.in){S.in=s.in;S.at=s.at||0;S.view=s.view||'home';S.q=s.q||'';Object.assign(S.tool,s.tool);Object.assign(C,s.cpr,{beat:false});}
   for(const k in FIELDS)$(FIELDS[k]).value=S.in[k]||'';
   tape();seg();patient();const h=location.hash.slice(1);if(h)S.view=h;
-  if(!['home','timer','find','source'].includes(S.view)&&!CATS.some(c=>c.id===S.view))S.view='home';
+  if(!['home','timer','find'].includes(S.view)&&!CATS.some(c=>c.id===S.view))S.view='home';
   view();tick();setInterval(tick,500);
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);

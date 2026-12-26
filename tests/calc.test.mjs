@@ -1,7 +1,7 @@
 // 期望值由來源劑量手算，不呼叫被測程式推出來
 import test from 'node:test'; import assert from 'node:assert/strict'; import vm from 'node:vm'; import {readFileSync} from 'node:fs';
 const c=vm.createContext({}); const src=f=>readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
-vm.runInContext(src('calc.js')+src('data.js')+';globalThis.o={CATS,FIRST,SOURCES,makePatient,dose,ett,lma,igel,sbpMin,maint,burn,infuse,epiMix,fent,weightFromHeight,weightFromAge,zoneOf,num,vol,bloodPerKg}',c);
+vm.runInContext(src('calc.js')+src('data.js')+';globalThis.o={CATS,TILES,SOURCES,makePatient,dose,ett,lma,igel,sbpMin,maint,burn,infuse,epiMix,fent,weightFromHeight,weightFromAge,zoneOf,num,vol,bloodPerKg}',c);
 const o=c.o, items=o.CATS.flatMap(k=>k.items), it=id=>items.find(i=>i.id===id);
 const D=(id,inp)=>{const d=o.dose(o.makePatient(inp),it(id));return [d.amt,d.vol,d.capped]}, F=(id,inp)=>it(id).f(o.makePatient(inp));
 const eq=(a,b)=>assert.deepEqual(JSON.parse(JSON.stringify(a)),b);
@@ -86,5 +86,6 @@ test('數字格式：沒有尾端 0、有前導 0',()=>{eq([o.num(1),o.num(.5),o
 test('每一列都有出處，0.5–150 kg 都不出錯',()=>{
   for(const i of items) if(['dose','val','note'].includes(i.k)) assert.ok(i.src,i.id||i.n);
   for(const q of [{},{w:.5,m:0},{w:3},{w:9},{h:73},{h:118},{y:3},{w:33},{w:60},{w:150,y:17}]){const p=o.makePatient(q);for(const i of items){const s=i.k==='dose'?JSON.stringify(o.dose(p,i)):i.k==='val'?JSON.stringify(i.f(p)):'';assert.ok(!/NaN|undefined|Infinity/.test(s),`${i.id} ${s}`);}}
-  const ids=items.filter(i=>i.id).map(i=>i.id); assert.equal(new Set(ids).size,ids.length); for(const f of o.FIRST) assert.ok(ids.includes(f));
+  const ids=items.filter(i=>i.id).map(i=>i.id); assert.equal(new Set(ids).size,ids.length); for(const f of o.TILES) assert.ok(ids.includes(f[0])&&o.CATS.some(c=>c.id===f[3]));
+  for(const c of o.CATS) for(const g of c.items.filter(i=>i.k==='grp')) for(const [i] of g.m) assert.ok(c.items.some(x=>x.id===i));
 });

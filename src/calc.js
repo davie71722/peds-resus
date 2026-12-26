@@ -76,7 +76,7 @@ function dose(p, o){
   return {rule, amt:`${r(raw)} ${o.u}`, vol:concs.length===1?`${v(concs[0][0])} mL`:null,
           vols:concs.length>1?concs.map(([c,l])=>`${l}：${v(c)} mL`):[], capped, raw};
 }
-const vol3 = v => String(round(v,3));
+const vol3 = v => String(+v.toPrecision(2));
 
 // 新生兒唇邊深度（APLS 新生兒，依體重），不可用管徑×3
 const NEOD=[[.65,5.5],[.85,6],[1.05,6.5],[1.45,7],[1.85,7.5],[2.45,8],[3.15,8.5],[99,9]];
