@@ -156,7 +156,7 @@ function view(){
   if(v==='home') h=`<h2>第一時間</h2><p class="sub">最先要抽的藥、要拿的管子。完整內容按上方分類</p><div class="cols">${FIRST.map(item).filter(show).map(i=>row(i,1)).join('')}</div>`;
   else if(v==='timer') h=timerHTML();
   else if(v==='find') h=`<h2>搜尋</h2><input class="find" id="find" type="search" placeholder="藥名、商品名或症狀，例如 Bosmin" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
-  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的一律照 5B，沒寫的急救內容用 2025 最新準則。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
+  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的照 5B，沒寫的急救內容用 2025 最新準則。院前 Midazolam 肌肉注射照新竹縣手冊。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
   else h=`<h2>${c.t}</h2>${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
   m.innerHTML=h+'<footer>臨床輔助計算，不取代醫師判斷與線上醫療指導。給藥前請兩人核對藥名、濃度、劑量與途徑。體重與紀錄只留在這台裝置的這個分頁，關閉就消失。</footer>';
   if(v==='timer'){drawActs();tick();} if(v==='find')hits();

@@ -1,5 +1,5 @@
 // 離線可用：先用網路（拿到最新劑量），沒網路才用快取。改版時把 V 加 1。
-const V='peds-resus-2', F=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const V='peds-resus-3', F=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('peds-resus')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{

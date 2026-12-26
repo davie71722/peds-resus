@@ -1,4 +1,4 @@
-// 內容資料。每一列都標出處。5B 工作手冊（2025.01）有寫的一律以 5B 為準；5B 沒寫的急救內容用 2025 PALS／APLS。
+// 內容資料。每一列都標出處。5B 工作手冊（2025.01）有寫的以 5B 為準；5B 沒寫的急救內容用 2025 PALS／APLS。例外：院前 Midazolam IM 用竹縣手冊 M7。
 // s: 'ed' 只在急診、'ems' 只在院前、省略為兩者共用
 const D=(id,n,r,o)=>({k:'dose',id,n,r,...o});
 const V=(id,n,r,f,o)=>({k:'val',id,n,r,f,...o});
@@ -102,7 +102,9 @@ const CATS=[
 {id:'seizure',t:'抽搐',q:'癲癇重積 熱痙攣',items:[
   N('先做這三件事',['側躺、暢通呼吸道、給氧','驗血糖，低血糖先矯正','記下開始時間：全身性滿 5 分鐘就當癲癇重積治療'],'5B p14–16'),
   H('第一階段：5–10 分鐘'),
-  D('midIM','Midazolam 肌肉注射','沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',q:'Dormicum Midatin IM'}),
+  V('midEms','Midazolam IM（院前）','大腿外側優先，5 mg/mL',p=>kg(p,w=>{const d=midEms(w);return d?{a:`${vol(d/5)} mL`,b:`${d} mg`}:{a:'未滿 13 kg 不可給',b:'維持氣道，快送'};},'依體重級距'),
+    {rule:'13 至未滿 40 kg 2.5 mg，40 kg 以上 5 mg。滿 5 分鐘未停可同劑量再給 1 次，累積最多 10 mg',src:'竹縣手冊 M7',s:'ems',q:'Dormicum Midatin IM 肌肉注射'}),
+  D('midIM','Midazolam IM（院內）','沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',s:'ed',q:'Dormicum Midatin IM 肌肉注射'}),
   D('lor','Lorazepam','IV，2–5 分鐘慢推',{per:.1,u:'mg',max:4,conc:2,cl:'2 mg/mL',note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16、p90',s:'ed',q:'Ativan Anxicam'}),
   D('midIV','Midazolam','IV',{per:[.1,.2],u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],src:'5B p16、p90',s:'ed',q:'Dormicum Midatin'}),
   D('dzr','Diazepam 肛門給藥','沒有 IV 時',{per:.5,u:'mg',max:10,src:'臺大兒急 2008',s:'ed',q:'Valium stesolid'}),
@@ -242,15 +244,15 @@ function fent(p){ if(p.w==null) return {a:'1–2 mcg/kg'}; const big=p.ageM>144,
 function epiMix(p){ if(p.w==null) return null; const neo=p.ageM!=null&&p.ageM<1&&p.w<=6, ml=Math.min(.1*p.w,10); return {neo,ml,mg:ml/10,hi:neo?.3*p.w:null,times:Math.floor(10/ml+1e-9),small:ml<1}; }
 
 // 首頁「第一時間」順序
-const FIRST=['epi','shock1','shock2','ett','lma','bolus','epiIM','sugar','midIM','ade1','sbp'];
+const FIRST=['epi','shock1','shock2','ett','lma','bolus','epiIM','sugar','midEms','midIM','ade1','sbp'];
 const INFUS=[['Epinephrine',.1,0,5],['Norepinephrine',.05,0,2],['Dopamine',5,1,20],['Dobutamine',5,2.5,40],['Midazolam',1,.4,10],['PGE1',.05,.005,.1],['其他',1,0,1000]];
 
 const SOURCES=[
-  ['5B','新光兒科 5B 工作手冊 第 8 版，2025.01 修訂。5B 有寫的，一律以 5B 為準'],
+  ['5B','新光兒科 5B 工作手冊 第 8 版，2025.01 修訂。5B 有寫的以 5B 為準'],
   ['PALS 2025、NRP 2025','2025 AHA/AAP 小兒高級救命術與新生兒復甦準則，APLS＋PALS 課程的最新依據。補 5B 沒寫的急救流程、電擊能量與急救後照護'],
   ['APLS 2025','兒童心搏過速、心搏過緩治療流程圖，依 2025 AHA 準則整理'],
   ['APLS','APLS＋PALS 中文教材：休克用藥、呼吸道、神經、代謝、毒物、新生兒、技術、評估'],
-  ['竹縣','2026 新竹縣消防局到院前緊急救護作業流程手冊（2026.06）。院前操作與轉送，不含 S8 新生兒、S9 小兒通用流程'],
+  ['竹縣','2026 新竹縣消防局到院前緊急救護作業流程手冊（2026.06）。院前 Midazolam 肌肉注射劑量、院前操作與轉送，不含 S8 新生兒、S9 小兒通用流程'],
   ['小兒非創、小兒創傷、PBLS','PHPLS 訓練教材，2026.07–08'],
   ['TECC 2025','TECC 兒童準則 2025.01，創傷與燒燙傷'],
   ['PED Trauma','小兒創傷病患處理重點，2025.07'],

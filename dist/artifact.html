@@ -267,6 +267,7 @@ function ett(p){
   const c=half(Math.min(3.5+y/4,8)), u=half(Math.min(4+y/4,8));
   return {cuffed:c.toFixed(1),uncuffed:u.toFixed(1),depth:num(c*3)};
 }
+const midEms = w => w<13?null:w<40?2.5:5;                             // 院前 Midazolam IM，竹縣手冊 M7
 // 5B p2 管徑表：[起始月齡, 標籤, ETT, 葉片, 胸管, OG/NG, 導尿管]
 const TUBES=[[0,'新生兒','3.0–4.0','1','12–18','8','6'],[3,'6 個月','3.5–4.0','1','14–22','10','8'],[12,'1–2 歲','4.5','2','16–26','12','10'],
  [36,'3–4 歲','5.0','2','18–30','14','12'],[60,'5 歲','5.5','2','18–30','14','12'],[72,'6 歲','5.5 有囊','2','18–30','14','12'],[84,'7 歲','6.0 有囊','2','18–30','14','12'],
@@ -289,7 +290,7 @@ const infuse = (mcgKgMin,w,mcgPerMl) => mcgKgMin*w*60/mcgPerMl;       // mL/h
 function glucose(p){ const m=p.ageM; if(m<1) return ['D10W',2,0.1]; if(m<12) return ['D10W',5,0.1]; if(m<144) return ['D25W',2,0.25]; return ['D50W',1,0.5]; }
 function burn(w,tbsa){ const t=3*w*tbsa; return {total:t, first8:t/2/8, next16:t/2/16, maint:maint(w)}; }
 
-// 內容資料。每一列都標出處。5B 工作手冊（2025.01）有寫的一律以 5B 為準；5B 沒寫的急救內容用 2025 PALS／APLS。
+// 內容資料。每一列都標出處。5B 工作手冊（2025.01）有寫的以 5B 為準；5B 沒寫的急救內容用 2025 PALS／APLS。例外：院前 Midazolam IM 用竹縣手冊 M7。
 // s: 'ed' 只在急診、'ems' 只在院前、省略為兩者共用
 const D=(id,n,r,o)=>({k:'dose',id,n,r,...o});
 const V=(id,n,r,f,o)=>({k:'val',id,n,r,f,...o});
@@ -393,7 +394,9 @@ const CATS=[
 {id:'seizure',t:'抽搐',q:'癲癇重積 熱痙攣',items:[
   N('先做這三件事',['側躺、暢通呼吸道、給氧','驗血糖，低血糖先矯正','記下開始時間：全身性滿 5 分鐘就當癲癇重積治療'],'5B p14–16'),
   H('第一階段：5–10 分鐘'),
-  D('midIM','Midazolam 肌肉注射','沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',q:'Dormicum Midatin IM'}),
+  V('midEms','Midazolam IM（院前）','大腿外側優先，5 mg/mL',p=>kg(p,w=>{const d=midEms(w);return d?{a:`${vol(d/5)} mL`,b:`${d} mg`}:{a:'未滿 13 kg 不可給',b:'維持氣道，快送'};},'依體重級距'),
+    {rule:'13 至未滿 40 kg 2.5 mg，40 kg 以上 5 mg。滿 5 分鐘未停可同劑量再給 1 次，累積最多 10 mg',src:'竹縣手冊 M7',s:'ems',q:'Dormicum Midatin IM 肌肉注射'}),
+  D('midIM','Midazolam IM（院內）','沒有 IV 時，大腿外側',{per:[.15,.2],u:'mg',max:10,conc:[[5,'5 mg/mL'],[1,'2 mg/2 mL']],note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16',s:'ed',q:'Dormicum Midatin IM 肌肉注射'}),
   D('lor','Lorazepam','IV，2–5 分鐘慢推',{per:.1,u:'mg',max:4,conc:2,cl:'2 mg/mL',note:'觀察 1–2 分鐘無效可再給 1 劑',src:'5B p16、p90',s:'ed',q:'Ativan Anxicam'}),
   D('midIV','Midazolam','IV',{per:[.1,.2],u:'mg',max:10,conc:[[1,'2 mg/2 mL'],[5,'5 mg/mL']],src:'5B p16、p90',s:'ed',q:'Dormicum Midatin'}),
   D('dzr','Diazepam 肛門給藥','沒有 IV 時',{per:.5,u:'mg',max:10,src:'臺大兒急 2008',s:'ed',q:'Valium stesolid'}),
@@ -533,15 +536,15 @@ function fent(p){ if(p.w==null) return {a:'1–2 mcg/kg'}; const big=p.ageM>144,
 function epiMix(p){ if(p.w==null) return null; const neo=p.ageM!=null&&p.ageM<1&&p.w<=6, ml=Math.min(.1*p.w,10); return {neo,ml,mg:ml/10,hi:neo?.3*p.w:null,times:Math.floor(10/ml+1e-9),small:ml<1}; }
 
 // 首頁「第一時間」順序
-const FIRST=['epi','shock1','shock2','ett','lma','bolus','epiIM','sugar','midIM','ade1','sbp'];
+const FIRST=['epi','shock1','shock2','ett','lma','bolus','epiIM','sugar','midEms','midIM','ade1','sbp'];
 const INFUS=[['Epinephrine',.1,0,5],['Norepinephrine',.05,0,2],['Dopamine',5,1,20],['Dobutamine',5,2.5,40],['Midazolam',1,.4,10],['PGE1',.05,.005,.1],['其他',1,0,1000]];
 
 const SOURCES=[
-  ['5B','新光兒科 5B 工作手冊 第 8 版，2025.01 修訂。5B 有寫的，一律以 5B 為準'],
+  ['5B','新光兒科 5B 工作手冊 第 8 版，2025.01 修訂。5B 有寫的以 5B 為準'],
   ['PALS 2025、NRP 2025','2025 AHA/AAP 小兒高級救命術與新生兒復甦準則，APLS＋PALS 課程的最新依據。補 5B 沒寫的急救流程、電擊能量與急救後照護'],
   ['APLS 2025','兒童心搏過速、心搏過緩治療流程圖，依 2025 AHA 準則整理'],
   ['APLS','APLS＋PALS 中文教材：休克用藥、呼吸道、神經、代謝、毒物、新生兒、技術、評估'],
-  ['竹縣','2026 新竹縣消防局到院前緊急救護作業流程手冊（2026.06）。院前操作與轉送，不含 S8 新生兒、S9 小兒通用流程'],
+  ['竹縣','2026 新竹縣消防局到院前緊急救護作業流程手冊（2026.06）。院前 Midazolam 肌肉注射劑量、院前操作與轉送，不含 S8 新生兒、S9 小兒通用流程'],
   ['小兒非創、小兒創傷、PBLS','PHPLS 訓練教材，2026.07–08'],
   ['TECC 2025','TECC 兒童準則 2025.01，創傷與燒燙傷'],
   ['PED Trauma','小兒創傷病患處理重點，2025.07'],
@@ -707,7 +710,7 @@ function view(){
   if(v==='home') h=`<h2>第一時間</h2><p class="sub">最先要抽的藥、要拿的管子。完整內容按上方分類</p><div class="cols">${FIRST.map(item).filter(show).map(i=>row(i,1)).join('')}</div>`;
   else if(v==='timer') h=timerHTML();
   else if(v==='find') h=`<h2>搜尋</h2><input class="find" id="find" type="search" placeholder="藥名、商品名或症狀，例如 Bosmin" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
-  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的一律照 5B，沒寫的急救內容用 2025 最新準則。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
+  else if(v==='source') h=`<h2>資料來源</h2><p class="sub">5B 工作手冊有寫的照 5B，沒寫的急救內容用 2025 最新準則。院前 Midazolam 肌肉注射照新竹縣手冊。每一列下方都標出處</p>${SOURCES.map(s=>`<div class="df"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}`;
   else h=`<h2>${c.t}</h2>${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
   m.innerHTML=h+'<footer>臨床輔助計算，不取代醫師判斷與線上醫療指導。給藥前請兩人核對藥名、濃度、劑量與途徑。體重與紀錄只留在這台裝置的這個分頁，關閉就消失。</footer>';
   if(v==='timer'){drawActs();tick();} if(v==='find')hits();

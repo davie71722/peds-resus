@@ -22,8 +22,11 @@ test('過敏、心律、抽搐',()=>{
   eq(D('sync1',{w:12}),['6–12 J',null,false]); eq(D('lor',{w:20}),['2 mg','1 mL',false]);
   const m=o.dose(o.makePatient({w:20}),it('midIM')); assert.equal(m.amt,'3–4 mg'); eq(m.vols,['5 mg/mL：0.6–0.8 mL','2 mg/2 mL：3–4 mL']);
 });
-test('Midazolam 肌肉注射只有 5B 一種劑量（p16：0.15–0.2 mg/kg，上限 10）',()=>{
-  eq(items.filter(i=>/Midazolam/.test(i.n)&&/肌肉|IM/.test(i.n+i.r)).map(i=>i.id),['midIM']); assert.equal(it('midIM').s,undefined);
+test('Midazolam IM：院前竹縣 M7、院內 5B p16，兩邊不混用',()=>{
+  // 手冊：≥13 且 <40 kg 2.5 mg；≥40 kg 5 mg；<13 kg 不可給。5 mg/mL
+  for(const [w,a,b] of [[13,'0.5 mL','2.5 mg'],[18,'0.5 mL','2.5 mg'],[39.9,'0.5 mL','2.5 mg'],[40,'1 mL','5 mg'],[70,'1 mL','5 mg']]) eq(F('midEms',{w}),{a,b});
+  for(const w of [3,10,12.9]) assert.match(F('midEms',{w}).a,/不可給/);
+  assert.equal(it('midEms').s,'ems'); assert.equal(it('midIM').s,'ed');
   const m=o.dose(o.makePatient({w:70,y:17}),it('midIM')); assert.equal(m.amt,'10 mg'); assert.equal(m.capped,true);
 });
 test('CPR Epinephrine 稀釋（5B p95）',()=>{
