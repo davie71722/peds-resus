@@ -1,11 +1,9 @@
 @font-face{font-family:"Barlow SC";font-weight:500;font-display:swap;src:url(data:font/woff2;base64,%%F500%%) format("woff2")}
 @font-face{font-family:"Barlow SC";font-weight:700;font-display:swap;src:url(data:font/woff2;base64,%%F700%%) format("woff2")}
-:root{color-scheme:light dark;--bg:#fff;--ink:#101418;--mut:#4d565f;--line:#d5dade;--field:#eef0f2;--press:#dfe3e6;--inv:#101418;--invt:#fff;
+:root{color-scheme:light;--bg:#fff;--ink:#0b0e11;--mut:#3b444c;--line:#bcc4cb;--field:#e8ecef;--press:#d3d9de;--inv:#0b0e11;--invt:#fff;
 --grey:#b4bac0;--pink:#f5a3c4;--red:#dc3440;--purple:#7a53a8;--yellow:#ffd31c;--white:#fff;--blue:#2c74c4;--orange:#f3852a;--green:#35994f;
 --num:"Barlow SC","Arial Narrow",sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0f12;--ink:#f1f4f6;--mut:#a9b3bc;--line:#2c343b;--field:#1b2127;--press:#2a323a;--inv:#f1f4f6;--invt:#0c0f12}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c0f12;--ink:#f1f4f6;--mut:#a9b3bc;--line:#2c343b;--field:#1b2127;--press:#2a323a;--inv:#f1f4f6;--invt:#0c0f12}
-:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
@@ -19,7 +17,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding-left:1.15em}
 /* 輸入區 */
 .pt{padding:10px 16px 0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-h1{font-size:18px;font-weight:800;line-height:1.2}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .seg{display:flex;background:var(--field);border-radius:8px;padding:3px}
 .seg button{min-height:38px;padding:4px 12px;background:none;border-radius:6px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--inv);color:var(--invt);font-weight:700}
@@ -35,6 +33,11 @@ h1{font-size:18px;font-weight:800;line-height:1.2}
 .warn button{background:var(--bg);color:var(--ink);min-height:44px;margin:8px 8px 0 0}
 
 /* 急救尺 */
+.tape .t span,.tape .t b{position:absolute;transform:translateX(-50%);pointer-events:none;font-family:var(--num)}
+.tape .t span{top:14px;white-space:nowrap;font-size:14px;font-weight:700;color:#101418;background:rgba(255,255,255,.82);border-radius:3px;padding:0 4px;line-height:1.25}
+.tape .t b{bottom:2px;font-size:23px;white-space:nowrap;line-height:1;font-weight:700}
+.tape .mk{position:absolute;top:0;bottom:0;width:0;border-left:4px solid #101418;margin-left:-2px;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.tape .t small{font-size:14px}
 .tape{position:relative;height:66px;margin:10px -16px 0;border-block:2px solid var(--ink);background:var(--bg);overflow:hidden}
 #tapeart{height:100%}.tape svg{display:block;width:100%;height:100%}
 .tape input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
@@ -144,19 +147,69 @@ ol.st{padding-left:1.4em;margin:0}ol.st li{padding:5px 0;font-size:15.5px}
 #dock{display:none}
 #foot{color:var(--mut);font-size:13.5px;line-height:1.5;padding:6px 16px 28px}
 
-@media(min-width:960px){
- body{display:grid;grid-template-columns:420px minmax(0,1fr);align-items:start;max-width:1320px;margin-inline:auto}
- .side{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding-bottom:16px;border-right:2px solid var(--ink);min-height:100vh}
- .strip{display:none}.home .bar{display:none}main{padding:20px 32px 30px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#foot{grid-column:2;padding:0 32px 30px}
- .cols{columns:2;column-gap:40px}.cols>*{break-inside:avoid}.cols>h3{break-after:avoid}.row .am{max-width:230px}.keys{padding-top:12px}
- html{scroll-padding-top:70px}
-}
-@media(max-width:959px){
- body{display:flex;flex-direction:column}.side{display:contents}.pt{order:1}#right{order:2}.keys{order:3}#foot{order:4}
+/* ---------- 手機、平板 ---------- */
+.tiles .bx,.keys .bx,#fs{display:none}
+#cpr{display:none;padding:12px 16px 26px}
+.act button b,.act button .s{display:block}.act button b{font-weight:700}.act button .s{font-size:14.5px;font-weight:500;color:var(--mut)}.act .due .s{color:var(--invt)}
+.act [hidden]{display:none!important}
+.clk p{border-radius:8px}.clk .over{background:var(--inv);color:var(--invt);padding:0 10px}.clk .over span{color:var(--invt)}.clk .over b{font:800 46px/64px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.06em}
+.fld.end{margin:12px 0 0;grid-column:auto}.log .none{display:block}
+@media not all and (min-width:1000px) and (min-height:600px){
+ body{display:flex;flex-direction:column}.side,#right{display:contents}.pt{order:1}.bar{order:2}main,#cpr{order:3}.keys{order:4}#foot{order:5}
+ .v-timer #cpr{display:block}.v-timer main{display:none}
  #dock{display:grid;grid-template-columns:1fr 1.7fr 1.7fr 1fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--ink);padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
  #dock button{min-height:50px;padding:4px;font-size:16px;font-weight:700}#dock .hot{background:var(--inv);color:var(--invt);font-size:18px}
  #dock [aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}#dock .hot[aria-current=true]{box-shadow:inset 0 0 0 2px var(--inv),inset 0 0 0 4px var(--invt)}
  .keys .hot,.keys [data-go=find]{display:none}.keys .end{grid-column:span 6}#foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  .home .bar{display:none}.home.cpr .bar{display:block}.home .strip{display:none}body:not(.home) .keys{display:none}.home main{padding:4px 16px 10px}
+ .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(min-width:640px) and (max-width:999px){.tiles .bx{display:flex}#view .tiles{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}}
+@media(min-width:760px) and (max-width:999px){.cols{columns:2;column-gap:32px}.cols>*{break-inside:avoid}.cols>h3{break-after:avoid}}
+
+/* ---------- 電腦、投影：左半計時，右半劑量 ----------
+   以 1920×1080 為設計稿，U 是設計稿上的 1 px，隨螢幕等比縮放。50 吋螢幕上 24U 約 1.4 公分高 */
+@media (min-width:1000px) and (min-height:600px){
+ :root{--u:max(.56px,min(calc(100vw/1920),calc(100vh/1080)))}
+ html,body{height:100%;overflow:hidden}
+ body{display:grid;grid-template:"cpr pt" auto "cpr keys" auto "cpr view" minmax(0,1fr) "cpr foot" auto/50% 50%;font-size:26U;line-height:1.4}
+ .side,#right{display:contents}.bar,#dock{display:none}
+ button{border-radius:12U;min-height:0}
+ #fs:not([hidden]),.keys .bx{display:block}.tiles .bx{display:flex}
+ /* 左：計時 */
+ #cpr{grid-area:cpr;display:grid;grid-template:auto auto minmax(0,1fr) 128U/minmax(0,1fr) 176U;gap:14U;min-height:0;padding:16U 28U;border-right:4U solid var(--ink)}
+ #cpr h2,#cpr h3{display:none}
+ .clk,.ctl,.act,#cpmsg{grid-column:1/-1}.clk{gap:0 24U;margin:0}.clk span{font-size:30U;font-weight:700}.clk b{font-size:172U;line-height:166U}.clk .over b{font-size:128U;line-height:166U}.clk p{border-radius:14U}.clk .over{padding:0 14U}
+ .prog{height:22U;margin-top:12U;border-radius:8U}
+ .ctl{gap:12U;margin:0}.ctl button{min-height:76U;font-size:32U}.ctl .go{font-size:42U}
+ .act{min-height:0;grid-auto-rows:minmax(0,1fr);gap:12U}
+ .act button{min-height:0;padding:0 20U;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+ .act button b{font-size:30U;line-height:1.15}.act button .n{font-size:47U;line-height:1.08}.act small{font-size:31U}.act button .s{font-size:25U;line-height:1.15}
+ .log{overflow-y:auto;border-top:2U solid var(--line)}.log li{grid-template-columns:136U 96U 1fr;padding:5U 0;border-bottom-width:1px;font-size:26U;line-height:1.25}.log .n{font-size:28U}
+ .fld.end{margin:0;gap:10U;flex-direction:column;flex-wrap:nowrap}.fld.end button{flex:1;padding:4U;font-size:25U;line-height:1.15}#cpmsg{font-size:24U}#cpmsg:empty{display:none}
+ /* 右上：輸入 */
+ .pt{grid-area:pt;display:grid;grid-template-columns:minmax(0,1fr) auto 116U;gap:0 14U;padding:14U 28U 0}
+ .top{grid-area:1/2/2/4;margin:0;gap:10U}.seg{border-radius:12U;padding:4U}.seg button{min-height:0;height:50U;padding:0 18U;border-radius:9U;font-size:26U}#fs{height:58U;padding:0 18U;font-size:26U}
+ .say{display:contents}.say p{grid-area:1/1;align-self:center;font-size:26U;line-height:1.2}.say b{font-size:36U}#clear{grid-area:2/3;align-self:end;height:80U;padding:0;font-size:28U;font-weight:700}
+ .in{grid-area:2/1/3/3;grid-template-columns:1.6fr 1.3fr .9fr .9fr;gap:14U;margin-top:6U}.in label{font-size:26U;font-weight:700;line-height:1.3}
+ .in input,.in .w input{height:80U;border-width:4U;border-radius:12U;font-size:56U;margin:2U 0 0}.in .w input{border-width:6U;font-size:66U}.in input::placeholder{font-size:36U}
+ #stale,#msgs{grid-column:1/-1}.warn{font-size:26U;padding:10U 16U;margin:10U 0 0;border-radius:12U}.warn button{min-height:0;height:52U;margin:8U 10U 0 0;padding:0 20U}
+ .tape{grid-column:1/-1;height:80U;margin:12U -28U 0;border-width:3U}.tape .t span{top:12U;font-size:24U;line-height:1.2;padding:0 6U}.tape .t b{font-size:34U;bottom:1U}.tape .t small{font-size:24U}
+ /* 右中：分類 */
+ .keys{grid-area:keys;grid-template-columns:repeat(8,minmax(0,1fr));gap:7U;padding:12U 28U 10U}
+ .keys button,.keys .hot,.keys .end,.keys .full{grid-column:auto;min-height:0;height:52U;padding:0;font-size:24U;white-space:nowrap}.keys [data-go=timer]{display:none}
+ .keys button[aria-current=true]{box-shadow:inset 0 0 0 4U var(--ink)}
+ /* 右下：數字或分類內容 */
+ main{grid-area:view;overflow-y:auto;padding:0 28U 14U}
+ .vit{padding:3U;margin-bottom:8U;border-width:3U;border-radius:12U}.cells span,.cells small{font-size:26U}.cells strong{font-size:48U}.cells .lg{font-size:40U}.cells strong.tx{font-size:32U}.cells small{font-size:28U}.cells>div{padding:10U 14U;border-radius:12U}.cells{gap:10U}.cells.four>div{padding:2U;display:flex;justify-content:center;align-items:baseline;gap:10U}.cells.four strong{font-size:40U}.cells.four span{font-size:25U}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8U}.tiles button{padding:7U 14U;min-height:106U;gap:0 12U}
+ .tiles button>span{font-size:24U}.tiles b{font-size:32U;margin-right:8U}.tiles strong{font-size:50U}.tiles .lg{font-size:42U}.tiles strong.tx{font-size:32U}.tiles small{font-size:25U;line-height:1.15}em{font-size:24U;border-radius:7U;padding:1U 10U}
+ main>h2{font-size:42U}.tip{font-size:30U;margin:2U 0 6U}h3{font-size:30U;margin-top:26U;padding-bottom:6U;border-width:3U}
+ .row summary,.row .flat{grid-template-columns:minmax(0,1fr) auto 22U;gap:3U 18U;padding:14U 0}.row summary::after{width:14U;height:14U;border-width:0 4U 4U 0}
+ .row .nm b,.grp .nm b{font-size:34U}.row.note .nm b{font-size:30U}.row .nm span{font-size:26U}.row .nm i{font-size:24U}
+ .row .am strong{font-size:58U}.row .am strong.tx{font-size:38U}.row .am span{font-size:30U}.row .am{max-width:560U}.row ul{font-size:28U;padding-bottom:16U}.pre{font-size:28U}.how,.sub,.out{font-size:28U}
+ .out strong{font-size:52U}.tool{padding:16U 0}.tool>b{font-size:34U}.lg{font-size:28U}.pick{gap:10U}.pick button{font-size:27U;padding:12U 16U}.pick .n{font-size:34U}
+ table{font-size:28U}th{font-size:26U}td{font-size:32U}ol.st li{font-size:28U}.fld label{font-size:26U}.fld input,.fld select{height:74U;font-size:36U;border-radius:12U}.find{height:80U;font-size:34U;border-radius:12U;border-width:4U}
+ #foot{grid-area:foot;font-size:max(13px,21U);padding:3U 28U 7U;line-height:1.3}
 }
 @media(prefers-reduced-motion:no-preference){.tape .mk{transition:transform .25s ease-out}}

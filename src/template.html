@@ -8,18 +8,15 @@
 %%HEAD%%
 <style>
 %%CSS%%
-.tape .t span,.tape .t b{position:absolute;transform:translateX(-50%);pointer-events:none;font-family:var(--num)}
-.tape .t span{top:14px;white-space:nowrap;font-size:14px;font-weight:700;color:#101418;background:rgba(255,255,255,.82);border-radius:3px;padding:0 4px;line-height:1.25}
-.tape .t b{bottom:2px;font-size:23px;white-space:nowrap;line-height:1;font-weight:700}
-.tape .mk{position:absolute;top:0;bottom:0;width:0;border-left:4px solid #101418;margin-left:-2px;box-shadow:0 0 0 2px #fff;pointer-events:none}
-.tape .t small{font-size:14px}
 </style>
 </head>
 <body class="home">
 <div class="side" id="side">
 <header class="pt">
   <div class="top"><h1>兒科急救尺</h1>
-    <div class="seg" role="group" aria-label="顯示範圍"><button data-mode="ems">院前</button><button data-mode="ed">急診</button></div></div>
+    <div class="seg" role="group" aria-label="畫面亮度"><button data-th="day">日間</button><button data-th="night">夜間</button></div>
+    <div class="seg" role="group" aria-label="顯示範圍"><button data-mode="ems">院前</button><button data-mode="ed">急診</button></div>
+    <button id="fs" hidden>全螢幕</button></div>
   <div id="stale"></div>
   <div class="in">
     <label class="w">體重 kg<input id="w" inputmode="decimal" autocomplete="off" placeholder="kg"></label>
@@ -33,6 +30,7 @@
 </header>
 <nav class="keys" id="keys" aria-label="分類"></nav>
 </div>
+<section id="cpr" aria-label="CPR 計時"></section>
 <div id="right">
 <div class="bar" id="bar"><div class="l"><button class="kg" id="kg"></button><button class="run" id="run" data-go="timer" hidden></button></div><nav class="strip" id="strip" aria-label="分類"></nav></div>
 <main id="view"></main>

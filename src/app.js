@@ -4,6 +4,15 @@ const ss={get(){try{return JSON.parse(sessionStorage.getItem('pedsresus')||'null
 const S={in:{w:'',h:'',y:'',m:''},at:0,view:'home',q:'',tool:{pat:[0,0,0],gcs:[0,0,0],apgar:[-1,-1,-1,-1,-1],tbsa:'',inf:0,dose:'',mg:'',ml:''},cpr:{start:0,stop:0,cyc:0,log:[],beat:false}};
 let mode='ems', P=makePatient({}), staleAsked=false;
 try{if(localStorage.getItem('pedsresus-mode')==='ed')mode='ed'}catch{}
+let theme='day';
+try{if(localStorage.getItem('pedsresus-theme')==='night')theme='night'}catch{}
+function paint(){ // 日間為預設，選過夜間會記住
+  document.documentElement.dataset.theme=theme==='night'?'dark':'light';
+  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===theme));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='night'?'#0c0f12':'#ffffff');
+}
+paint();
+const BOARD=matchMedia('(min-width:1000px) and (min-height:600px)'); // 電腦與投影：左計時、右劑量
 const save=()=>ss.set(S);
 const FIELDS={w:'w',h:'h',y:'ageY',m:'ageM'};
 const show=i=>(!i.s||i.s===mode)&&(!i.when||i.when(P));
@@ -58,10 +67,10 @@ function render(items){
 function tiles(){
   const vr=P.ageM==null?null:vitalRow(P.ageM);
   return (vr?`<button class="vit" data-go="assess">${cells([['心跳',vr[2]],['呼吸',vr[3]],['收縮壓',vr[4]],['低血壓',`<${sbpMin(P.ageM)}`]].map(([a,b])=>`<div><span>${a}</span><strong>${esc(b)}</strong></div>`),'four')}</button>`:'')
-    +`<div class="tiles">${TILES.map(([id,t,d,c])=>[item(id),t,d,c]).filter(x=>show(x[0])).map(([i,t,d,c])=>{const v=val(i); let sub=v.sub;
+    +`<div class="tiles">${TILES.map(([id,t,d,c,x])=>[item(id),t,d,c,x]).filter(x=>show(x[0])).map(([i,t,d,c,x])=>{const v=val(i); let sub=v.sub;
       if(i.id==='shock1'){const n=val(item('shock2'));sub=[`第 2 次 ${n.big}`];}
       if(i.id==='ett'&&!v.off) sub=[v.sub[0].replace('有囊，固定','深').replace('無囊，唇邊','深')], d=v.sub[0].startsWith('無囊')?'無囊':'有囊';
-      return `<button data-go="${c}" data-id="${i.id}"><span><b>${t}</b>${d}</span><strong class="${cls(v)}">${v.big}</strong>${sub.slice(0,2).map(x=>`<small>${x.replace('：',' ')}</small>`).join('')}${v.cap?'<em>已達上限</em>':''}</button>`;}).join('')}</div>`;
+      return `<button${x?' class="bx"':''} data-go="${c}" data-id="${i.id}"><span><b>${t}</b>${d}</span><strong class="${cls(v)}">${v.big}</strong>${sub.slice(0,2).map(x=>`<small>${x.replace('：',' ')}</small>`).join('')}${v.cap?'<em>已達上限</em>':''}</button>`;}).join('')}</div>`;
 }
 /* ---------- 小工具 ---------- */
 const pick=(t,g,opts,c)=>`<div class="pick ${c||''}">${opts.map(([v,l])=>`<button data-pick="${t}" data-g="${g}" data-v="${v}" aria-pressed="${S.tool[t][g]===v}">${l}</button>`).join('')}</div>`;
@@ -129,14 +138,21 @@ function acts(){
 function timerHTML(){
   return `<h2>CPR 計時與紀錄</h2>
   <div class="clk"><p><span>總時間</span><b id="tt">00:00</b></p><p><span>距離換手</span><b id="tc">02:00</b></p><div class="prog"><i id="tp"></i></div></div>
-  <div class="ctl"><button class="go" data-cpr="${C.start&&!C.stop?'stop':'start'}">${C.start&&!C.stop?'停止':C.start?'重新開始':'開始 CPR'}</button><button data-cpr="beat" aria-pressed="${C.beat}">${C.beat?'關節拍':'節拍 110'}</button><button data-cpr="undo">復原</button></div>
-  <div class="act" id="acts"></div><h3>紀錄</h3><ul class="log" id="log"></ul><div class="fld" style="margin-top:12px"><button data-cpr="copy">複製紀錄</button><button data-cpr="wipe">清除紀錄</button></div><p id="cpmsg" class="how" aria-live="polite"></p>`;
+  <div class="ctl"><button class="go" data-cpr="${C.start&&!C.stop?'stop':'start'}">${C.start&&!C.stop?'停止':C.start?'繼續 CPR':'開始 CPR'}</button><button data-cpr="beat" aria-pressed="${C.beat}">${C.beat?'關節拍':'節拍 110'}</button><button data-cpr="undo">復原</button></div>
+  <div class="act" id="acts"></div><h3>紀錄</h3><ul class="log" id="log"></ul><div class="fld end"><button data-cpr="copy">複製紀錄</button><button data-cpr="wipe">清除紀錄</button></div><p id="cpmsg" class="how" aria-live="polite"></p>`;
 }
-function drawActs(){ if($('acts')) $('acts').innerHTML=acts().map(a=>`<button data-act="${a[0]}"${a[4]?' class="due"':''}>${a[1]}${a[2]?`<br><span class="n">${a[2]}</span>`:''}<span>${a[3]}</span></button>`).join('');
-  if($('log')) $('log').innerHTML=C.log.length?[...C.log].reverse().map(l=>`<li><span class="n">${clock(l.at)}</span><span class="n">${mmss(l.at-C.start)}</span><span>${esc(l.t)}</span></li>`).join(''):'<li style="display:block">按「開始 CPR」後，每次按鍵都會記下時間</li>'; }
+const put=(el,h)=>{if(el.innerHTML!==h)el.innerHTML=h;};
+// 按鈕元素保持不動，只更新裡面的字；否則按住時剛好重畫，那一下就不會被記錄
+function drawActs(){
+  const el=$('acts'), a=acts();
+  if(!el.children.length) el.innerHTML=a.map(x=>`<button data-act="${x[0]}"><b></b><span class="n"></span><span class="s"></span></button>`).join('');
+  a.forEach((x,k)=>{const b=el.children[k];b.classList.toggle('due',!!x[4]);[x[1],x[2],x[3]].forEach((t,m)=>{const c=b.children[m],h=String(t||'');put(c,h);c.hidden=!h;});});
+}
+function drawLog(){ $('log').innerHTML=C.log.length?[...C.log].reverse().map(l=>`<li><span class="n">${clock(l.at)}</span><span class="n">${mmss(l.at-C.start)}</span><span>${esc(l.t)}</span></li>`).join(''):'<li class="none">按「開始 CPR」後，每次按鍵都會記下時間</li>'; }
+function timerUI(){ $('cpr').innerHTML=timerHTML(); drawActs(); drawLog(); tick(); }
 function tick(){
   const run=C.start&&!C.stop, el=C.start?(C.stop||Date.now())-C.start:0, left=run?120000-(Date.now()-C.cyc):120000;
-  if($('tt')){$('tt').textContent=mmss(el);$('tc').textContent=left>=0?mmss(left+999):'換手';$('tp').style.width=`${Math.min(100,(1-left/120000)*100)}%`;drawActs();}
+  $('tt').textContent=mmss(el);$('tc').textContent=left>=0?mmss(left+999):'換手';$('tc').parentElement.classList.toggle('over',left<0);$('tp').style.width=`${Math.min(100,(1-left/120000)*100)}%`;drawActs();
   $('run').hidden=!run;document.body.classList.toggle('cpr',!!run); if(run)$('run').textContent=`CPR ${mmss(el)}`;
   if(run&&left<=0&&warned!==C.cyc){warned=C.cyc;if(ac)for(let i=0;i<3;i++)tone(1400,ac.currentTime+i*.22,.16,.8);try{navigator.vibrate?.([250,120,250])}catch{}}
   if(P.w!=null&&!staleAsked&&!run&&S.at&&Date.now()-S.at>1800000){staleAsked=true;stale();}
@@ -154,19 +170,19 @@ function patient(){
   const h=P.wSrc==='height'?P.h:P.w!=null?heightFromWeight(P.w):null, mk=$('mk');
   mk.style.display=h==null?'none':'';if(h!=null)mk.style.left=`${Math.max(0,Math.min(100,tx(h)/10))}%`;
   const r=$('tapein');r.disabled=P.wSrc==='weight';if(h!=null)r.value=Math.round(h);
+  if($('acts'))drawActs();
 }
 let lastV='';
 function view(){
   const v=S.view, c=CATS.find(x=>x.id===v), m=$('view'); let h='';
-  document.body.classList.toggle('home',v==='home');
+  document.body.classList.toggle('home',v==='home');document.body.classList.toggle('v-timer',v==='timer');
   const op=v===lastV?[...m.querySelectorAll('details[open]')].map(d=>d.dataset.id):[]; lastV=v;
-  if(v==='home') h=tiles();
-  else if(v==='timer') h=timerHTML();
+  if(v==='home'||v==='timer') h=tiles();
   else if(v==='find') h=`<input class="find" id="find" type="search" placeholder="藥名、商品名或症狀" autocomplete="off" value="${esc(S.q)}" aria-label="搜尋藥名"><div id="hits"></div>`;
   else h=`<h2>${c.t}</h2>${c.tip?`<p class="tip">${c.tip}</p>`:''}${c.id==='neo'&&P.w>6?`<p class="warn">目前體重 ${num(P.w)} kg，不是剛出生的新生兒。這一頁只適用出生時復甦</p>`:''}<div class="cols">${render(c.items)}</div>`;
   m.innerHTML=h; op.forEach(id=>{const d=m.querySelector(`details[data-id="${CSS.escape(id)}"]`);if(d)d.open=true;});
-  if(v==='timer'){drawActs();tick();} if(v==='find')hits();
-  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));
+  if(v==='find')hits();
+  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(BOARD.matches&&v==='timer'?'home':v)));
 }
 function hits(){
   const q=S.q.trim().toLowerCase(), o=$('hits'); if(!q){o.innerHTML='<p class="sub">例如 Bosmin、Keppra、哮吼</p>';return;}
@@ -176,8 +192,8 @@ function hits(){
 function go(v,push=true){
   if(!['home','timer','find'].includes(v)&&!CATS.some(c=>c.id===v)) v='home';
   S.view=v;save();view(); if(push)try{history.replaceState(null,'','#'+v)}catch{location.hash=v}
-  if(v==='home')scrollTo(0,0); else{scrollTo(0,innerWidth<960?$('right').offsetTop:0);}
-  const a=document.querySelector(`.strip [data-go="${v}"]`); if(a&&innerWidth<960){const s=a.parentElement;s.scrollLeft=a.offsetLeft-s.clientWidth/2+a.offsetWidth/2;}
+  $('view').scrollTop=0; scrollTo(0,BOARD.matches||v==='home'?0:document.querySelector('.pt').offsetHeight);
+  const a=document.querySelector(`.strip [data-go="${v}"]`); if(a&&!BOARD.matches){const s=a.parentElement;s.scrollLeft=a.offsetLeft-s.clientWidth/2+a.offsetWidth/2;}
   if(v==='find')$('find').focus({preventScroll:true});
 }
 const seg=()=>{document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));menu();};
@@ -196,6 +212,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.go)return go(d.go);
   if(d.mode){mode=d.mode;try{localStorage.setItem('pedsresus-mode',mode)}catch{}seg();const c=CATS.find(x=>x.id===S.view);if(c&&!c.items.some(i=>i.k!=='h'&&show(i)))return go('home');return view();}
+  if(d.th){theme=d.th;try{localStorage.setItem('pedsresus-theme',theme)}catch{}return paint();}
+  if(b.id==='fs'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}return;}
   if(b.id==='clear')return clearPt(),$('w').focus();
   if(b.id==='kg'){scrollTo(0,0);return $('w').focus({preventScroll:true});}
   if(d.stale){if(d.stale==='n'){clearPt();$('w').focus();}else{S.at=Date.now();staleAsked=false;$('stale').innerHTML='';save();}return;}
@@ -209,15 +227,17 @@ document.addEventListener('click',e=>{
     if(c==='wipe'){if(!d.sure){d.sure=1;b.textContent='再按一次確定清除';return;}Object.assign(C,{start:0,stop:0,cyc:0,log:[]});beat(false);lock(false);}
     if(c==='copy'){const t=`兒科急救紀錄 ${new Date(C.start||Date.now()).toLocaleDateString('zh-TW')}\n體重 ${P.w==null?'未輸入':`${num(P.w)} kg（${P.wSrc==='weight'?'實測':'推估'}）`}\n`+C.log.map(l=>`${clock(l.at)}  ${mmss(l.at-C.start)}  ${l.t}`).join('\n');
       const ok=()=>$('cpmsg').textContent='已複製，可貼到救護紀錄表或病歷',no=()=>$('cpmsg').textContent='這個瀏覽器不允許複製，請截圖保存';try{navigator.clipboard.writeText(t).then(ok,no)}catch{no()}return;}
-    save();view();return tick();}
+    save();return timerUI();}
   if(d.act){if(!C.start||C.stop){audio();if(!C.start){C.log=[];C.start=Date.now();add('go','開始 CPR');}C.stop=0;C.cyc=C.cyc||Date.now();lock(true);}
     const [n,id]=shocks(),am=cnt('amio');
     ({epi:()=>add('epi',`Epinephrine 第 ${cnt('epi')+1} 劑 ${dtext('epi')}`),shock:()=>{add('shock',`第 ${n} 次去顫 ${dtext(id)}`);C.cyc=Date.now();},rhythm:()=>{add('rhythm','換手、檢查心律');C.cyc=Date.now();},
       amio:()=>add('amio',`Amiodarone 第 ${am+1} 劑 ${dtext(am?'amio2':'amio1')}`),line:()=>add('line','建立 IV/IO'),air:()=>add('air','建立氣道'),sugar:()=>add('sugar','驗血糖或給葡萄糖'),
       rosc:()=>{add('rosc','恢復自發性循環 ROSC');C.stop=Date.now();beat(false);lock(false);}})[d.act]();
-    save();view();return tick();}
+    save();$('cpr').querySelector('.ctl .go').dataset.cpr===(C.start&&!C.stop?'stop':'start')?(drawActs(),drawLog(),tick()):timerUI();return;}
 });
-function keep(b){const y=scrollY,s=b.dataset.tog!=null?`[data-tog="${b.dataset.tog}"]`:`[data-pick="${b.dataset.pick}"][data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`;view();scrollTo(0,y);document.querySelector(s)?.focus({preventScroll:true});}
+function keep(b){const y=scrollY,my=$('view').scrollTop,s=b.dataset.tog!=null?`[data-tog="${b.dataset.tog}"]`:`[data-pick="${b.dataset.pick}"][data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`;view();scrollTo(0,y);$('view').scrollTop=my;document.querySelector(s)?.focus({preventScroll:true});}
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';});
+BOARD.addEventListener?.('change',()=>view());
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(C.start&&!C.stop)lock(true);}});
 /* ---------- 啟動 ---------- */
@@ -225,16 +245,17 @@ const HOT=[['arrest','心跳停止'],['timer','CPR 計時']];
 function menu(){ // 這個模式下沒有內容的分類不列
   const mid=CATS.filter(c=>c.id!=='arrest'&&c.id!=='assess'&&c.items.some(i=>i.k!=='h'&&show(i))).map(c=>[c.id,c.t]), even=mid.length%3===0;
   const key=c=>([i,t])=>`<button class="${c}" data-go="${i}">${t}</button>`;
-  $('keys').innerHTML=HOT.map(key('hot')).join('')+mid.map(key('')).join('')+key(even?'end':'')(['assess','評估檢傷'])+key(even?'end':'full')(['find','搜尋藥物']);
+  $('keys').innerHTML=key('bx')(['home','常用'])+HOT.map(key('hot')).join('')+mid.map(key('')).join('')+key(even?'end':'')(['assess','評估檢傷'])+key(even?'end':'full')(['find','搜尋藥物']);
   $('strip').innerHTML=[...mid,['assess','評估檢傷']].map(key('')).join('');
 }
 function boot(d){
   const s=d&&d.in?d:ss.get();
   if(s&&s.in){S.in=s.in;S.at=s.at||0;S.view=s.view||'home';S.q=s.q||'';Object.assign(S.tool,s.tool);Object.assign(C,s.cpr,{beat:false});}
   for(const k in FIELDS)$(FIELDS[k]).value=S.in[k]||'';
-  tape();seg();patient();const h=location.hash.slice(1);if(h)S.view=h;
+  $('fs').hidden=!document.fullscreenEnabled;
+  tape();seg();paint();patient();const h=location.hash.slice(1);if(h)S.view=h;
   if(!['home','timer','find'].includes(S.view)&&!CATS.some(c=>c.id===S.view))S.view='home';
-  view();tick();setInterval(tick,500);
+  timerUI();view();setInterval(tick,500);
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 window.PED={S,makePatient,dose,get P(){return P}};

@@ -2,7 +2,8 @@
 import vm from 'node:vm';
 import {readFileSync as r, writeFileSync as w, mkdirSync} from 'node:fs';
 const s=f=>r(new URL('src/'+f,import.meta.url),'utf8'), b=f=>r(new URL('src/'+f,import.meta.url)).toString('base64');
-const css=s('style.css').replace('%%F500%%',()=>b('barlow-semi-condensed-latin-500-normal.woff2')).replace('%%F700%%',()=>b('barlow-semi-condensed-latin-700-normal.woff2'));
+// 樣式裡的 24U 代表投影設計稿（1920×1080）上的 24 px
+const css=s('style.css').replace(/(?<![\w#-])(-?\d*\.?\d+)U\b/g,'calc($1*var(--u))').replace('%%F500%%',()=>b('barlow-semi-condensed-latin-500-normal.woff2')).replace('%%F700%%',()=>b('barlow-semi-condensed-latin-700-normal.woff2'));
 const js=['calc.js','data.js','app.js'].map(s).join('\n');
 const page=head=>s('template.html').replace('%%HEAD%%',()=>head).replace('%%CSS%%',()=>css).replace('%%JS%%',()=>js);
 const head='<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="theme-color" content="#101418">';

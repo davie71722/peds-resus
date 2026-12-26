@@ -113,7 +113,7 @@ const CATS=[
   V('epiIA','Epinephrine 持續輸注','對 IM 與輸液無效',p=>drip(p,.6,'0.1'),{rule:'0.1–1 mcg/kg/min。0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min',src:'劑量 5B p95，泡法 APLS',s:'ed',q:'腎上腺素 升壓'}),
   N('同時處理',['平躺抬腳，呼吸困難可坐起；高濃度氧氣','喘鳴或聲音沙啞：及早準備插管，備小半號','哮鳴：加支氣管擴張劑噴霧'],'APLS 休克用藥、小兒非創 2026.08'),
 ]},
-{id:'metab',t:'低血糖代謝',q:'低血糖 DKA 高血鉀 IICP',tip:'意識不好先驗血糖',items:[
+{id:'metab',t:'血糖代謝',q:'低血糖 DKA 高血鉀 IICP',tip:'意識不好先驗血糖',items:[
   H('低血糖'),
   V('sugar','葡萄糖','IV/IO 慢推',p=>p.w==null?{a:'0.5 g/kg'}:(([n,k])=>({a:`${vol(k*p.w)} mL`,b:n}))(glucose(p)),
     {rule:'新生兒 D10W 2 mL/kg；嬰兒 D10W 5；1 歲以上 D25W 2；青少年 D50W 1 mL/kg',src:'5B p75、小兒非創 2026.08',est:1,q:'glucose dextrose D50 D10 D25'}),
@@ -252,7 +252,8 @@ function epiMix(p){ if(p.w==null) return null; const neo=p.ageM!=null&&p.ageM<1&
 
 // 首頁常用數字，依兒科急診與救護常見程度排列：[項目, 標題, 說明, 分類]
 const TILES=[['midEms','抽搐','Midazolam IM','seizure'],['midIM','抽搐','Midazolam IM','seizure'],['act','退燒','安佳熱 24 mg/mL','fever'],['croup','哮吼','Bosmin 噴霧原液','breath'],['epiIM','過敏','Bosmin IM 原液','anaph'],
-  ['sugar','低血糖','葡萄糖 IV','metab'],['bolS','輸液','NS 快灌','shock'],['epi','CPR','Bosmin IV 先稀釋','arrest'],['shock1','去顫','第 1 次','arrest'],['ett','內管','','airway'],['lma','喉罩','LMA','airway']];
+  ['sugar','低血糖','葡萄糖 IV','metab'],['bolS','輸液','NS 快灌','shock'],['epi','CPR','Bosmin IV 先稀釋','arrest'],['shock1','去顫','第 1 次','arrest'],['ett','內管','','airway'],['lma','喉罩','LMA','airway'],
+  ['ade1','SVT','Adenosine 快推','rhythm',1],['amio1','VF/VT','Amiodarone','arrest',1]]; // 最後的 1：只在電腦版顯示
 const INFUS=[['Epinephrine',.1,0,5],['Norepinephrine',.05,0,2],['Dopamine',5,1,20],['Dobutamine',5,2.5,40],['Midazolam',1,.4,10],['PGE1',.05,.005,.1],['其他',1,0,1000]];
 
 const SOURCES=[

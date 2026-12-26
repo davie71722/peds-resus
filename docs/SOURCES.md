@@ -106,7 +106,7 @@
 | Hydrocortisone | IV | 7 mg/kg，單次上限 500 mg | 急診 | 5B p36 |
 | Epinephrine 持續輸注 | 對 IM 與輸液無效 | 0.1–1 mcg/kg/min。0.6 × 體重 mg 加至 100 mL，1 mL/h = 0.1 mcg/kg/min | 急診 | 劑量 5B p95，泡法 APLS |
 
-### 低血糖代謝
+### 血糖代謝
 
 | 項目 | 途徑 | 劑量規則 | 範圍 | 出處 |
 | --- | --- | --- | --- | --- |
